@@ -61,7 +61,7 @@ try:
     lookup("下一题")
     screen("04-answer")
     tap("下一题")
-    lookup("2 / 1000")
+    lookup("2 / 1000")  # An incorrect answer must not silently grow the requested round.
     tap("退出")
     lookup("速刷单词")
     # Force the same long word that originally wrapped on the user's device.

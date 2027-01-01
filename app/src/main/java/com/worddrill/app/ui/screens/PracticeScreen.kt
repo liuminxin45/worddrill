@@ -42,12 +42,17 @@ internal fun PracticeScreen(
         Spacer(Modifier.weight(1f))
         Text("今日已答", color = p.textSecondary)
         Text("${state.summary.todayAnswered} 题", color = p.brand, fontSize = 48.sp, lineHeight = 58.sp, fontWeight = FontWeight.Bold)
+        if (ready) {
+            Text(state.selectedBook?.name.orEmpty(), maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                fontSize = 18.sp, color = p.textPrimary, fontWeight = FontWeight.SemiBold)
+        }
         Text(
             when {
                 state.loading -> "正在读取…"
                 !ready -> "请在设置中选择或导入词库"
-                state.mastery.untouched > 0 -> "${state.selectedBook?.name} · 剩余 ${state.mastery.untouched} 个新词"
-                else -> "${state.selectedBook?.name} · 随机复习"
+                state.mastery.untouched > 0 -> "剩余 ${state.mastery.untouched} 个新词"
+                else -> "本词库已刷完 · 随机复习"
             },
             color = p.textSecondary,
         )

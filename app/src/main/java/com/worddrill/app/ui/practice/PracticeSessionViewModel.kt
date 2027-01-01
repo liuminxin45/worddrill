@@ -49,7 +49,6 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
     private var mode = PracticeMode.FLASHCARD
     private var deck: QuickDeck? = null
     private val queue = mutableListOf<Word>()
-    private val requeued = mutableSetOf<Long>()
     private val records = mutableListOf<AnswerRecord>()
     private var shownAt = 0L
     private var write: Job? = null
@@ -64,7 +63,6 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         book = bookId
         mode = selectedMode
         queue.clear()
-        requeued.clear()
         records.clear()
         snapshots.clear()
         deck = null
@@ -166,7 +164,7 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         if (choice != -1 && choice !in item.options.indices) return
         val correct = choice == item.correctOption
         record(item, correct, item.options.getOrNull(choice) ?: "不认识")
-        if (!correct && requeued.add(item.word.id)) queue.add(item.word)
+        // Keep the selected round length fixed; retry missed words from the result page.
         state.update {
             it.copy(answered = true, selectedOption = choice, lastCorrect = correct, totalPlanned = queue.size)
         }

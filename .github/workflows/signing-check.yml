@@ -43,8 +43,9 @@ jobs:
           jq -er .p12 <<<"$KEY" | base64 --decode > "$RUNNER_TEMP/ci.p12"
           keytool -list -keystore "$RUNNER_TEMP/ci.p12" -storepass:env STORE_PASS -storetype pkcs12 | grep PrivateKeyEntry
           BIN=$(dirname "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)")
-          echo fixture > ci-test.txt
-          zip unsigned.apk ci-test.txt
+          echo '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="test.signing.example"><uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/><application/></manifest>' > AndroidManifest.xml
+          JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -1)
+          "$BIN/aapt2" link --manifest AndroidManifest.xml -I "$JAR" -o unsigned.apk
           "$BIN/apksigner" sign --min-sdk-version 24 --ks "$RUNNER_TEMP/ci.p12" --ks-pass env:STORE_PASS --ks-type PKCS12 --out signed.apk unsigned.apk
           "$BIN/apksigner" verify --min-sdk-version 24 --print-certs signed.apk
           ruby -ryaml -e 'YAML.load_file(".github/workflows/release.yml").fetch("jobs").each_value { |job| job.fetch("steps").each { |s| if s["run"]; abort unless system("bash", "-n", "-c", s["run"]); end } }'

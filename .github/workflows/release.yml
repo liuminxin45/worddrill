@@ -85,7 +85,8 @@ jobs:
         run: |
           set -euo pipefail
           "$BIN/apksigner" verify --verbose --print-certs signed.apk | tee verify
-          CERT=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' verify)
+          CERT=$(sed -n 's/^.* certificate SHA-256 digest: //p' verify | sort -u)
+          [[ "$CERT" == "e6c4ee2aa4189af1c4835918d3fad4b790c3d275e78b609d02941f6d2e0595cb" ]]
           CODE=$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" badging)
           VER=$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" badging)
           [[ "$CERT" =~ ^[0-9a-f]{64}$ && "$CODE" =~ ^[1-9][0-9]*$ && "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
@@ -129,7 +130,8 @@ jobs:
             mkdir previous
             gh release download --pattern "WordDrill-$OLD.apk" --dir previous
             BIN=$(dirname "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)")
-            "$BIN/apksigner" verify --print-certs "previous/WordDrill-$OLD.apk" | grep -Fx "Signer #1 certificate SHA-256 digest: $CERT"
+            "$BIN/apksigner" verify --print-certs "previous/WordDrill-$OLD.apk" > old-cert
+            [[ "$(sed -n 's/^.* certificate SHA-256 digest: //p' old-cert | sort -u)" == "$CERT" ]]
           else
             grep -q 'HTTP 404' err
             [[ "$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.prerelease==false and .draft==false)] | length')" == 0 ]]

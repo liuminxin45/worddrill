@@ -79,7 +79,7 @@ internal fun ImportScreen(
             Text("导入词库", Modifier.weight(1f), fontWeight = FontWeight.Bold, fontSize = 23.sp, color = p.textPrimary)
             TextButton(onClick = onBack, enabled = !busy) { Text("取消") }
         }
-        Text("每行一个词，用英文竖线分隔。只填要考的意思。", color = p.textSecondary)
+        Text("每行一词，用 | 分隔。", color = p.textSecondary)
         Text("measure | n. | 措施\naccount for | phr. | 占（比例）", color = p.brand, lineHeight = 24.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(modifier = Modifier.weight(1f), enabled = !busy,

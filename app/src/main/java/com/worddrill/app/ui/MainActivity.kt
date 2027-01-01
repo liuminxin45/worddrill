@@ -245,7 +245,7 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
                     title = { Text("退出本次练习？") },
                     text = {
                         Text(if (target == Page.IMPORT) "已答记录保留。退出后将打开导入词库。"
-                            else "已答记录保留，未答的词不计入本次练习。")
+                            else "已答进度会保留。")
                     },
                     confirmButton = {
                         TextButton(onClick = { leaveFor(target) }) {

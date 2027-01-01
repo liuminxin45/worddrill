@@ -95,4 +95,25 @@ class LiteUiTest {
             ), modes)
         }
     }
+
+    @Test fun summarySettingsStayOneRowWhenEnabledOrDisabled() {
+        compose.setContent {
+            var enabled by remember { mutableStateOf(false) }
+            WordDrillTheme {
+                com.worddrill.app.daily.SummaryToggle(enabled, true) { enabled = it }
+            }
+        }
+        val button = compose.onNodeWithContentDescription("每日学习汇总")
+        val title = compose.onNodeWithText("每日学习汇总")
+        button.assertIsOff()
+        val location = title.fetchSemanticsNode().boundsInRoot
+        button.performClick()
+        button.assertIsOn()
+        assertEquals(location, title.fetchSemanticsNode().boundsInRoot)
+        for (text in listOf("设备代号", "立即同步", "仅上传汇总", "等待首份汇总", "已开启", "未开启")) {
+            compose.onNodeWithText(text, substring = true).assertDoesNotExist()
+        }
+        button.performClick()
+        button.assertIsOff()
+    }
 }

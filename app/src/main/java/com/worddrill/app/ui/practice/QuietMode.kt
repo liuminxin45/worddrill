@@ -88,7 +88,7 @@ internal fun QuietModePrompt(onEnable: () -> Unit, onStart: () -> Unit, onDismis
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("开启勿扰？") },
-        text = { Text("减少通知横幅干扰。可在手机系统中开启并限时，返回后自动开始练习。") },
+        text = { Text("从系统设置返回后开始练习。") },
         confirmButton = { Button(onClick = onEnable) { Text("去开启") } },
         dismissButton = { TextButton(onClick = onStart) { Text("直接开始") } },
     )

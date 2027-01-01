@@ -9,7 +9,7 @@ from pathlib import Path
 
 folder = Path("phone-check")
 folder.mkdir(exist_ok=True)
-package = "io.github.liuminxin45.worddrill.summary"
+package = "io.github.liuminxin45.worddrill.minimal"
 component = package + "/com.worddrill.app.ui.MainActivity"
 
 
@@ -76,25 +76,33 @@ try:
     screen("02-settings")
     adb("shell", "input", "swipe", 450, 1670, 450, 290, 300)
     if os.environ.get("WORDDRILL_SUMMARY_URL"):
-        lookup("每日学习汇总")
-        lookup("未开启")
+        def summary_switch(checked):
+            for attempt in range(3):
+                lookup("每日学习汇总")
+                items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
+                nodes = list(items.iter("node"))
+                labels = [n.get("text", "") for n in nodes]
+                assert not any(x in l for l in labels for x in (
+                    "设备代号", "仅上传汇总", "逐题记录保留在本机", "立即同步",
+                    "已开启", "未开启", "等待首份汇总", "含重复练习",
+                )), labels
+                switch = next((n for n in nodes if n.get("content-desc")=="每日学习汇总"
+                    and n.get("checkable")=="true"), None)
+                if switch is None:
+                    switch = next((n for n in nodes if n.get("class","").endswith("Switch")), None)
+                if switch is not None and switch.get("checked") == str(checked).lower():
+                    x,y,u,v = map(int,re.findall(r'\d+', switch.get("bounds")))
+                    return (x+u)//2,(y+v)//2
+            raise AssertionError("Summary switch did not settle: " + str(checked))
+        off = summary_switch(False)
         screen("02b-summary-off")
-        def toggle_summary():
-            items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
-            switches = [n for n in items.iter("node") if n.get("class","").endswith("Switch")]
-            if switches:
-                x,y,u,v = map(int,re.findall(r'\d+',switches[0].get("bounds")))
-                adb("shell","input","tap",(x+u)//2,(y+v)//2)
-            else:
-                _,y,_,v = lookup("每日学习汇总")
-                adb("shell","input","tap",741,(y+v)//2+25)
-        toggle_summary()
+        adb("shell","input","tap",*off)
         tap("同意并开启")
-        lookup("已开启 · 03:00")
-        lookup("设备代号")
+        on = summary_switch(True)
+        assert abs(on[1]-off[1]) < 10, (on,off)
         screen("02c-summary-on")
-        toggle_summary()
-        lookup("未开启")
+        adb("shell","input","tap",*on)
+        summary_switch(False)
     adb("shell", "input", "swipe", 450, 280, 450, 1700, 280)
     tap("完成")
     tap("1000")

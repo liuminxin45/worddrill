@@ -13,11 +13,11 @@ android {
     require(inbox.isEmpty() || Regex("https://[a-z0-9-]+[.]supabase[.]co/functions/v1/[a-zA-Z0-9_-]+").matches(inbox))
     defaultConfig {
         buildConfigField("String", "SUMMARY_URL", "\"" + inbox + "\"")
-        applicationId = "io.github.liuminxin45.worddrill.summary"
+        applicationId = "io.github.liuminxin45.worddrill.minimal"
         minSdk = 24
         targetSdk = 36
-        versionCode = 216
-        versionName = "3.2.0-summary"
+        versionCode = 217
+        versionName = "3.2.1-minimal"
 
         // The upstream update feed distributes a different application ID.
         buildConfigField("String", "UPDATE_URL", "\"\"")

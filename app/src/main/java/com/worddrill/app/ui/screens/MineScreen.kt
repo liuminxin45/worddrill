@@ -118,7 +118,6 @@ internal fun MineScreen(
             Column(Modifier.fillMaxWidth().padding(16.dp)) {
                 Text("累计已刷 ${state.summary.totalAnswered} 个单词", color = p.brand,
                     fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold)
-                Text("全部词库 · 含重复练习", color = p.textSecondary, fontSize = 13.sp)
                 Spacer(Modifier.height(12.dp))
                 HorizontalDivider(color = p.divider)
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -202,14 +201,14 @@ internal fun MineScreen(
                 }.padding(18.dp), color = p.textPrimary)
             }
         }
-        Text("速刷单词  ${BuildConfig.VERSION_NAME}", color = p.textSecondary, fontSize = 13.sp,
+        Text("v${BuildConfig.VERSION_NAME.substringBefore('-')}", color = p.textSecondary, fontSize = 13.sp,
             modifier = Modifier.align(Alignment.CenterHorizontally))
     }
     resetting?.let { book ->
         AlertDialog(
             onDismissRequest = { resetting = null },
             title = { Text("确定重置轮次？") },
-            text = { Text("「${book.name}」已刷轮数和本轮进度将归零，无法撤销。复习计划、词量曲线、累计刷词数和其他词库不会改变。") },
+            text = { Text("「${book.name}」轮次和本轮进度将归零，无法撤销。保留学习记录。") },
             dismissButton = { TextButton(onClick = { resetting = null }) { Text("取消") } },
             confirmButton = {
                 TextButton(onClick = {
@@ -229,7 +228,7 @@ internal fun MineScreen(
         AlertDialog(
             onDismissRequest = { deleting = null },
             title = { Text("删除「${book.name}」？") },
-            text = { Text("将删除这本词库和复习进度，无法撤销。累计统计和已答明细仍保留；同步只包含汇总数字。") },
+            text = { Text("词库和复习进度将删除，无法撤销。累计统计与已答记录保留。") },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text("取消") } },
             confirmButton = {
                 TextButton(onClick = {

@@ -1,0 +1,50 @@
+name: Signing rehearsal
+on:
+  push:
+    branches: [main]
+    paths: ['tools/setup-signing.ps1', '.github/workflows/release.yml', '.github/workflows/signing-check.yml']
+permissions:
+  contents: read
+jobs:
+  signing-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise the setup script without GitHub access or real credentials
+        shell: pwsh
+        run: |
+          $env:LOCALAPPDATA=$env:RUNNER_TEMP
+          $script:testPass=[Guid]::NewGuid().ToString('N')
+          function Read-Host {
+            param([string]$Prompt, [switch]$AsSecureString)
+            return ConvertTo-SecureString $script:testPass -AsPlainText -Force
+          }
+          function gh {
+            $global:LASTEXITCODE=0
+            if ($args[0] -eq 'api' -and $args[3] -eq 'user') { return 'liuminxin45' }
+            if ($args[0] -eq 'api' -and $args[3] -eq 'repos/liuminxin45/worddrill/releases') { return }
+            if ($args[0] -eq 'secret' -and $args[1] -eq 'list') { return }
+            if ($args[0] -eq 'secret' -and $args[1] -eq 'set' -and $args[2] -eq 'WORDDRILL_SIGNING') {
+              [IO.File]::WriteAllText("$env:RUNNER_TEMP/mock.json", ($input | Out-String))
+              return
+            }
+            throw 'Unexpected CLI call'
+          }
+          ./tools/setup-signing.ps1
+      - name: Java and Android compatibility, release syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEY=$(cat "$RUNNER_TEMP/mock.json")
+          export STORE_PASS="$(jq -er .password <<<"$KEY")"
+          jq -er .p12 <<<"$KEY" | base64 --decode > "$RUNNER_TEMP/ci.p12"
+          keytool -list -keystore "$RUNNER_TEMP/ci.p12" -storepass:env STORE_PASS -storetype pkcs12 | grep -q PrivateKeyEntry
+          BIN=$(dirname "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)")
+          echo fixture > ci-test.txt
+          zip unsigned.apk ci-test.txt
+          "$BIN/apksigner" sign --min-sdk-version 24 --ks "$RUNNER_TEMP/ci.p12" --ks-pass env:STORE_PASS --ks-type PKCS12 --out signed.apk unsigned.apk
+          "$BIN/apksigner" verify --min-sdk-version 24 --print-certs signed.apk
+          ruby -ryaml -e 'YAML.load_file(".github/workflows/release.yml").fetch("jobs").each_value { |job| job.fetch("steps").each { |s| if s["run"]; abort unless system("bash", "-n", "-c", s["run"]); end } }'

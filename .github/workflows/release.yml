@@ -1,20 +1,25 @@
 name: Release
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
-
+    inputs:
+      publish:
+        description: '发布到公开的 liuminxin45/worddrill Releases，向正式版提供更新'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
-
 concurrency:
-  group: release-${{ github.ref }}
+  group: worddrill-stable
   cancel-in-progress: false
 
 jobs:
-  build-release:
+  build:
+    if: github.repository == 'liuminxin45/worddrill' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
+    env:
+      WORDDRILL_SUMMARY_URL: 'https://qhwkqiuqiymogbhwuawh.supabase.co/functions/v1/worddrill-inbox-v1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,61 +28,118 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
       - name: Install Android 36
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          "$SDKMANAGER" "platforms;android-36" "build-tools;35.0.0"
-      - name: Test and build unsigned APK
-        run: bash gradlew testDebugUnitTest assembleRelease --no-daemon --build-cache
-      - name: Sign and verify APK
-        id: sign
-        shell: bash
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - name: Build, test and check offline audio
+        run: |
+          bash gradlew testDebugUnitTest assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release-unsigned.apk unsigned.apk
+          python3 tools/check_voice.py unsigned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.verify.outputs.version }}
+      code: ${{ steps.verify.outputs.code }}
+      cert: ${{ steps.verify.outputs.cert }}
+      digest: ${{ steps.verify.outputs.digest }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+      - name: Verify identity
+        run: |
+          set -euo pipefail
+          BIN=$(dirname "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)")
+          echo "BIN=$BIN" >> "$GITHUB_ENV"
+          "$BIN/aapt" dump badging unsigned.apk > badging
+          grep "^package: name='io[.]github[.]liuminxin45[.]worddrill[.]stable' " badging
+      - name: Sign with the owner's private key (no preview fallback)
         env:
-          KEYSTORE_B64: ${{ secrets.WORDDRILL_KEYSTORE_B64 }}
-          STORE_PASS: ${{ secrets.WORDDRILL_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.WORDDRILL_KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.WORDDRILL_KEY_PASSWORD }}
+          KEY: ${{ secrets.WORDDRILL_SIGNING }}
         run: |
           set -euo pipefail
           umask 077
-          TEMP_DIR="$(mktemp -d)"
-          trap 'rm -f "$TEMP_DIR/key.p12"; rmdir "$TEMP_DIR"' EXIT
-          KEY="$TEMP_DIR/key.p12"
-          if [[ -z "$KEYSTORE_B64$STORE_PASS$KEY_ALIAS$KEY_PASS" ]]; then
-            echo "::warning::Preview only. No release key configured. The signing key is temporary."
-            MODE=preview
-            export STORE_PASS="$(openssl rand -hex 24)"
-            export KEY_ALIAS=preview
-            keytool -genkeypair -keystore "$KEY" -storetype PKCS12 -alias "$KEY_ALIAS" \
-              -storepass:env STORE_PASS -keypass:env STORE_PASS -keyalg RSA -keysize 3072 \
-              -validity 3650 -dname "CN=WordDrill Preview"
-          else
-            : "${KEYSTORE_B64:?missing keystore}" "${STORE_PASS:?missing password}" "${KEY_ALIAS:?missing alias}"
-            MODE=release
-            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEY"
+          if [[ -z "$KEY" ]]; then
+            echo "::error::Missing WORDDRILL_SIGNING. No release produced."
+            exit 1
           fi
-          export KEY_PASS="${KEY_PASS:-$STORE_PASS}"
-          APK="WordDrill-Lite-$MODE.apk"
-          SIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$SIGNER" sign --ks "$KEY" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS \
-            --key-pass env:KEY_PASS --out "$APK" app/build/outputs/apk/release/app-release-unsigned.apk
-          "$SIGNER" verify --verbose --print-certs "$APK"
-          sha256sum "$APK" > "$APK.sha256"
-          echo "apk=$APK" >> "$GITHUB_OUTPUT"
-          echo "### $APK" >> "$GITHUB_STEP_SUMMARY"
-          cat "$APK.sha256" >> "$GITHUB_STEP_SUMMARY"
+          FILE="$RUNNER_TEMP/worddrill.p12"
+          trap 'rm -f "$FILE"' EXIT
+          export STORE_PASS="$(jq -er .password <<<"$KEY")"
+          echo "::add-mask::$STORE_PASS"
+          jq -er .p12 <<<"$KEY" | base64 --decode > "$FILE"
+          unset KEY
+          "$BIN/apksigner" sign --ks "$FILE" --ks-pass env:STORE_PASS --ks-type PKCS12 --out signed.apk unsigned.apk
+      - id: verify
+        name: Verify release signature, package and version
+        run: |
+          set -euo pipefail
+          "$BIN/apksigner" verify --verbose --print-certs signed.apk | tee verify
+          CERT=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' verify)
+          CODE=$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" badging)
+          VER=$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" badging)
+          [[ "$CERT" =~ ^[0-9a-f]{64}$ && "$CODE" =~ ^[1-9][0-9]*$ && "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mv signed.apk "WordDrill-$CODE.apk"
+          SHA=$(sha256sum "WordDrill-$CODE.apk" | cut -d' ' -f1)
+          printf 'code=%s\nversion=%s\ncert=%s\ndigest=%s\n' "$CODE" "$VER" "$CERT" "$SHA" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.sign.outputs.apk }}
-          path: |
-            ${{ steps.sign.outputs.apk }}
-            ${{ steps.sign.outputs.apk }}.sha256
+          name: WordDrill-stable
+          path: WordDrill-*.apk
+          retention-days: 14
           if-no-files-found: error
-          retention-days: 30
-      - uses: actions/upload-artifact@v4
+
+  publish:
+    if: inputs.publish == true && github.repository == 'liuminxin45/worddrill' && github.ref == 'refs/heads/main'
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          name: WordDrill-Lite-mapping
-          path: app/build/outputs/mapping/release/mapping.txt
-          if-no-files-found: warn
-          retention-days: 30
+          name: WordDrill-stable
+      - name: Publish only a higher code signed by the same owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CODE: ${{ needs.sign.outputs.code }}
+          CERT: ${{ needs.sign.outputs.cert }}
+          VER: ${{ needs.sign.outputs.version }}
+          SHA: ${{ needs.sign.outputs.digest }}
+        run: |
+          set -euo pipefail
+          APK="WordDrill-$CODE.apk"
+          echo "$SHA  $APK" | sha256sum -c -
+          [[ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          if gh api "repos/$GH_REPO/releases/latest" > latest.json 2>err; then
+            OLD=$(jq -er '.assets[].name | capture("^WordDrill-(?<code>[0-9]+)\\.apk$").code' latest.json)
+            [[ "$OLD" =~ ^[1-9][0-9]*$ && "$CODE" -gt "$OLD" ]]
+            mkdir previous
+            gh release download --pattern "WordDrill-$OLD.apk" --dir previous
+            BIN=$(dirname "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)")
+            "$BIN/apksigner" verify --print-certs "previous/WordDrill-$OLD.apk" | grep -Fx "Signer #1 certificate SHA-256 digest: $CERT"
+          else
+            grep -q 'HTTP 404' err
+            [[ "$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.prerelease==false and .draft==false)] | length')" == 0 ]]
+          fi
+          if gh api "repos/$GH_REPO/git/ref/tags/v$VER" > /dev/null 2>err; then exit 1; else grep -q 'HTTP 404' err; fi
+          gh release create "v$VER" "$APK" --target "$GITHUB_SHA" --latest --title "速刷单词 $VER" \
+            --notes "个人分支正式版。3.2.1 及更早的试用版请先导出备份、关闭旧版同步，再在正式版合并备份。此后可直接升级。每日学习汇总默认关闭，开启前请阅读隐私说明。"
+          for n in {1..6}; do
+            if gh api "repos/$GH_REPO/releases/latest" | jq -e --arg tag "v$VER" --arg file "$APK" --arg hex "sha256:$SHA" \
+              '.tag_name==$tag and any(.assets[]; .name==$file and .digest==$hex and .state=="uploaded")'; then exit 0; fi
+            sleep 5
+          done
+          exit 1

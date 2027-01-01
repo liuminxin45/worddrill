@@ -15,6 +15,7 @@ object WordlistMigration {
         WordDb.BUILTIN_NAME to "words3500.json",
         WordDb.CET4_NAME to "words_cet4.json",
         WordDb.SICHUAN_NAME to WordDb.ASSET_SICHUAN,
+        WordDb.ADVANCED_NAME to "words_extension.json",
     )
 
     private const val DELETE_BATCH = 200
@@ -73,7 +74,12 @@ object WordlistMigration {
         try {
             for ((name, asset) in BUILTIN_BOOKS) {
                 val bookId = bookIdOf(db, name) ?: continue
-                val entries = readAsset(context, asset) ?: continue
+                val assets = when (name) {
+                    WordDb.SICHUAN_NAME -> listOf(asset, "words_extra.json", "words_basic.json")
+                    WordDb.ADVANCED_NAME -> listOf(WordDb.ASSET_SICHUAN, "words_extra.json", "words_basic.json", asset)
+                    else -> listOf(asset)
+                }
+                val entries = assets.flatMap { requireNotNull(readAsset(context, it)) }
                 val stats = rebuildBook(context, db, bookId, entries)
                 total.reused += stats.reused
                 total.renamed += stats.renamed
@@ -92,7 +98,7 @@ object WordlistMigration {
     }
 
     private fun bookIdOf(db: SQLiteDatabase, name: String): Long? =
-        db.rawQuery("SELECT _id FROM books WHERE name = ?", arrayOf(name))
+        db.rawQuery("SELECT _id FROM books WHERE builtin=1 AND name = ?", arrayOf(name))
             .use { if (it.moveToFirst()) it.getLong(0) else null }
 
     private fun readAsset(context: Context, asset: String): List<Entry>? = runCatching {

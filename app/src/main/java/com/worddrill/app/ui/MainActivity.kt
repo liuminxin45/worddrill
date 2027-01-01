@@ -5,6 +5,8 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
@@ -13,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -24,6 +27,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.worddrill.app.WordDrillApp
 import com.worddrill.app.di.AppContainer
+import com.worddrill.app.domain.model.PracticeMode
+import com.worddrill.app.ui.practice.QuietModePrompt
+import com.worddrill.app.ui.practice.openQuietSettings
+import com.worddrill.app.ui.practice.shouldOfferQuietMode
 import com.worddrill.app.ui.practice.PracticeSessionScreen
 import com.worddrill.app.ui.practice.PracticeSessionViewModel
 import com.worddrill.app.ui.screens.*
@@ -88,6 +95,11 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
     var shared by rememberSaveable { mutableStateOf<String?>(null) }
     var file by rememberSaveable { mutableStateOf<Uri?>(null) }
     var exitTarget by rememberSaveable { mutableStateOf<Page?>(null) }
+    val context = LocalContext.current
+    var pendingMode by rememberSaveable { mutableStateOf<PracticeMode?>(null) }
+    var pendingBook by rememberSaveable { mutableLongStateOf(-1L) }
+    var pendingCount by rememberSaveable { mutableIntStateOf(100) }
+    var openingQuietSettings by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     // Never re-create a previous round from a stale index after process death.
     val page = if (screen == Page.SESSION && !session.hasRound) Page.HOME else screen
@@ -105,6 +117,32 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
             screen = Page.HOME
             exitTarget = null
         }
+    }
+
+    fun cancelPendingStart() {
+        pendingMode = null
+        pendingBook = -1
+        openingQuietSettings = false
+    }
+
+    fun beginPendingStudy() {
+        val mode = pendingMode ?: return
+        val book = pendingBook
+        cancelPendingStart()
+        if (screen != Page.HOME || book < 0) return
+        session.start(book, mode, pendingCount)
+        screen = Page.SESSION
+    }
+
+    val quietSettings = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (openingQuietSettings) beginPendingStudy()
+    }
+
+    fun requestStudy(bookId: Long, mode: PracticeMode) {
+        pendingBook = bookId
+        pendingMode = mode
+        pendingCount = count
+        if (!shouldOfferQuietMode(context)) beginPendingStudy()
     }
 
     fun leaveFor(target: Page) {
@@ -146,6 +184,7 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
         val text = if (intent.action == Intent.ACTION_SEND) intent.getStringExtra(Intent.EXTRA_TEXT) else null
         val uri = if (intent.action == Intent.ACTION_VIEW) intent.data?.takeIf { it.scheme == "content" } else null
         if (!text.isNullOrBlank() || uri != null || intent.component?.className?.endsWith("ImportActivity") == true) {
+            cancelPendingStart()
             shared = text
             file = uri
             if (page == Page.SESSION) requestExit(Page.IMPORT)
@@ -164,8 +203,7 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
                 when (page) {
                     Page.HOME -> PracticeScreen(state, count, { count = it }, { screen = Page.SETTINGS }) { mode ->
                         state.selectedBook?.let { book ->
-                            session.start(book.id, mode, count)
-                            screen = Page.SESSION
+                            requestStudy(book.id, mode)
                         }
                     }
                     Page.SETTINGS -> MineScreen(
@@ -188,6 +226,18 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
                 }
             }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+            if (page == Page.HOME && pendingMode != null && !openingQuietSettings) {
+                QuietModePrompt(
+                    onEnable = {
+                        openingQuietSettings = true
+                        if (!openQuietSettings(context) { quietSettings.launch(it) }) {
+                            beginPendingStudy()
+                        }
+                    },
+                    onStart = ::beginPendingStudy,
+                    onDismiss = ::cancelPendingStart,
+                )
+            }
             val target = exitTarget
             if (page == Page.SESSION && target != null) {
                 AlertDialog(

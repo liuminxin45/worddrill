@@ -49,7 +49,7 @@ class WordBookRepository(
             GROUP BY b._id
             ORDER BY b.builtin DESC, CASE b.name WHEN ? THEN 0 WHEN ? THEN 1 WHEN ? THEN 2 ELSE 3 END, b._id ASC
         """.trimIndent()
-        return dbHelper.readableDatabase.rawQuery(sql, arrayOf(WordDb.SICHUAN_NAME, WordDb.EXTRA_NAME, WordDb.BASIC_NAME)).use { c ->
+        return dbHelper.readableDatabase.rawQuery(sql, arrayOf(WordDb.SICHUAN_NAME, WordDb.ADVANCED_NAME, WordDb.BUILTIN_NAME)).use { c ->
             buildList {
                 while (c.moveToNext()) {
                     add(Book(c.getLong(0), c.getString(1) ?: "", c.getInt(2) == 1, c.getInt(3)))

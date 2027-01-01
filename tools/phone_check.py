@@ -35,6 +35,7 @@ def lookup(text, retries=4):
             continue
         found = [node for node in items.iter("node") if text in node.get("text", "")]
         if found:
+            found.sort(key=lambda n: len(n.get("text", "")))
             return [int(n) for n in re.findall(r'\d+', found[0].get("bounds"))]
     print("Visible text:", [node.get("text") for node in items.iter("node") if node.get("text")])
     raise AssertionError("Not visible: " + text)
@@ -44,6 +45,7 @@ def cached_tap(text):
     items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
     matches = [n for n in items.iter("node") if text in n.get("text", "")]
     assert matches, text
+    matches.sort(key=lambda n: len(n.get("text", "")))
     x1,y1,x2,y2 = map(int, re.findall(r'\d+', matches[0].get("bounds")))
     adb("shell", "input", "tap", (x1+x2)//2, (y1+y2)//2)
 
@@ -66,8 +68,11 @@ try:
     tap("24时")
     tap("设置")
     lookup("导入 TXT")
-    lookup("搭配与易漏词")
-    lookup("基础自查")
+    lookup("专升本进阶")
+    lookup("3920 词")
+    lookup("4500 词")
+    xml = adb("exec-out", "cat", "/sdcard/check.xml").decode()
+    assert "搭配与易漏词" not in xml and "基础自查" not in xml
     screen("02-settings")
     adb("shell", "input", "swipe", 450, 1670, 450, 290, 300)
     if os.environ.get("WORDDRILL_SUMMARY_URL"):
@@ -94,6 +99,9 @@ try:
     tap("完成")
     tap("1000")
     tap("英译汉")
+    lookup("开启勿扰？")
+    screen("02d-quiet")
+    cached_tap("直接开始")
     lookup("不认识")
     lookup("1000")
     # The entire default book must be available without any speech service.
@@ -116,6 +124,16 @@ try:
     tap("退出")
     tap("确认退出")
     lookup("速刷单词")
+    lookup("答错 1 词")
+    screen("04c-wrong")
+    tap("错题专项")
+    tap("英译汉")
+    tap("直接开始")
+    lookup("1 / 1")
+    screen("04d-only-wrong")
+    adb("shell","input","keyevent",4)
+    tap("确认退出")
+    lookup("速刷单词")
     # Force the same long word that originally wrapped on the user's device.
     sample = "encouragement | n. | 鼓励"
     adb("shell", "am start -W -n " + component + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT " + shlex.quote(sample))
@@ -124,7 +142,9 @@ try:
     tap("保存并使用")
     lookup("速刷单词")
     time.sleep(3)
+    tap("全部")
     tap("闪卡快刷")
+    tap("直接开始")
     bounds = lookup("encouragement")
     print("encouragement bounds:", bounds)
     assert bounds[3]-bounds[1] < 162 and 0 < bounds[0] < bounds[2] < 900
@@ -155,10 +175,11 @@ try:
     tap("确认重置")
     lookup("已刷 0 轮")
     lookup("累计已刷 2 个单词")
-    tap("搭配与易漏词")
+    tap("专升本进阶")
     tap("完成")
-    lookup("搭配与易漏词")
+    lookup("专升本进阶")
     tap("闪卡快刷")
+    tap("直接开始")
     lookup("重听")
     verify_recording()
     screen("09-extra")

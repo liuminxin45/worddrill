@@ -1,6 +1,7 @@
 package com.worddrill.app.data.repo
 
 import android.database.sqlite.SQLiteDatabase
+import com.worddrill.app.data.db.WordDb
 import com.worddrill.app.domain.scheduler.RecallPlan
 import org.json.JSONArray
 import org.json.JSONObject
@@ -45,8 +46,10 @@ internal object MemoryBackup {
     /** Older backups do not identify books. Do not invent completed rounds for ambiguous records. */
     fun restoreRounds(db: SQLiteDatabase, root: JSONObject, local: MutableMap<Long, Long>) {
         val rounds = root.optJSONArray("rounds") ?: return
-        for (i in 0 until rounds.length()) {
-            val row = rounds.getJSONObject(i)
+        val legacyNames = setOf(WordDb.EXTRA_NAME, WordDb.BASIC_NAME)
+        val allRows = (0 until rounds.length()).map { rounds.getJSONObject(it) }
+        val extra = allRows.filter { it.optBoolean("builtin") && it.optString("name") in legacyNames }
+        for (row in allRows - extra.toSet()) {
             val sourceId = row.getLong("id")
             if (row.optBoolean("builtin")) {
                 db.rawQuery("SELECT _id FROM books WHERE builtin=1 AND name=?", arrayOf(row.getString("name"))).use { c ->
@@ -54,7 +57,10 @@ internal object MemoryBackup {
                 }
             }
             val id = local[sourceId] ?: continue
-            val at = row.getLong("at")
+            val merged = if (row.optBoolean("builtin") && row.getString("name") == WordDb.SICHUAN_NAME) extra else emptyList()
+            // Supplemental books no longer have a separate round counter. Only merge coverage.
+            for (old in merged) local[old.getLong("id")] = id
+            val at = maxOf(row.getLong("at"), merged.maxOfOrNull { it.getLong("at") } ?: 0L)
             val previous = db.rawQuery("SELECT round_at FROM books WHERE _id=?", arrayOf(id.toString()))
                 .use { c -> c.moveToFirst(); c.getLong(0) }
             if (previous > 0 && previous >= at) continue
@@ -62,6 +68,10 @@ internal object MemoryBackup {
             db.execSQL("UPDATE books SET rounds=?,round_at=? WHERE _id=?", arrayOf<Any>(completed, at, id))
             db.execSQL("UPDATE words SET seen_round=0 WHERE book_id=?", arrayOf(id))
             val seen = row.getJSONArray("seen")
+            for (old in merged) {
+                val words = old.getJSONArray("seen")
+                for (j in 0 until words.length()) seen.put(words.getString(j))
+            }
             db.compileStatement("UPDATE words SET seen_round=? WHERE book_id=? AND word=?").use { stmt ->
                 stmt.bindLong(1, completed + 1L)
                 stmt.bindLong(2, id)

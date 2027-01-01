@@ -98,7 +98,7 @@ jobs:
       - name: Upload focus APK
         uses: actions/upload-artifact@v4
         with:
-          name: WordDrill-v31-summary-apk
+          name: WordDrill-v32-summary-apk
           path: app/build/outputs/apk/focus/app-focus.apk
           if-no-files-found: error
           retention-days: 14

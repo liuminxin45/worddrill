@@ -26,10 +26,15 @@ class SichuanDeckTest {
             val available = books.books()
             val first = available.first()
             assertEquals(WordDb.SICHUAN_NAME, first.name)
-            val expected = mapOf(WordDb.SICHUAN_NAME to 3640, WordDb.EXTRA_NAME to 200, WordDb.BASIC_NAME to 80)
+            assertFalse(available.any { it.name == WordDb.EXTRA_NAME || it.name == WordDb.BASIC_NAME })
+            val expected = mapOf(WordDb.SICHUAN_NAME to 3920, WordDb.ADVANCED_NAME to 4500)
+            var base = emptyMap<String, String>()
             for ((title, count) in expected) {
                 val words = books.wordsOfBooks(setOf(available.single { it.name == title }.id), limit = Int.MAX_VALUE)
                 assertEquals(count, words.map { it.text }.toSet().size)
+                val meanings = words.associate { it.text to it.meaning }
+                assertTrue(meanings.keys.containsAll(listOf("encouragement","theirs","prices rose","in March","Monday")))
+                if (base.isEmpty()) base = meanings else assertTrue(meanings.entries.containsAll(base.entries))
                 val quiz = QuickDeck(words, Confuse.Pool(words))
                 val random = Random(20270101)
                 assertTrue(quiz.usable)

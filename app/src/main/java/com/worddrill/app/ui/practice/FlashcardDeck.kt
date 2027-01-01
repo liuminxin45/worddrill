@@ -30,7 +30,7 @@ internal fun FlashcardDeck(state: PracticeSessionUiState, vm: PracticeSessionVie
     val word = item.word
     val p = WordDrillThemeTokens.palette
     val threshold = with(LocalDensity.current) { 72.dp.toPx() }
-    Column(Modifier.fillMaxSize().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.fillMaxSize().padding(top = 8.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         key(index, word.id) {
             var drag by remember { mutableFloatStateOf(0f) }
             val x by animateFloatAsState(drag, tween(if (drag == 0f) 100 else 0), label = "swipe")

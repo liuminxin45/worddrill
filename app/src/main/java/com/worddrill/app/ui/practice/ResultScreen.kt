@@ -20,7 +20,7 @@ internal fun ResultScreen(records: List<AnswerRecord>, retry: () -> Unit, done: 
     val p = WordDrillThemeTokens.palette
     val words = remember(records) { records.distinctBy { it.wordId } }
     val wrong = remember(words) { words.filterNot { it.correct } }
-    Column(Modifier.fillMaxSize().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxSize().padding(top = 12.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("本次完成", color = p.textPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text("共 ${words.size} 词 · 答对 ${words.size - wrong.size} 词", color = p.textSecondary)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {

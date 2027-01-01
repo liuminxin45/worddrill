@@ -9,14 +9,15 @@ import java.util.Calendar
 internal object MemoryLedger {
     fun order(db: SQLiteDatabase, bookId: Long, count: Int, now: Long): List<Long> {
         val cards = db.rawQuery("""
-            SELECT w._id, w.seen_round > b.rounds, r.due_at, COALESCE(r.lapses,0)
-            FROM words w JOIN books b ON b._id=w.book_id LEFT JOIN review r ON r.word_id=w._id
+            SELECT w._id, w.seen_round > b.rounds, r.due_at, COALESCE(r.lapses,0),
+                   CASE WHEN m.streak < 2 THEN m.wrong ELSE 0 END, COALESCE(m.last_at,0)
+            FROM words w JOIN books b ON b._id=w.book_id LEFT JOIN review r ON r.word_id=w._id LEFT JOIN mistakes m ON m.word_id=w._id
             WHERE w.book_id=? AND w.blocked=0
         """.trimIndent(), arrayOf(bookId.toString())).use { c ->
             buildList {
                 while (c.moveToNext()) add(RecallPlan.Card(
                     c.getLong(0), c.getInt(1) != 0,
-                    if (c.isNull(2)) null else c.getLong(2), c.getInt(3),
+                    if (c.isNull(2)) null else c.getLong(2), c.getInt(3), c.getInt(4), c.getLong(5),
                 ))
             }
         }

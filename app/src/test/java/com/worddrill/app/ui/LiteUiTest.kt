@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.*
+import com.worddrill.app.domain.scheduler.RecallPlan
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -68,6 +70,29 @@ class LiteUiTest {
         compose.runOnIdle {
             assertEquals(listOf(PracticeMode.FLASHCARD, PracticeMode.EN_ZH), modes)
             assertTrue(settings)
+        }
+    }
+    @Test fun homeWrongOnlyIsDistinctFromNormalCountsAndSupportsBothModes() {
+        val modes = mutableListOf<Pair<PracticeMode, Int>>()
+        val state = MainUiState(loading = false, selectedBook = Book(1L, "测试", true, 1200), wrongCount = 3)
+        compose.setContent {
+            var count by remember { mutableIntStateOf(100) }
+            WordDrillTheme {
+                PracticeScreen(state, count, {count = it}, {}) { modes.add(it to count) }
+            }
+        }
+        compose.onNodeWithText("答错 3 词").assertExists()
+        compose.onNodeWithText("错题专项").performScrollTo().performClick()
+        compose.onNodeWithText("闪卡快刷").performScrollTo().performClick()
+        compose.onNodeWithText("英译汉").performScrollTo().performClick()
+        compose.onNodeWithText("1000").performScrollTo().performClick()
+        compose.onNodeWithText("闪卡快刷").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(
+                PracticeMode.FLASHCARD to RecallPlan.WRONG_ONLY,
+                PracticeMode.EN_ZH to RecallPlan.WRONG_ONLY,
+                PracticeMode.FLASHCARD to 1000,
+            ), modes)
         }
     }
 }

@@ -6,6 +6,7 @@ import kotlin.math.roundToInt
 /** Review windows are goals, not a clinical measurement of someone's vocabulary. */
 object RecallPlan {
     const val DUE_ONLY = -1
+    const val WRONG_ONLY = -2
     const val HOUR = 3_600_000L
     const val DAY = 24 * HOUR
 
@@ -23,11 +24,14 @@ object RecallPlan {
         return ReviewScheduler.intervalDays(nextLevel, true) * DAY / (1 + penalty)
     }
 
-    data class Card(val id: Long, val covered: Boolean, val dueAt: Long?, val lapses: Int)
+    data class Card(val id: Long, val covered: Boolean, val dueAt: Long?, val lapses: Int, val mistakes: Int = 0, val lastWrongAt: Long = 0)
 
     /** Mix one due card per three positions, retaining guaranteed progress even when overdue.
      * Never count the same card twice in a single request. The rest of the deck fills short sets. */
     fun select(cards: List<Card>, count: Int, now: Long): List<Long> {
+        if (count == WRONG_ONLY) return cards.filter { it.mistakes > 0 }
+            .sortedWith(compareByDescending<Card> { it.mistakes }.thenByDescending { it.lastWrongAt })
+            .map { it.id }
         val (due, rest) = cards.partition { it.dueAt != null && it.dueAt <= now }
         val urgent = due.sortedWith(compareBy<Card> { it.dueAt }.thenByDescending { it.lapses })
         if (count == DUE_ONLY) return urgent.map { it.id }

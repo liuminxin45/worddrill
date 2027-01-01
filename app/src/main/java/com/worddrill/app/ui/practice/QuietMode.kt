@@ -1,5 +1,6 @@
 package com.worddrill.app.ui.practice
 
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
@@ -11,6 +12,9 @@ import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,24 +64,50 @@ private fun speechFocus(context: Context, onInterrupted: () -> Unit): () -> Unit
     return { audio.abandonAudioFocus(listener) }
 }
 
+/** Read-only DND state: available without notification-policy access. Unknown is conservative. */
+internal fun shouldOfferQuietMode(filter: Int): Boolean = filter !in setOf(
+    NotificationManager.INTERRUPTION_FILTER_PRIORITY,
+    NotificationManager.INTERRUPTION_FILTER_NONE,
+    NotificationManager.INTERRUPTION_FILTER_ALARMS,
+)
+
+internal fun shouldOfferQuietMode(context: Context): Boolean =
+    shouldOfferQuietMode(runCatching {
+        context.getSystemService(NotificationManager::class.java)?.currentInterruptionFilter ?: NotificationManager.INTERRUPTION_FILTER_UNKNOWN
+    }.getOrDefault(NotificationManager.INTERRUPTION_FILTER_UNKNOWN))
+
+internal fun openQuietSettings(context: Context, launch: (Intent) -> Unit): Boolean {
+    val opened = listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS)
+        .any { action -> runCatching { launch(Intent(action)) }.isSuccess }
+    if (!opened) Toast.makeText(context, "从手机快捷面板开启勿扰", Toast.LENGTH_SHORT).show()
+    return opened
+}
+
+@Composable
+internal fun QuietModePrompt(onEnable: () -> Unit, onStart: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("开启勿扰？") },
+        text = { Text("减少通知横幅干扰。可在手机系统中开启并限时，返回后自动开始练习。") },
+        confirmButton = { Button(onClick = onEnable) { Text("去开启") } },
+        dismissButton = { TextButton(onClick = onStart) { Text("直接开始") } },
+    )
+}
+
 @Composable
 internal fun QuietModeEntry() {
     val context = LocalContext.current
     val p = WordDrillThemeTokens.palette
     Surface(
         onClick = {
-            // Some OEMs do not expose a dedicated DND panel.
-            val opened = listOf("android.settings.ZEN_MODE_SETTINGS", Settings.ACTION_SOUND_SETTINGS)
-                .any { action -> runCatching { context.startActivity(Intent(action)) }.isSuccess }
-            if (!opened) Toast.makeText(context, "从手机快捷面板开启勿扰", Toast.LENGTH_SHORT).show()
+            openQuietSettings(context) { context.startActivity(it) }
         },
         modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = p.surface,
     ) {
         Row(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("系统勿扰", fontWeight = FontWeight.SemiBold, color = p.textPrimary)
-                Text("如需隐藏通知横幅，请在系统中开启并限时。", fontSize = 13.sp,
-                    lineHeight = 18.sp, color = p.textSecondary)
+
             }
             Text("›", color = p.textSecondary, fontSize = 23.sp, modifier = Modifier.padding(start = 8.dp))
         }

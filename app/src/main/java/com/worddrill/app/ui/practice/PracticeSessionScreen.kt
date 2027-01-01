@@ -93,7 +93,7 @@ internal fun PracticeSessionScreen(vm: PracticeSessionViewModel, onBack: () -> U
             onDispose { vm.pauseQuestion() }
         }
     }
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
+    Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 26.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         if (state.writeFailed) Text("有学习记录未能保存", color = p.wrong, fontSize = 13.sp)
         when {

@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.liuminxin45.worddrill.summary"
         minSdk = 24
         targetSdk = 36
-        versionCode = 215
-        versionName = "3.1.0-summary"
+        versionCode = 216
+        versionName = "3.2.0-summary"
 
         // The upstream update feed distributes a different application ID.
         buildConfigField("String", "UPDATE_URL", "\"\"")

@@ -109,4 +109,40 @@ class MemoryLedgerTest {
             assertEquals(1, repo.studyOrder(restored, -1, second.lastAt + RecallPlan.HOUR).size)
         }
     }
+    @Test fun wrongOnlyTracksUnresolvedMistakesAcrossModesAndNotJustDueWords() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        WordDb(context).use { db ->
+            val dispatchers = AppDispatchers()
+            val books = WordBookRepository(context, db, dispatchers)
+            val repo = ReviewRepository(db, dispatchers)
+            val main = books.books().first()
+            val words = books.words(main.id, limit = 4)
+            val (a,b,c) = words
+            val otherBook = books.books().last()
+            val d = books.words(otherBook.id, limit = 1).first()
+            repo.recordAnswer(a.id, PracticeMode.FLASHCARD, false)
+            repo.recordAnswer(a.id, PracticeMode.EN_ZH, false)
+            repo.recordAnswer(b.id, PracticeMode.EN_ZH, true)
+            repo.recordAnswer(c.id, PracticeMode.EN_ZH, false)
+            repo.recordAnswer(d.id, PracticeMode.FLASHCARD, false)
+            val now = System.currentTimeMillis()
+            assertEquals(2, repo.mistakeCount(main.id))
+            assertEquals(listOf(a.id,c.id), repo.studyOrder(main.id, RecallPlan.WRONG_ONLY, now))
+            assertTrue(repo.studyOrder(main.id, RecallPlan.DUE_ONLY, now).isEmpty())
+            assertTrue(b.id in repo.studyOrder(main.id, RecallPlan.DUE_ONLY, now + 2*RecallPlan.DAY))
+            assertFalse(b.id in repo.studyOrder(main.id, RecallPlan.WRONG_ONLY, now + 2*RecallPlan.DAY))
+            repo.recordAnswer(a.id, PracticeMode.EN_ZH, true)
+            assertEquals(2, repo.mistakeCount(main.id))
+            val snap = requireNotNull(repo.recordAnswer(a.id, PracticeMode.FLASHCARD, true))
+            assertEquals(listOf(c.id), repo.studyOrder(main.id, RecallPlan.WRONG_ONLY))
+            repo.restoreSnapshot(snap)
+            assertEquals(listOf(a.id,c.id), repo.studyOrder(main.id, RecallPlan.WRONG_ONLY))
+            repo.recordAnswer(a.id, PracticeMode.FLASHCARD, false)
+            repo.recordAnswer(a.id, PracticeMode.EN_ZH, true)
+            assertEquals(2, repo.mistakeCount(main.id))
+            repo.recordAnswer(a.id, PracticeMode.FLASHCARD, true)
+            assertEquals(listOf(c.id), repo.studyOrder(main.id, RecallPlan.WRONG_ONLY))
+            assertEquals(listOf(d.id), repo.studyOrder(otherBook.id, RecallPlan.WRONG_ONLY))
+        }
+    }
 }

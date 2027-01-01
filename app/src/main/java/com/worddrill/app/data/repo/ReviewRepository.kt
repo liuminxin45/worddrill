@@ -126,7 +126,7 @@ class ReviewRepository(
         val bookClause = if (bookId == null) "" else " AND w.book_id = ?"
         val args = if (bookId == null) null else arrayOf(bookId.toString())
         dbHelper.readableDatabase.rawQuery(
-            "SELECT COUNT(*) FROM mistakes m JOIN words w ON w._id = m.word_id WHERE w.blocked = 0$bookClause",
+            "SELECT COUNT(*) FROM mistakes m JOIN words w ON w._id = m.word_id WHERE w.blocked = 0 AND m.streak < $MISTAKE_STREAK_TO_CLEAR AND m.wrong > 0$bookClause",
             args,
         ).use { if (it.moveToFirst()) it.getInt(0) else 0 }
     }

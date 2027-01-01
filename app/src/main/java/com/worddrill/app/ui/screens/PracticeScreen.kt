@@ -33,9 +33,6 @@ import com.worddrill.app.domain.scheduler.MemorySummary
 import com.worddrill.app.domain.scheduler.RecallPlan
 import com.worddrill.app.ui.MainUiState
 import com.worddrill.app.ui.theme.WordDrillThemeTokens
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @Composable
 internal fun PracticeScreen(
@@ -49,15 +46,14 @@ internal fun PracticeScreen(
     val size = state.selectedBook?.wordCount ?: 0
     val ready = !state.loading && size > 0
     val memory = state.memory
-    val due = state.summary.dueReview
-    val reviewOnly = count == RecallPlan.DUE_ONLY
-    var explain by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(ready, due, reviewOnly) {
-        if (ready && due == 0 && reviewOnly) changeCount(100)
+    val wrong = state.wrongCount
+    val wrongOnly = count == RecallPlan.WRONG_ONLY
+    LaunchedEffect(ready, wrong, wrongOnly, count) {
+        if (ready && ((wrong == 0 && wrongOnly) || count == RecallPlan.DUE_ONLY)) changeCount(100)
     }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("速刷单词", Modifier.weight(1f), color = p.textPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
@@ -67,7 +63,6 @@ internal fun PracticeScreen(
                 Text("设置")
             }
         }
-        Spacer(Modifier.weight(1f))
         Text(
             state.selectedBook?.name ?: if (state.loading) "正在读取…" else "请在设置中选择或导入词库",
             maxLines = 1, overflow = TextOverflow.Ellipsis, color = p.textPrimary,
@@ -83,37 +78,30 @@ internal fun PracticeScreen(
             modifier = Modifier.fillMaxWidth().height(6.dp), color = p.brand, trackColor = p.brandContainer,
             strokeCap = StrokeCap.Round, gapSize = 0.dp, drawStopIndicator = {},
         )
-        MemoryPanel(memory, onExplain = { explain = true })
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 44.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text("今日已答 ${state.summary.todayAnswered} 题", color = p.textPrimary, fontWeight = FontWeight.Medium)
-                val upcoming = memory.nextDue?.let {
-                    "下次复习 " + SimpleDateFormat("M/d HH:mm", Locale.CHINA).format(Date(it))
+        MemoryPanel(memory)
+        Surface(color = p.surface, shape = RoundedCornerShape(18.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("今日已答 ${state.summary.todayAnswered} 题", color = p.textPrimary, fontWeight = FontWeight.Medium)
+                    Text("答错 $wrong 词", color = if (wrong > 0) p.wrong else p.textSecondary, fontSize = 14.sp)
                 }
-                Text(if (due > 0) "到期 $due 词" else upcoming ?: "暂无到期复习",
-                    color = p.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
-            }
-            if (due > 0) {
                 FilterChip(
-                    selected = reviewOnly, onClick = { changeCount(if (reviewOnly) 100 else RecallPlan.DUE_ONLY) },
-                    label = { Text("只刷到期") }, shape = RoundedCornerShape(16.dp),
+                    enabled = ready && wrong > 0,
+                    selected = wrongOnly,
+                    onClick = { changeCount(if (wrongOnly) 100 else RecallPlan.WRONG_ONLY) },
+                    label = { Text("错题专项") }, shape = RoundedCornerShape(16.dp),
                 )
             }
         }
-        Spacer(Modifier.weight(1f))
-        Text(
-            when {
-                reviewOnly -> "本次只复习 · $due 词"
-                due > 0 -> "本次词数 · 自动穿插到期词"
-                else -> "本次词数"
-            },
-            color = p.textSecondary, fontSize = 14.sp,
-        )
+        Text(if (wrongOnly) "错题专项 · $wrong 词" else "本次词数", color = p.textSecondary, fontSize = 14.sp)
         CountChooser(count, changeCount)
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for ((mode, title) in listOf(PracticeMode.FLASHCARD to "闪卡快刷", PracticeMode.EN_ZH to "英译汉")) {
                 Button(
-                    onClick = { onStart(mode) }, enabled = ready && (!reviewOnly || due > 0),
+                    onClick = { onStart(mode) }, enabled = ready && (!wrongOnly || wrong > 0),
                     modifier = Modifier.weight(1f).heightIn(min = 64.dp).fillMaxHeight(),
                     shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(8.dp),
                 ) {
@@ -121,26 +109,12 @@ internal fun PracticeScreen(
                 }
             }
         }
-    }
-    if (explain) {
-        AlertDialog(
-            onDismissRequest = { explain = false },
-            title = { Text("词量是怎么估算的？") },
-            text = {
-                Text(
-                    "只估算当前词库，不代表考试分数。每个词最多计 1，答错或超时暂计 0。答对后随时间衰减，到复习时间约计 0.85。重复刷同一个词不会叠加。\n\n" +
-                        "首次忘记约 10 分钟后复习，再忘缩至 5 分钟、2 分钟。按期答对，间隔逐步拉长到 1、2、4、7、15、30、60 天；忘得多，恢复期更短间隔。提前刷对不跳级。\n\n" +
-                        "每词答过一次就算一轮，不要求全对。两种模式共享进度。曲线按小时或每天结束时估算，末点为现在。",
-                    Modifier.verticalScroll(rememberScrollState()),
-                )
-            },
-            confirmButton = { TextButton(onClick = { explain = false }) { Text("知道了") } },
-        )
+        Spacer(Modifier.height(24.dp))
     }
 }
 
 @Composable
-private fun MemoryPanel(memory: MemorySummary, onExplain: () -> Unit) {
+private fun MemoryPanel(memory: MemorySummary) {
     val p = WordDrillThemeTokens.palette
     var range by rememberSaveable { mutableIntStateOf(7) }
     val values = when (range) {
@@ -152,9 +126,7 @@ private fun MemoryPanel(memory: MemorySummary, onExplain: () -> Unit) {
     Surface(color = p.surface, shape = RoundedCornerShape(22.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onExplain, contentPadding = PaddingValues(0.dp)) {
-                    Text("预计记得 ⓘ", color = p.textSecondary, fontSize = 14.sp)
-                }
+                Text("预计记得", color = p.textSecondary, fontSize = 14.sp)
                 Spacer(Modifier.weight(1f))
                 Row(Modifier.selectableGroup()) {
                     for ((value, label) in listOf(1 to "24时", 7 to "7天", 30 to "30天")) {

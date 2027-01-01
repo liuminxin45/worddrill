@@ -262,6 +262,19 @@ class WordDb(context: Context) : SQLiteOpenHelper(
             }
         }
         if (oldVersion < 15) createSummaryState(db)
+        if (oldVersion < 16) {
+            val core = builtInId(db, SICHUAN_NAME)
+            for ((name, offset) in listOf(EXTRA_NAME to 3640, BASIC_NAME to 3840)) {
+                val old = builtInId(db, name)
+                // Move existing rows rather than re-seeding: IDs retain their mistakes/reviews.
+                db.execSQL("""UPDATE words SET book_id=?,ord=ord+?,seen_round=CASE
+                    WHEN seen_round>(SELECT rounds FROM books WHERE _id=?) THEN
+                    1+(SELECT rounds FROM books WHERE _id=?) ELSE 0 END
+                    WHERE book_id=?""",arrayOf<Any>(core,offset,old,core,old))
+                db.delete("books","_id=? AND builtin=1",arrayOf(old.toString()))
+            }
+            seedAdvanced(db)
+        }
     }
 
     private fun createSummaryState(db: SQLiteDatabase) {
@@ -316,7 +329,22 @@ class WordDb(context: Context) : SQLiteOpenHelper(
         seedBook(db, BUILTIN_NAME, ASSET_3500)
         seedBook(db, CET4_NAME, ASSET_CET4)
         seedBook(db, SICHUAN_NAME, ASSET_SICHUAN)
-        seedSupplements(db)
+        val core = builtInId(db, SICHUAN_NAME)
+        appendWords(db, core, "words_extra.json", 3640)
+        appendWords(db, core, "words_basic.json", 3840)
+        seedAdvanced(db)
+    }
+
+    private fun builtInId(db: SQLiteDatabase, name: String): Long =
+        db.rawQuery("SELECT _id FROM books WHERE builtin=1 AND name=?",arrayOf(name))
+            .use { check(it.moveToFirst()); it.getLong(0) }
+
+    private fun seedAdvanced(db: SQLiteDatabase) {
+        seedBook(db, ADVANCED_NAME, ASSET_SICHUAN)
+        val target = builtInId(db, ADVANCED_NAME)
+        appendWords(db, target, "words_extra.json", 3640)
+        appendWords(db, target, "words_basic.json", 3840)
+        appendWords(db, target, "words_extension.json", 3920)
     }
 
     private fun seedSupplements(db: SQLiteDatabase) {
@@ -335,6 +363,11 @@ class WordDb(context: Context) : SQLiteOpenHelper(
                 put("created_at", now)
             },
         )
+        appendWords(db, bookId, asset, 0)
+    }
+
+    private fun appendWords(db: SQLiteDatabase, bookId: Long, asset: String, offset: Int) {
+        val now = System.currentTimeMillis()
         val json = appContext.assets.open(asset).bufferedReader(Charsets.UTF_8).use { it.readText() }
         val arr = JSONArray(json)
         db.beginTransaction()
@@ -350,7 +383,7 @@ class WordDb(context: Context) : SQLiteOpenHelper(
                     val o = arr.getJSONObject(i)
                     stmt.clearBindings()
                     stmt.bindLong(1, bookId)
-                    stmt.bindLong(2, (i + 1).toLong())
+                    stmt.bindLong(2, (offset + i + 1).toLong())
                     stmt.bindString(3, o.getString("w"))
                     stmt.bindString(4, o.optString("pos", ""))
                     stmt.bindString(5, o.getString("m"))
@@ -421,7 +454,8 @@ class WordDb(context: Context) : SQLiteOpenHelper(
 
     companion object {
         const val NAME = "worddrill.db"
-        const val VERSION = 15
+        const val VERSION = 16
+        const val ADVANCED_NAME = "专升本进阶 · 4,500"
         const val EXTRA_NAME = "搭配与易漏词 200"
         const val BASIC_NAME = "基础自查 80"
         const val SICHUAN_NAME = "四川专升本 · 大学英语"

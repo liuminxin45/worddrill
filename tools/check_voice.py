@@ -17,6 +17,13 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         assert len(keys)==len(book)==count and not words.intersection(keys)
         words.update(keys)
     assert len(words)==3920
+    extension = json.loads(asset("words_extension.json"))
+    advanced = {r["w"] for r in extension if r["m"].strip()}
+    cet = {r["w"] for r in json.loads(asset("words_cet4.json"))}
+    assert len(advanced)==len(extension)==580 and advanced <= cet
+    assert not ({w.casefold() for w in words} & {w.casefold() for w in advanced})
+    words.update(advanced)
+    assert len(words)==4500
     index = {}
     chunks = {}
     credits = asset("credits.txt").decode().splitlines()

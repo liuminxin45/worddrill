@@ -25,6 +25,7 @@ data class MainUiState(
     val mastery: MasteryStats = MasteryStats(0, 0, 0, 0, 0, 0),
     val noticeMessage: String? = null,
     val memory: MemorySummary = MemorySummary(),
+    val wrongCount: Int = 0,
 )
 
 class MainViewModel(private val container: AppContainer) : ViewModel() {
@@ -50,8 +51,9 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
                 val summary = container.statsRepository.studySummary(1, snap.dailyGoal, selected?.id)
                 val mastery = container.statsRepository.masteryStats(selected?.id)
                 val memory = selected?.let { container.reviewRepository.memorySummary(it.id) } ?: MemorySummary()
+                val wrongCount = selected?.let { container.reviewRepository.mistakeCount(it.id) } ?: 0
                 state.update {
-                    it.copy(loading = false, books = books, selectedBook = selected, summary = summary, mastery = mastery, memory = memory)
+                    it.copy(loading = false, books = books, selectedBook = selected, summary = summary, mastery = mastery, memory = memory, wrongCount = wrongCount)
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -68,9 +70,10 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
             try {
                 val summary = container.statsRepository.studySummary(1, state.value.summary.dailyGoal, selected.id)
                 val memory = container.reviewRepository.memorySummary(selected.id)
+                val wrongCount = container.reviewRepository.mistakeCount(selected.id)
                 state.update { current ->
                     if (current.loading || current.selectedBook?.id != selected.id) current
-                    else current.copy(memory = memory, summary = summary)
+                    else current.copy(memory = memory, summary = summary, wrongCount = wrongCount)
                 }
             } catch (e: CancellationException) {
                 throw e

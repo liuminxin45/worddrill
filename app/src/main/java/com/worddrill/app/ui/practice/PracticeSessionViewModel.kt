@@ -89,7 +89,7 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
                     page to if (selectedMode == PracticeMode.EN_ZH) QuickDeck(pool, Confuse.Pool(pool)) else null
                 }
                 if (selected.isEmpty()) {
-                    state.update { it.copy(error = if (count == -1) "暂时没有到期的词。" else "没有可练习的单词，请到设置中切换词库。") }
+                    state.update { it.copy(error = if (count == -2) "暂时没有错题。" else if (count == -1) "暂时没有可复习的词。" else "没有可练习的单词，请到设置中切换词库。") }
                 } else if (bank != null && !bank.usable) {
                     state.update { it.copy(error = "英译汉需要至少 4 个不同的中文释义。这本词库可以用闪卡快刷。") }
                 } else {

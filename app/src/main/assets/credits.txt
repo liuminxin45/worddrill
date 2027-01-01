@@ -1676,7 +1676,6 @@ innovation · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creat
 input · Speaker: Arlo Barnes Recorder: Arlo Barnes · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-input.wav
 inquire · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-inquire.ogg
 insect · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-insect.ogg
-insert · Speaker: Arlo Barnes Recorder: Arlo Barnes · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Arlo_Barnes-insert.wav
 inside · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-inside.ogg
 insight · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-insight.ogg
 insist · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-insist.ogg
@@ -3644,3 +3643,547 @@ zone · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.
 zoo · No machine-readable author provided. Neoglitch assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 · https://commons.wikimedia.org/wiki/File:En-us-zoo.ogg
 zoom · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-zoom.wav
 encouragement · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-encouragement.wav
+
+补充卡 · 真人单词与词组录音。词组若列出多个来源，表示依次使用真人单词录音，间隔及语速略作调整，并非整句原声。各原片段的署名与许可如下，连读编辑版按 CC BY-SA 4.0 提供（https://creativecommons.org/licenses/by-sa/4.0/）。
+apply for a job · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-apply.ogg
+apply for a job · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-for.ogg
+apply for a job · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+apply for a job · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-job.ogg
+the rules apply to all · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+the rules apply to all · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-rules.ogg
+the rules apply to all · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-apply.ogg
+the rules apply to all · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+the rules apply to all · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-all.ogg
+depend on · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-depend.ogg
+depend on · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-on.ogg
+focus on · Speaker: Grendelkhan Recorder: Grendelkhan · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-focus.wav
+focus on · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-on.ogg
+insist on · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-insist.ogg
+insist on · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-on.ogg
+succeed in doing · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-succeed.ogg
+succeed in doing · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+succeed in doing · No machine-readable author provided. Tawker assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-ca-doing.ogg
+be interested in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be interested in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-interested.ogg
+be interested in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+be good at · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be good at · 见原文件页 · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-good.ogg
+be good at · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-at.ogg
+be responsible for · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be responsible for · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-responsible.ogg
+be responsible for · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-for.ogg
+be satisfied with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be satisfied with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-satisfied.ogg
+be satisfied with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-with.ogg
+be proud of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be proud of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-proud.ogg
+be proud of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+be afraid of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be afraid of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-afraid.ogg
+be afraid of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+be different from · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be different from · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-different.ogg
+be different from · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-from.ogg
+be similar to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be similar to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-similar.ogg
+be similar to · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+be familiar with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be familiar with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-familiar.ogg
+be familiar with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-with.ogg
+be full of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be full of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-full.ogg
+be full of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+be short of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be short of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-short.ogg
+be short of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+be worried about · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be worried about · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-worried.ogg
+be worried about · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-about.ogg
+be willing to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be willing to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-willing.ogg
+be willing to do · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+be willing to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-do-music.ogg
+be likely to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be likely to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-likely.ogg
+be likely to do · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+be likely to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-do-music.ogg
+used to do · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-used_(used_to).wav
+used to do · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+used to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-do-music.ogg
+be used to doing · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be used to doing · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-used_(used_to).wav
+be used to doing · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+be used to doing · No machine-readable author provided. Tawker assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-ca-doing.ogg
+be used to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be used to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-used.ogg
+be used to do · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+be used to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-do-music.ogg
+look forward to doing · Commander Keane · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-au-look_forward_to.ogg
+look forward to doing · No machine-readable author provided. Tawker assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-ca-doing.ogg
+pay attention to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-pay.ogg
+pay attention to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-attention.ogg
+pay attention to · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+make a difference · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-make.ogg
+make a difference · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+make a difference · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-difference.ogg
+make progress · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-make.ogg
+make progress · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-progress-noun.ogg
+make up your mind · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-make.ogg
+make up your mind · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-up.ogg
+make up your mind · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-your.ogg
+make up your mind · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-mind.ogg
+make use of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-make.ogg
+make use of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-use-noun.ogg
+make use of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+take advantage of the chance · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-take.ogg
+take advantage of the chance · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-advantage.ogg
+take advantage of the chance · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+take advantage of the chance · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+take advantage of the chance · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-chance.ogg
+take part in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-take.ogg
+take part in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-part.ogg
+take part in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+take place · Steve Shives · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:En-us-take_place.ogg
+take care of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-take.ogg
+take care of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-care.ogg
+take care of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+take action · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-take.ogg
+take action · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-action.ogg
+take notes · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-take.ogg
+take notes · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-notes.ogg
+take off your coat · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-take.ogg
+take off your coat · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-off.ogg
+take off your coat · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-your.ogg
+take off your coat · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-coat.ogg
+give up doing · 见原文件页 · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-give.ogg
+give up doing · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-up.ogg
+give up doing · No machine-readable author provided. Tawker assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-ca-doing.ogg
+give away old books · 见原文件页 · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-give.ogg
+give away old books · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-away.ogg
+give away old books · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-old.ogg
+give away old books · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-books.ogg
+put off the meeting · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-put.ogg
+put off the meeting · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-off.ogg
+put off the meeting · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+put off the meeting · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-meeting.ogg
+put up with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-put.ogg
+put up with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-up.ogg
+put up with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-with.ogg
+look up a word · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-look.wav
+look up a word · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-up.ogg
+look up a word · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+look up a word · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-word.ogg
+look after · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-look.wav
+look after · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-after.ogg
+look for · Speaker: Vininn126 Recorder: Vininn126 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-look_for.wav
+look into the cause · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-look.wav
+look into the cause · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-into.ogg
+look into the cause · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+look into the cause · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-cause.ogg
+come up with an idea · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-come.ogg
+come up with an idea · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-up.ogg
+come up with an idea · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-with.ogg
+come up with an idea · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-an.ogg
+come up with an idea · recorded by Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-idea.ogg
+come true · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-come.ogg
+come true · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-true.ogg
+find out the truth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-find.ogg
+find out the truth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-out.ogg
+find out the truth · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+find out the truth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-truth.ogg
+work out a problem · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-work.ogg
+work out a problem · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-out.ogg
+work out a problem · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+work out a problem · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-problem.ogg
+carry out a plan · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-carry.ogg
+carry out a plan · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-out.ogg
+carry out a plan · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+carry out a plan · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-plan.ogg
+set up a company · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-set.ogg
+set up a company · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-up.ogg
+set up a company · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+set up a company · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-company.ogg
+deal with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-deal.ogg
+deal with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-with.ogg
+get along with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-get.ogg
+get along with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-along.ogg
+get along with · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-with.ogg
+get rid of · Commander Keane · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-au-get_rid_of.ogg
+run out of time · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-run.ogg
+run out of time · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-out.ogg
+run out of time · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+run out of time · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-time.ogg
+turn down an offer · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-turn.ogg
+turn down an offer · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-down.ogg
+turn down an offer · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-an.ogg
+turn down an offer · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-offer.ogg
+turn to someone for help · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-turn.ogg
+turn to someone for help · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+turn to someone for help · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-someone.ogg
+turn to someone for help · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-for.ogg
+turn to someone for help · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-help.ogg
+lead to · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-lead.wav
+lead to · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+result from · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-result.ogg
+result from · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-from.ogg
+account for half · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-account.ogg
+account for half · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-for.ogg
+account for half · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-half.ogg
+due to bad weather · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-due.ogg
+due to bad weather · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+due to bad weather · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-bad.ogg
+due to bad weather · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-weather.ogg
+in spite of · Commander Keane · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-au-in_spite_of.ogg
+instead of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-instead.ogg
+instead of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+according to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-according.ogg
+according to · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+in addition to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+in addition to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-addition.ogg
+in addition to · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+as a result · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-as.ogg
+as a result · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+as a result · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-result.ogg
+in other words · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+in other words · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-other.ogg
+in other words · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-words.ogg
+on the other hand · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-on.ogg
+on the other hand · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+on the other hand · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-other.ogg
+on the other hand · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-hand.ogg
+in fact · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+in fact · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-fact.ogg
+for example · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-for.ogg
+for example · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-example.ogg
+in my opinion · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+in my opinion · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-my.ogg
+in my opinion · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-opinion.ogg
+as soon as · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-as.ogg
+as soon as · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-soon.ogg
+as soon as · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-as.ogg
+as long as · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-as.ogg
+as long as · 见原文件页 · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-long.ogg
+as long as · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-as.ogg
+even though · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-even.ogg
+even though · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-though.ogg
+so that we can · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-so.ogg
+so that we can · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-that.ogg
+so that we can · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-we.ogg
+so that we can · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-can.ogg
+in order to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+in order to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-order.ogg
+in order to do · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+in order to do · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-do-music.ogg
+not only A but also B · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-not.ogg
+not only A but also B · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-only.ogg
+not only A but also B · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+not only A but also B · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-but.ogg
+not only A but also B · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-also.ogg
+not only A but also B · No machine-readable author provided. Tomhannen assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-uk-b.ogg
+neither A nor B · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-neither.ogg
+neither A nor B · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+neither A nor B · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-nor.ogg
+neither A nor B · No machine-readable author provided. Tomhannen assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-uk-b.ogg
+either A or B · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-either.ogg
+either A or B · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+either A or B · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-or.ogg
+either A or B · No machine-readable author provided. Tomhannen assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-uk-b.ogg
+a number of students · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a number of students · recorded by Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-number.ogg
+a number of students · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+a number of students · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-students.ogg
+the number of students · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+the number of students · recorded by Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-number.ogg
+the number of students · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+the number of students · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-students.ogg
+prices rose · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-prices.ogg
+prices rose · No machine-readable author provided. Celestianpower assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-uk-rose.ogg
+she left early · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-she.ogg
+she left early · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-left.ogg
+she left early · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-early.ogg
+he found the key · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-he.ogg
+he found the key · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-found.ogg
+he found the key · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+he found the key · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-key.ogg
+I thought so · Speaker: Flame, not lame Recorder: Flame, not lame · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-I.wav
+I thought so · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-thought.ogg
+I thought so · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-so.ogg
+book a room · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-book.ogg
+book a room · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+book a room · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-room.ogg
+run a business · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-run.ogg
+run a business · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+run a business · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-business.ogg
+pay a fine · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-pay.ogg
+pay a fine · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+pay a fine · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-fine.ogg
+charge a phone · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-charge.ogg
+charge a phone · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+charge a phone · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-phone.ogg
+free of charge · 见原文件页 · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-free.ogg
+free of charge · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+free of charge · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-charge.ogg
+show interest in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-show.ogg
+show interest in · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-interest.ogg
+show interest in · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+pay interest · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-pay.ogg
+pay interest · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-interest.ogg
+keep me company · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-keep.ogg
+keep me company · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-me.ogg
+keep me company · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-company.ogg
+leave room for improvement · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-leave.ogg
+leave room for improvement · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-room.ogg
+leave room for improvement · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-for.ogg
+leave room for improvement · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-improvement.ogg
+raise money · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-raise.ogg
+raise money · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-money.ogg
+raise a question · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-raise.ogg
+raise a question · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+raise a question · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-question.ogg
+a light meal · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a light meal · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-light.ogg
+a light meal · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-meal.ogg
+save time · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-save.ogg
+save time · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-time.ogg
+save a life · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-save.ogg
+save a life · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+save a life · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-life.ogg
+take costs into account · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-take.ogg
+take costs into account · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-costs.ogg
+take costs into account · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-into.ogg
+take costs into account · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-account.ogg
+give an account of · 见原文件页 · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-give.ogg
+give an account of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-an.ogg
+give an account of · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-account.ogg
+give an account of · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+the river bank · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+the river bank · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-river.ogg
+the river bank · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-bank.ogg
+a home address · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a home address · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-home.ogg
+a home address · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-address.ogg
+train new staff · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-train.ogg
+train new staff · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-new.ogg
+train new staff · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-staff.ogg
+a fair price · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a fair price · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-fair.ogg
+a fair price · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-price.ogg
+a job fair · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a job fair · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-job.ogg
+a job fair · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-fair.ogg
+the present situation · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+the present situation · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-present-adjective.ogg
+the present situation · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-situation.ogg
+a birthday present · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a birthday present · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-birthday.ogg
+a birthday present · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-present-adjective.ogg
+be present at a meeting · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-be.ogg
+be present at a meeting · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-present-adjective.ogg
+be present at a meeting · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-at.ogg
+be present at a meeting · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+be present at a meeting · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-meeting.ogg
+the right answer · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+the right answer · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-right.ogg
+the right answer · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-answer.ogg
+turn right · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-turn.ogg
+turn right · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-right.ogg
+a single ticket · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a single ticket · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-single.ogg
+a single ticket · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-ticket.ogg
+a return ticket · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a return ticket · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-return.ogg
+a return ticket · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-ticket.ogg
+a second chance · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a second chance · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-second.ogg
+a second chance · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-chance.ogg
+wait a second · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-wait.ogg
+wait a second · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+wait a second · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-second.ogg
+the rest of the class · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+the rest of the class · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-rest.ogg
+the rest of the class · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-of.ogg
+the rest of the class · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+the rest of the class · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-class.ogg
+invest capital · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-invest.ogg
+invest capital · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-capital.ogg
+a capital letter · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a capital letter · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-capital.ogg
+a capital letter · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-letter.ogg
+a close friend · No machine-readable author provided. Xnux assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-a.ogg
+a close friend · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-close-adj.ogg
+a close friend · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-friend.ogg
+close the door · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-close-verb.ogg
+close the door · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+close the door · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-door.ogg
+meet the requirements · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-meet.ogg
+meet the requirements · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-the.wav
+meet the requirements · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-requirements.ogg
+I was late · Speaker: Flame, not lame Recorder: Flame, not lame · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-I.wav
+I was late · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-was.wav
+I was late · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-late.ogg
+we were busy · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-we.ogg
+we were busy · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-were.ogg
+we were busy · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-busy.ogg
+have been to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-have.ogg
+have been to · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-been.ogg
+have been to · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-to.wav
+did · No machine-readable author provided. Tawker assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-ca-did.ogg
+done · No machine-readable author provided. Tawker assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-ca-done.ogg
+had · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-had.ogg
+went · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-went.ogg
+gone · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-gone.ogg
+came · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-came.ogg
+became · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-became.ogg
+began · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-began.ogg
+begun · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-begun.ogg
+took · Speaker: Pvanp7 Recorder: Pvanp7 · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Pvanp7-took.wav
+taken · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-taken.ogg
+gave · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-gave.ogg
+given · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-given.ogg
+saw · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-saw.ogg
+seen · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-seen.ogg
+knew · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-knew.ogg
+known · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-known.ogg
+wrote · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-wrote.ogg
+written · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-written.ogg
+spoke · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-spoke.ogg
+spoken · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-spoken.ogg
+chose · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-chose.ogg
+chosen · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-chosen.ogg
+made · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-made.ogg
+built · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-built.ogg
+bought · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-bought.ogg
+brought · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-brought.ogg
+caught · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-caught.ogg
+kept · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-kept.ogg
+paid · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-paid.ogg
+said · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-said.ogg
+sent · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-sent.ogg
+spent · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-spent.ogg
+taught · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-taught.ogg
+told · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-told.ogg
+heard · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-heard.ogg
+understood · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-understood.ogg
+application · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-application.ogg
+applicant · Speaker: Simplificationalizer Recorder: Simplificationalizer · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Simplificationalizer-applicant.wav
+invitation · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-invitation.ogg
+protection · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-protection.ogg
+environmental · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-environmental.wav
+educational · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-educational.ogg
+unemployment · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-unemployment.wav
+participation · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-participation.ogg
+beneficial · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-beneficial.wav
+creative · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-creative.wav
+creativity · Sylvanmoon · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-us-creativity.ogg
+polluted · Steve Shives · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:En-us-polluted.ogg
+successfully · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-successfully.ogg
+cultural · LegionMammal978 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-us-cultural.ogg
+attraction · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-attraction.ogg
+discussion · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-discussion.ogg
+competitive · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-competitive.wav
+carefully · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-carefully.ogg
+cooperation · Speaker: Berrely Recorder: Berrely · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Berrely-cooperation.wav
+actively · Speaker: Vininn126 Recorder: Vininn126 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vininn126-actively.wav
+effective · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-effective.ogg
+effectively · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-effectively.wav
+exciting · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-exciting.ogg
+excited · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-excited.ogg
+happily · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-happily.ogg
+independence · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-independence.ogg
+independently · Neskaya · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-independently.ogg
+steadily · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-steadily.ogg
+seriously · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-seriously.ogg
+suddenly · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-suddenly.ogg
+harmful · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-harmful.ogg
+harmless · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-harmless.ogg
+enjoyable · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-enjoyable.wav
+regularly · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-regularly.ogg
+completely · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-completely.ogg
+equally · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-equally.ogg
+experienced · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-experienced.ogg
+satisfied · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-satisfied.ogg
+stressful · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-stressful.wav
+Monday · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Monday.ogg
+Tuesday · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Tuesday.ogg
+Wednesday · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Wednesday.ogg
+Thursday · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Thursday.ogg
+Friday · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Friday.ogg
+Saturday · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Saturday.ogg
+Sunday · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Sunday.ogg
+January · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-January.ogg
+February · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-February.ogg
+in March · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+in March · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-March.ogg
+April · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-April.ogg
+in May · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-in.ogg
+in May · Speaker: Back ache Recorder: Back ache · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-may.wav
+June · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-June.ogg
+July · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-July.ogg
+August · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-August.ogg
+September · No machine-readable author provided. Dvortygirl assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-September.ogg
+October · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-October.ogg
+November · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-November.ogg
+December · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-December.ogg
+two · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-two.ogg
+three · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-three.ogg
+four · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-four.ogg
+five · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-five.ogg
+six · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-six.ogg
+seven · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-seven.ogg
+eight · recorded by TheDaveRoss · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-eight.ogg
+nine · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-nine.ogg
+ten · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-ten.ogg
+eleven · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-eleven.ogg
+twelve · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-twelve.ogg
+thirteen · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-thirteen.ogg
+fourteen · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-fourteen.ogg
+fifteen · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-fifteen.ogg
+sixteen · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-sixteen.ogg
+seventeen · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-seventeen.ogg
+eighteen · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-eighteen.ogg
+nineteen · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-nineteen.ogg
+twenty · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-twenty.ogg
+thirty · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-thirty.ogg
+forty · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-forty.ogg
+fifty · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-fifty.ogg
+sixty · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-sixty.ogg
+seventy · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-seventy.ogg
+eighty · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-eighty.ogg
+ninety · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-ninety.ogg
+third · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-third.ogg
+fourth · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-fourth.ogg
+fifth · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-fifth.ogg
+sixth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-sixth.ogg
+seventh · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-seventh.ogg
+eighth · Dvortygirl · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-eighth.ogg
+ninth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-ninth.ogg
+tenth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-tenth.ogg
+eleventh · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-eleventh.ogg
+twelfth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-twelfth.ogg
+thirteenth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-thirteenth.ogg
+fourteenth · BirdHopper · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-us-fourteenth.ogg
+fifteenth · BirdHopper · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-us-fifteenth.ogg
+sixteenth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-sixteenth.ogg
+seventeenth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-seventeenth.ogg
+eighteenth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-eighteenth.ogg
+nineteenth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-nineteenth.ogg
+twentieth · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-twentieth.ogg
+twenty-first · Speaker: Flame, not lame Recorder: Flame, not lame · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-twenty-first.wav
+twenty-second · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-twenty-second.wav
+twenty-third · Steve Shives · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:En-us-twenty-third.ogg
+thirtieth · Speaker: I learned some phrases Recorder: I learned some phrases · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-I_learned_some_phrases-thirtieth.wav
+thirty-first · No machine-readable author provided. TheDaveRoss assumed (based on copyright claims). · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-thirty.ogg
+thirty-first · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-first.ogg
+I · Speaker: Flame, not lame Recorder: Flame, not lame · CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-I.wav
+theirs · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-theirs.ogg
+China · EncycloPetey · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0 · https://commons.wikimedia.org/wiki/File:En-us-China.ogg
+Chinese · No machine-readable author provided. Muke assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-Chinese.ogg
+English · No machine-readable author provided. Muke assumed (based on copyright claims). · Public domain  · https://commons.wikimedia.org/wiki/File:En-us-English.ogg
+Britain · Adam470 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-uk-Britain.ogg
+British · Persent101 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-us-British.ogg
+America · OR AlexMC · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:En-us-America.ogg
+American · D3VIL · Public domain  · https://commons.wikimedia.org/wiki/File:En-uk-American.ogg
+Asia · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Asia.ogg
+Europe · Dvortygirl · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:En-us-Europe.ogg
+European · Commander Keane · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:EN-AU_ck1_European.ogg
+insert · Speaker: Vealhurl Recorder: Vealhurl · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0 · https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-insert_(verb).wav

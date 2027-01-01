@@ -14,7 +14,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.worddrill.app.WordDrillApp
 import com.worddrill.app.di.AppContainer
@@ -32,6 +38,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        immersive()
         val container = (application as WordDrillApp).container
         if (savedInstanceState == null) incoming = intent
         setContent {
@@ -39,6 +46,18 @@ class MainActivity : ComponentActivity() {
                 WordDrillShell(container, incoming) { incoming = null }
             }
         }
+    }
+
+    private fun immersive() {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.systemBars())
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) immersive()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -65,13 +84,47 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
     val state by vm.uiState.collectAsStateWithLifecycle()
     var screen by rememberSaveable { mutableStateOf(Page.HOME) }
     var count by rememberSaveable { mutableIntStateOf(100) }
-    var shared by remember { mutableStateOf<String?>(null) }
-    var file by remember { mutableStateOf<Uri?>(null) }
+    var shared by rememberSaveable { mutableStateOf<String?>(null) }
+    var file by rememberSaveable { mutableStateOf<Uri?>(null) }
+    var exitTarget by rememberSaveable { mutableStateOf<Page?>(null) }
     val snackbar = remember { SnackbarHostState() }
     // Never re-create a previous round from a stale index after process death.
     val page = if (screen == Page.SESSION && !session.hasRound) Page.HOME else screen
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(page, lifecycle) {
+        if (page == Page.HOME) lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                kotlinx.coroutines.delay(30_000L)
+                vm.refreshMemory()
+            }
+        }
+    }
     LaunchedEffect(Unit) {
-        if (screen == Page.SESSION && !session.hasRound) screen = Page.HOME
+        if (screen == Page.SESSION && !session.hasRound) {
+            screen = Page.HOME
+            exitTarget = null
+        }
+    }
+
+    fun leaveFor(target: Page) {
+        session.leave {
+            exitTarget = null
+            vm.refreshAll()
+            screen = target
+        }
+    }
+
+    fun requestExit(target: Page) {
+        if (session.needsExitConfirmation) {
+            session.pauseQuestion()
+            exitTarget = target
+        } else leaveFor(target)
+    }
+
+    fun resumeStudy() {
+        exitTarget = null
+        shared = null
+        file = null
     }
 
     fun back() {
@@ -81,10 +134,7 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
                 file = null
                 screen = Page.SETTINGS
             }
-            Page.SESSION -> session.leave {
-                vm.refreshAll()
-                screen = Page.HOME
-            }
+            Page.SESSION -> requestExit(Page.HOME)
             else -> screen = Page.HOME
         }
     }
@@ -97,7 +147,7 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
         if (!text.isNullOrBlank() || uri != null || intent.component?.className?.endsWith("ImportActivity") == true) {
             shared = text
             file = uri
-            if (page == Page.SESSION) session.leave { vm.refreshAll(); screen = Page.IMPORT }
+            if (page == Page.SESSION) requestExit(Page.IMPORT)
             else screen = Page.IMPORT
         }
         consumed()
@@ -133,10 +183,27 @@ private fun WordDrillShell(container: AppContainer, incoming: Intent?, consumed:
                         },
                         onNotice = vm::showNotice,
                     )
-                    Page.SESSION -> PracticeSessionScreen(session, ::back)
+                    Page.SESSION -> PracticeSessionScreen(session, ::back, paused = exitTarget != null)
                 }
             }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+            val target = exitTarget
+            if (page == Page.SESSION && target != null) {
+                AlertDialog(
+                    onDismissRequest = ::resumeStudy,
+                    title = { Text("退出本次练习？") },
+                    text = {
+                        Text(if (target == Page.IMPORT) "已答记录保留。退出后将打开导入词库。"
+                            else "已答记录保留，未答的词不计入本次练习。")
+                    },
+                    confirmButton = {
+                        TextButton(onClick = { leaveFor(target) }) {
+                            Text("确认退出", color = WordDrillThemeTokens.palette.wrong)
+                        }
+                    },
+                    dismissButton = { Button(onClick = ::resumeStudy) { Text("继续练习") } },
+                )
+            }
         }
     }
 }

@@ -13,6 +13,8 @@ import com.worddrill.app.domain.model.MistakeSort
 import com.worddrill.app.domain.model.PracticeMode
 import com.worddrill.app.domain.model.Word
 import com.worddrill.app.domain.model.WordProgress
+import com.worddrill.app.domain.scheduler.MemorySummary
+import com.worddrill.app.domain.scheduler.RecallPlan
 import com.worddrill.app.domain.scheduler.ReviewRating
 import com.worddrill.app.domain.scheduler.ReviewScheduler
 import com.worddrill.app.domain.stats.StreakCalc
@@ -25,6 +27,18 @@ class ReviewRepository(
     private val dbHelper: WordDb,
     private val dispatchers: AppDispatchers,
 ) {
+
+    suspend fun studyOrder(bookId: Long, count: Int, now: Long = System.currentTimeMillis()): List<Long> =
+        withContext(dispatchers.io) { MemoryLedger.order(dbHelper.readableDatabase, bookId, count, now) }
+
+    suspend fun memorySummary(bookId: Long, now: Long = System.currentTimeMillis()): MemorySummary =
+        withContext(dispatchers.io) { MemoryLedger.summary(dbHelper.readableDatabase, bookId, now) }
+
+    suspend fun resetRounds(bookId: Long) = withContext(dispatchers.dbWrite) {
+        MemoryLedger.reset(dbHelper.writableDatabase, bookId)
+    }
+
+    data class RoundSnapshot(val bookId: Long, val completed: Int, val at: Long, val stamp: Int)
 
     data class ReviewRowSnapshot(
         val level: Int,
@@ -62,6 +76,8 @@ class ReviewRepository(
         val daily: DailyRowSnapshot?,
         val dailyDate: String,
         val eventId: Long? = null,
+        val round: RoundSnapshot? = null,
+        val segmentId: Long? = null,
     )
 
     suspend fun mistakes(bookId: Long? = null, sort: MistakeSort = MistakeSort.RECENT): List<MistakeItem> =
@@ -278,6 +294,7 @@ class ReviewRepository(
         elapsedMs: Long = 0L,
         markDirectMastered: Boolean = false,
         keepMistakes: Boolean = false,
+        response: String = "",
     ): WordProgressSnapshot? = withContext(dispatchers.dbWrite) {
         val db = dbHelper.writableDatabase
         val now = System.currentTimeMillis()
@@ -316,7 +333,9 @@ class ReviewRepository(
                 if (!keepMistakes) {
                     db.delete("mistakes", "word_id = ?", arrayOf(wordId.toString()))
                 }
-            } else if (!known) {
+            } else {
+                // Legacy "known" flags must not prevent a new lapse from being scheduled.
+                if (known) db.execSQL("UPDATE words SET known=0 WHERE _id=?", arrayOf(wordId))
                 if (correct) {
                     db.execSQL(
                         "UPDATE mistakes SET streak = streak + 1 WHERE word_id = ?",
@@ -353,30 +372,28 @@ class ReviewRepository(
                 """.trimIndent(),
                 arrayOf<Any>(day, day, day, if (correct) 1 else 0),
             )
-            if (!known && !directMaster) {
-                val (currentLevel, currentLapses, currentEase) = db.rawQuery(
-                    "SELECT level, lapses, ease FROM review WHERE word_id = ?",
-                    arrayOf(wordId.toString()),
-                ).use { c ->
-                    if (c.moveToFirst()) {
-                        Triple(c.getInt(0), c.getInt(1), c.getDouble(2))
-                    } else {
-                        Triple(0, 0, ReviewScheduler.DEFAULT_EASE)
-                    }
-                }
+            val round = MemoryLedger.mark(db, wordId, now)
+            val previous = baseSnapshot.review
+            val earlyRepeat = correct && previous != null && previous.level > 0 && now < previous.dueAt
+            val segmentId = if (directMaster || !earlyRepeat) MemoryLedger.close(db, wordId, previous, now) else null
+            if (!directMaster && !earlyRepeat) {
                 val rating = if (correct) ReviewRating.KNOW else ReviewRating.FORGOT
-                val nextLevel = ReviewScheduler.nextLevel(currentLevel, rating)
-                val ease = ReviewScheduler.nextEase(currentEase, rating)
-                val dueAt = ReviewScheduler.nextDueAt(currentLevel, rating, now, currentEase)
-                val lapses = if (correct) currentLapses else currentLapses + 1
+                val nextLevel = ReviewScheduler.nextLevel(previous?.level ?: 0, rating)
+                val ease = ReviewScheduler.nextEase(previous?.ease ?: ReviewScheduler.DEFAULT_EASE, rating)
+                val lapses = (previous?.lapses ?: 0) + if (correct) 0 else 1
+                val dueAt = now + RecallPlan.delayMs(nextLevel, lapses)
                 db.execSQL(
                     "INSERT OR REPLACE INTO review(word_id, level, due_at, last_at, lapses, ease) VALUES(?,?,?,?,?,?)",
                     arrayOf<Any>(wordId, nextLevel, dueAt, now, lapses, ease),
                 )
             }
             db.execSQL(
-                "INSERT INTO practice_event(word_id, mode, correct, elapsed_ms, at) VALUES(?,?,?,?,?)",
-                arrayOf<Any>(wordId, mode.name, if (correct) 1 else 0, elapsedMs, now),
+                """INSERT INTO practice_event(word_id,mode,correct,elapsed_ms,at,
+                       book_snapshot,word_snapshot,meaning_snapshot,response,next_due,lapse_count,rounds_after)
+                   SELECT w._id,?,?,?,?,b.name,w.word,w.meaning,?,r.due_at,r.lapses,b.rounds
+                   FROM words w JOIN books b ON b._id=w.book_id LEFT JOIN review r ON r.word_id=w._id
+                   WHERE w._id=?""".trimIndent(),
+                arrayOf<Any>(mode.name, if (correct) 1 else 0, elapsedMs, now, response, wordId),
             )
             val eventId = db.rawQuery("SELECT last_insert_rowid()", null)
                 .use { if (it.moveToFirst()) it.getLong(0) else null }
@@ -385,7 +402,7 @@ class ReviewRepository(
                 arrayOf<Any>(now - EVENT_KEEP_MS),
             )
             db.setTransactionSuccessful()
-            baseSnapshot.copy(eventId = eventId)
+            baseSnapshot.copy(eventId = eventId, round = round, segmentId = segmentId)
         } finally {
             db.endTransaction()
         }
@@ -462,6 +479,7 @@ class ReviewRepository(
             } else {
                 db.delete("daily", "date = ?", arrayOf(snapshot.dailyDate))
             }
+            MemoryLedger.undo(db, snapshot)
             snapshot.eventId?.let { eid ->
                 db.delete("practice_event", "_id = ?", arrayOf(eid.toString()))
             }

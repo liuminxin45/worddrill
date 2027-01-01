@@ -14,8 +14,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * SQLite 存储：兼容 1.x 系列（版本 13 追加四川词库，不重排原词条 ID），
- * 保证 1.x 用户覆盖安装 2.0 时全部词库、错题、星标、复习排期与打卡记录无缝继承。
+ * 仅追加内置词库，不重排原词条 ID。版本 14 增加整本轮次和记忆历史。
  */
 class WordDb(context: Context) : SQLiteOpenHelper(
     context,
@@ -140,6 +139,7 @@ class WordDb(context: Context) : SQLiteOpenHelper(
             """.trimIndent(),
         )
         createPhraseProgress(db)
+        createMemoryState(db)
         seedBuiltin(db)
         WordlistMigration.markCurrent(appContext)
     }
@@ -238,6 +238,54 @@ class WordDb(context: Context) : SQLiteOpenHelper(
         }
         if (oldVersion < 12) createPhraseProgress(db)
         if (oldVersion < 13) seedBookIfAbsent(db, SICHUAN_NAME, ASSET_SICHUAN)
+        if (oldVersion < 14) {
+            createMemoryState(db)
+            seedSupplements(db)
+            // v13 知道哪些词练过，但没有跨轮边界；只恢复有证据的首轮覆盖。
+            db.execSQL("UPDATE words SET seen_round=1 WHERE _id IN (SELECT word_id FROM practice_log WHERE times>0)")
+            db.execSQL("""
+                UPDATE books SET rounds=1
+                WHERE EXISTS (SELECT 1 FROM words WHERE book_id=books._id AND blocked=0)
+                AND NOT EXISTS (SELECT 1 FROM words WHERE book_id=books._id AND blocked=0 AND seen_round=0)
+            """.trimIndent())
+            val deck = JSONArray(appContext.assets.open(ASSET_SICHUAN).bufferedReader().use { it.readText() })
+            val corrections = setOf("project", "excuse", "contest", "insert", "conduct")
+            for (i in 0 until deck.length()) {
+                val card = deck.getJSONObject(i)
+                if (card.getString("w") !in corrections) continue
+                db.execSQL(
+                    """UPDATE words SET phonetic_uk=?, phonetic_us=? WHERE word=? AND
+                    book_id IN (SELECT _id FROM books WHERE builtin=1 AND name=?)""",
+                    arrayOf(card.optString("uk"), card.optString("us"), card.getString("w"), SICHUAN_NAME),
+                )
+            }
+        }
+    }
+
+    private fun createMemoryState(db: SQLiteDatabase) {
+        // Keep the exact answer context, independent of later dictionary edits.
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN book_snapshot TEXT")
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN word_snapshot TEXT")
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN meaning_snapshot TEXT")
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN response TEXT")
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN next_due INTEGER")
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN lapse_count INTEGER")
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN rounds_after INTEGER")
+
+        db.execSQL("ALTER TABLE books ADD COLUMN rounds INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE books ADD COLUMN round_at INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("ALTER TABLE words ADD COLUMN seen_round INTEGER NOT NULL DEFAULT 0")
+        db.execSQL("CREATE INDEX idx_word_scope ON words(book_id,word)")
+        db.execSQL("CREATE INDEX idx_round ON words(book_id, blocked, seen_round)")
+        db.execSQL("""
+            CREATE TABLE recall_segment(
+                _id INTEGER PRIMARY KEY AUTOINCREMENT,
+                word_id INTEGER NOT NULL REFERENCES words(_id) ON DELETE CASCADE,
+                start_ms INTEGER NOT NULL, due_ms INTEGER NOT NULL, end_ms INTEGER NOT NULL,
+                UNIQUE(word_id, start_ms, end_ms)
+            )
+        """.trimIndent())
+        db.execSQL("CREATE INDEX idx_recall_end ON recall_segment(end_ms)")
     }
 
     private fun createPhraseProgress(db: SQLiteDatabase) {
@@ -262,6 +310,12 @@ class WordDb(context: Context) : SQLiteOpenHelper(
         seedBook(db, BUILTIN_NAME, ASSET_3500)
         seedBook(db, CET4_NAME, ASSET_CET4)
         seedBook(db, SICHUAN_NAME, ASSET_SICHUAN)
+        seedSupplements(db)
+    }
+
+    private fun seedSupplements(db: SQLiteDatabase) {
+        seedBookIfAbsent(db, EXTRA_NAME, "words_extra.json")
+        seedBookIfAbsent(db, BASIC_NAME, "words_basic.json")
     }
 
     private fun seedBook(db: SQLiteDatabase, name: String, asset: String) {
@@ -361,7 +415,9 @@ class WordDb(context: Context) : SQLiteOpenHelper(
 
     companion object {
         const val NAME = "worddrill.db"
-        const val VERSION = 13
+        const val VERSION = 14
+        const val EXTRA_NAME = "搭配与易漏词 200"
+        const val BASIC_NAME = "基础自查 80"
         const val SICHUAN_NAME = "四川专升本 · 大学英语"
         const val ASSET_SICHUAN = "words_sichuan.json"
         const val BUILTIN_NAME = "高中 3500 词"

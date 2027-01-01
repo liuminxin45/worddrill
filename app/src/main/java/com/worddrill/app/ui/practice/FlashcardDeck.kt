@@ -16,17 +16,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.worddrill.app.R
 import com.worddrill.app.ui.theme.WordDrillThemeTokens
 import kotlin.math.abs
 
 @Composable
-internal fun FlashcardDeck(state: PracticeSessionUiState, vm: PracticeSessionViewModel) {
+internal fun FlashcardDeck(state: PracticeSessionUiState, vm: PracticeSessionViewModel, active: Boolean) {
     val item = state.currentItem ?: return
     val index = state.currentIndex
     val word = item.word
@@ -41,13 +39,15 @@ internal fun FlashcardDeck(state: PracticeSessionUiState, vm: PracticeSessionVie
                 drag <= -threshold -> p.wrong
                 else -> p.divider
             }
+            val canAnswer = active && !state.answered
             Surface(
                 shape = RoundedCornerShape(26.dp), color = p.surface, border = BorderStroke(1.dp, stroke),
                 modifier = Modifier.weight(1f).fillMaxWidth().graphicsLayer {
                     translationX = x
                     rotationZ = (x / threshold * 3f).coerceIn(-8f, 8f)
-                }.pointerInput(index, word.id, threshold) {
-                    detectHorizontalDragGestures(
+                }.pointerInput(index, word.id, threshold, canAnswer) {
+                    drag = 0f
+                    if (canAnswer) detectHorizontalDragGestures(
                         onHorizontalDrag = { _, amount -> drag += amount },
                         onDragCancel = { drag = 0f },
                         onDragEnd = {
@@ -55,50 +55,66 @@ internal fun FlashcardDeck(state: PracticeSessionUiState, vm: PracticeSessionVie
                             drag = 0f
                         },
                     )
-                }.clickable(onClickLabel = "翻面", onClick = vm::flipFlashcard),
+                }.clickable(enabled = canAnswer, onClickLabel = "翻面", onClick = vm::flipFlashcard),
             ) {
-                BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp)) {
+                BoxWithConstraints(Modifier.fillMaxSize().padding(12.dp)) {
                     val height = maxHeight
-                    Column(
-                        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = height),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
-                    ) {
-                        Spacer(Modifier.weight(1f))
-                        FitWord(word.text, Modifier.clickable(onClickLabel = "重听单词", onClick = vm::speakCurrent))
+                    val landscape = maxWidth > 435.dp && maxHeight < 360.dp
+                    val diameter = if (landscape) minOf(maxWidth * .49f, maxHeight.coerceAtLeast(155.dp))
+                        else minOf(maxWidth, 324.dp, (height - 178.dp).coerceAtLeast(176.dp))
+                    val ring: @Composable () -> Unit = {
+                        WordCircle(word.text, diameter, vm.clock, active, state.answered, state.timedOut, vm::speakCurrent)
+                    }
+                    val details: @Composable () -> Unit = {
                         val ipa = word.phoneticUs.ifBlank { word.phoneticUk }
-                        if (ipa.isNotBlank()) Text(ipa, color = p.textSecondary, fontSize = 18.sp, textAlign = TextAlign.Center)
-                        TextButton(onClick = vm::speakCurrent) {
-                            Icon(painterResource(R.drawable.ic_volume_up), null, Modifier.size(20.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("重听")
-                        }
+                        if (ipa.isNotBlank()) Text(ipa, color = p.textSecondary, fontSize = 17.sp, textAlign = TextAlign.Center)
                         state.voiceHint?.let { Text(it, fontSize = 13.sp, color = p.textSecondary) }
-                        if (state.cardFlipped) {
-                            HorizontalDivider(color = p.divider)
-                            Text(word.meaningWithPos, color = p.brand, fontWeight = FontWeight.SemiBold,
-                                fontSize = 23.sp, lineHeight = 32.sp, textAlign = TextAlign.Center)
+                        Box(Modifier.fillMaxWidth().heightIn(min = 64.dp), contentAlignment = Alignment.Center) {
+                            if (state.cardFlipped) {
+                                Text(word.meaningWithPos, color = p.brand, fontWeight = FontWeight.SemiBold,
+                                    fontSize = 21.sp, lineHeight = 28.sp, textAlign = TextAlign.Center)
+                            } else {
+                                Text("轻点卡片看释义", color = p.textSecondary, fontSize = 13.sp)
+                            }
                         }
-                        Spacer(Modifier.weight(1f))
-                        Text(if (state.cardFlipped) "轻点卡片收起释义" else "轻点卡片看释义",
-                            color = p.textSecondary, fontSize = 13.sp)
+                    }
+                    if (landscape) {
+                        Row(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = height),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            ring()
+                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { details() }
+                        }
+                    } else {
+                        Column(
+                            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = height),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
+                        ) {
+                            ring()
+                            details()
+                        }
                     }
                 }
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(
-                onClick = { vm.rateCard(index, false) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                contentPadding = PaddingValues(6.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = p.wrongBg, contentColor = p.wrong),
-            ) { Text("← 忘了", fontSize = 16.sp) }
-            OutlinedButton(onClick = vm::flipFlashcard, modifier = Modifier.weight(0.8f).heightIn(min = 56.dp),
-                contentPadding = PaddingValues(6.dp)) { Text("翻面", fontSize = 16.sp) }
-            Button(
-                onClick = { vm.rateCard(index, true) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                contentPadding = PaddingValues(6.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = p.correctBg, contentColor = p.correct),
-            ) { Text("记得 →", fontSize = 16.sp) }
+        if (state.timedOut) {
+            Button(onClick = { vm.advanceAnswered(index) }, enabled = active,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("下一题") }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { vm.rateCard(index, false) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                    contentPadding = PaddingValues(6.dp), enabled = active,
+                    colors = ButtonDefaults.buttonColors(containerColor = p.wrongBg, contentColor = p.wrong),
+                ) { Text("← 忘了", fontSize = 16.sp) }
+                OutlinedButton(onClick = vm::flipFlashcard, modifier = Modifier.weight(0.8f).heightIn(min = 56.dp),
+                    enabled = active, contentPadding = PaddingValues(6.dp)) { Text("翻面", fontSize = 16.sp) }
+                Button(
+                    onClick = { vm.rateCard(index, true) }, modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                    contentPadding = PaddingValues(6.dp), enabled = active,
+                    colors = ButtonDefaults.buttonColors(containerColor = p.correctBg, contentColor = p.correct),
+                ) { Text("记得 →", fontSize = 16.sp) }
+            }
         }
     }
 }

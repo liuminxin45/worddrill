@@ -9,11 +9,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.liuminxin45.worddrill.study"
+        applicationId = "io.github.liuminxin45.worddrill.focus"
         minSdk = 24
         targetSdk = 36
-        versionCode = 213
-        versionName = "2.0.0-lite.2"
+        versionCode = 214
+        versionName = "3.0.0-focus"
 
         // The upstream update feed distributes a different application ID.
         buildConfigField("String", "UPDATE_URL", "\"\"")
@@ -33,6 +33,14 @@ android {
 
     // Use the standard per-runner debug key. Release signing is done only in Actions.
     buildTypes {
+        create("focus") {
+            // Small, signed preview, including all device ABIs. No release secrets in CI.
+            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            matchingFallbacks += listOf("release")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

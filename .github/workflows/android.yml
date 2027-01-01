@@ -58,11 +58,11 @@ jobs:
           key: robolectric-sdk36-${{ hashFiles('app/build.gradle.kts') }}
           restore-keys: robolectric-sdk36-
 
-      - name: Run unit tests and build debug APK
+      - name: Run unit tests and build compact focus APK
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew testDebugUnitTest assembleDebug --no-daemon --build-cache 2>&1 | tee ci.log
+          ./gradlew testDebugUnitTest assembleFocus --no-daemon --build-cache 2>&1 | tee ci.log
 
       - name: Verify fast-drill tests and APK identity
         run: |
@@ -84,19 +84,19 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
               print(line, file=summary)
           PYTEST
-          APK=app/build/outputs/apk/debug/app-debug.apk
+          APK=app/build/outputs/apk/focus/app-focus.apk
           APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner | sort -V | tail -n 1)"
           "$APKSIGNER" verify --print-certs "$APK"
           "$(dirname "$APKSIGNER")/aapt" dump badging "$APK" > apk-info.txt
-          grep "^package: name='io[.]github[.]liuminxin45[.]worddrill[.]study'" apk-info.txt
+          grep "^package: name='io[.]github[.]liuminxin45[.]worddrill[.]focus'" apk-info.txt
           python3 tools/check_voice.py "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
           sha256sum "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload debug APK
+      - name: Upload focus APK
         uses: actions/upload-artifact@v4
         with:
-          name: WordDrill-v2-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: WordDrill-v3-focus-apk
+          path: app/build/outputs/apk/focus/app-focus.apk
           if-no-files-found: error
           retention-days: 14
 

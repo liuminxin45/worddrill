@@ -28,7 +28,7 @@ object TextFiles {
         return uri.lastPathSegment?.substringAfterLast('/').orEmpty().ifBlank { "未命名文件" }
     }
 
-    fun read(context: Context, uri: Uri): String {
+    fun read(context: Context, uri: Uri, limit: Int = MAX_BYTES): String {
         val bytes = context.contentResolver.openInputStream(uri)?.use { stream ->
             val out = ByteArrayOutputStream()
             val chunk = ByteArray(8192)
@@ -37,7 +37,7 @@ object TextFiles {
                 val n = stream.read(chunk)
                 if (n < 0) break
                 total += n
-                require(total <= MAX_BYTES) { "文件超过 4 MB，请拆分后导入" }
+                require(total <= limit) { "文件超过 ${limit / 1024 / 1024} MB，无法导入" }
                 out.write(chunk, 0, n)
             }
             out.toByteArray()

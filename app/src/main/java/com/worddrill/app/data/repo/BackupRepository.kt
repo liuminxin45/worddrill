@@ -29,13 +29,14 @@ class BackupRepository(
         val db = dbHelper.readableDatabase
         val root = JSONObject()
         root.put("format", BACKUP_FORMAT)
-        root.put("version", 2)
+        root.put("version", 3)
         root.put("exportedAt", System.currentTimeMillis())
 
         val bookArray = JSONArray()
         for (book in bookRepo.booksSync().filter { !it.builtin }) {
             val entry = JSONObject()
             entry.put("name", book.name)
+            entry.put("id", book.id)
             val wordArray = JSONArray()
             db.rawQuery(
                 "SELECT word, pos, meaning, starred, blocked, example, phonetic_us, phonetic_uk, phrases, known, note FROM words WHERE book_id = ? ORDER BY ord",
@@ -67,13 +68,14 @@ class BackupRepository(
 
         val mistakes = JSONArray()
         db.rawQuery(
-            "SELECT w.word, m.wrong, m.mode, m.last_at, m.streak FROM mistakes m JOIN words w ON w._id = m.word_id",
+            "SELECT w.word, m.wrong, m.mode, m.last_at, m.streak, w.book_id FROM mistakes m JOIN words w ON w._id = m.word_id",
             null,
         ).use { c ->
             while (c.moveToNext()) {
                 mistakes.put(
                     JSONObject().apply {
                         put("w", c.getString(0))
+                        put("b", c.getLong(5))
                         put("wrong", c.getInt(1))
                         put("mode", c.getString(2))
                         put("lastAt", c.getLong(3))
@@ -133,13 +135,14 @@ class BackupRepository(
 
         val review = JSONArray()
         db.rawQuery(
-            "SELECT w.word, r.level, r.due_at, r.last_at, r.lapses, r.ease FROM review r JOIN words w ON w._id = r.word_id",
+            "SELECT w.word, r.level, r.due_at, r.last_at, r.lapses, r.ease, w.book_id FROM review r JOIN words w ON w._id = r.word_id",
             null,
         ).use { c ->
             while (c.moveToNext()) {
                 review.put(
                     JSONObject().apply {
                         put("w", c.getString(0))
+                        put("b", c.getLong(6))
                         put("level", c.getInt(1))
                         put("dueAt", c.getLong(2))
                         put("lastAt", c.getLong(3))
@@ -153,13 +156,14 @@ class BackupRepository(
 
         val practice = JSONArray()
         db.rawQuery(
-            "SELECT w.word, p.times, p.last_at FROM practice_log p JOIN words w ON w._id = p.word_id",
+            "SELECT w.word, p.times, p.last_at, w.book_id FROM practice_log p JOIN words w ON w._id = p.word_id",
             null,
         ).use { c ->
             while (c.moveToNext()) {
                 practice.put(
                     JSONObject().apply {
                         put("w", c.getString(0))
+                        put("b", c.getLong(3))
                         put("times", c.getInt(1))
                         put("lastAt", c.getLong(2))
                     },
@@ -193,6 +197,7 @@ class BackupRepository(
             }
         }
         root.put("achievements", achievements)
+        MemoryBackup.export(db, root)
         root.toString()
     }
 
@@ -204,6 +209,9 @@ class BackupRepository(
         val db = dbHelper.writableDatabase
         db.beginTransaction()
         try {
+            db.execSQL("DELETE FROM recall_segment")
+            db.execSQL("UPDATE books SET rounds=0,round_at=0")
+            db.execSQL("UPDATE words SET seen_round=0")
             db.execSQL("DELETE FROM practice_event")
             db.execSQL("DELETE FROM practice_log")
             db.execSQL("DELETE FROM mistakes")
@@ -238,12 +246,15 @@ class BackupRepository(
 
         db.beginTransaction()
         try {
-            val existingBooks = bookRepo.booksSync().associateBy { it.name.trim() }.toMutableMap()
+            val scopes = mutableMapOf<Long, Long>()
+            val restored = mutableMapOf<Long, Long>()
+            val existingBooks = bookRepo.booksSync().filterNot { it.builtin }
+                .groupBy { it.name.trim() }.mapValues { it.value.toMutableList() }
             val bookArray = root.optJSONArray("books") ?: JSONArray()
             for (i in 0 until bookArray.length()) {
                 val bookJson = bookArray.getJSONObject(i)
                 val name = bookJson.optString("name").trim().ifBlank { "导入词库" }
-                var bookId = existingBooks[name]?.id ?: -1L
+                var bookId = existingBooks[name]?.removeFirstOrNull()?.id ?: -1L
                 if (bookId < 0) {
                     bookId = db.insertOrThrow(
                         "books",
@@ -254,9 +265,9 @@ class BackupRepository(
                             put("created_at", System.currentTimeMillis())
                         },
                     )
-                    existingBooks[name] = com.worddrill.app.domain.model.Book(bookId, name, false, 0)
                     addedBooks++
                 }
+                if (bookJson.has("id")) scopes[bookJson.getLong("id")] = bookId
                 val words = bookJson.optJSONArray("words") ?: JSONArray()
                 for (j in 0 until words.length()) {
                     val w = words.getJSONObject(j)
@@ -335,6 +346,13 @@ class BackupRepository(
                 }
             }
 
+            MemoryBackup.restoreRounds(db, root, scopes)
+            fun scopedIds(row: JSONObject, key: String): List<Long> {
+                if (!row.has("b")) return findWordIds(db, key)
+                val book = scopes[row.getLong("b")] ?: return emptyList()
+                return listOfNotNull(MemoryBackup.find(db, book, row.getString("w")))
+            }
+
             val starred = root.optJSONArray("starred") ?: JSONArray()
             for (i in 0 until starred.length()) {
                 val key = WordRenames.canonical(appContext, starred.optString(i))
@@ -357,7 +375,7 @@ class BackupRepository(
                 val mode = m.optString("mode", PracticeMode.EN_ZH.name)
                 val lastAt = m.optLong("lastAt", System.currentTimeMillis())
                 val streak = m.optInt("streak", 0)
-                val ids = findWordIds(db, key)
+                val ids = scopedIds(m, key)
                 for (id in ids) {
                     val current = db.rawQuery(
                         "SELECT wrong, last_at, streak FROM mistakes WHERE word_id = ?",
@@ -429,25 +447,32 @@ class BackupRepository(
                 val r = review.getJSONObject(i)
                 val key = WordRenames.canonical(appContext, r.optString("w"))
                 if (key.isEmpty()) continue
-                for (id in findWordIds(db, key)) {
-                    val has = db.rawQuery("SELECT 1 FROM review WHERE word_id = ?", arrayOf(id.toString()))
-                        .use { it.moveToFirst() }
-                    if (has) continue
+                for (id in scopedIds(r, key)) {
+                    val lastAt = r.optLong("lastAt", System.currentTimeMillis())
+                    val prior = db.rawQuery("SELECT last_at FROM review WHERE word_id = ?", arrayOf(id.toString()))
+                        .use { if (it.moveToFirst()) it.getLong(0) else null }
+                    if (prior != null) {
+                        if (!r.has("b") || prior >= lastAt) continue
+                        db.execSQL("DELETE FROM recall_segment WHERE word_id=?", arrayOf(id))
+                    }
                     val ease = r.optDouble("ease", 2.5).takeIf { !it.isNaN() && it > 0.0 } ?: 2.5
                     db.execSQL(
-                        "INSERT INTO review(word_id, level, due_at, last_at, lapses, ease) VALUES(?,?,?,?,?,?)",
+                        "INSERT OR REPLACE INTO review(word_id, level, due_at, last_at, lapses, ease) VALUES(?,?,?,?,?,?)",
                         arrayOf<Any>(
                             id,
                             r.optInt("level", 0),
                             r.optLong("dueAt", System.currentTimeMillis()),
-                            r.optLong("lastAt", System.currentTimeMillis()),
+                            lastAt,
                             r.optInt("lapses", 0),
                             ease,
                         ),
                     )
+                    restored[id] = lastAt
                     mergedReview++
                 }
             }
+
+            MemoryBackup.restoreHistory(db, root, scopes, restored)
 
             val practice = root.optJSONArray("practice") ?: JSONArray()
             for (i in 0 until practice.length()) {
@@ -456,7 +481,7 @@ class BackupRepository(
                 if (key.isEmpty()) continue
                 val times = p.optInt("times", 0)
                 val lastAt = p.optLong("lastAt", System.currentTimeMillis())
-                for (id in findWordIds(db, key)) {
+                for (id in scopedIds(p, key)) {
                     val current = db.rawQuery(
                         "SELECT times, last_at FROM practice_log WHERE word_id = ?",
                         arrayOf(id.toString()),

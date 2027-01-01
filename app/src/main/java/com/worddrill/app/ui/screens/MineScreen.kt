@@ -26,6 +26,7 @@ import com.worddrill.app.BuildConfig
 import com.worddrill.app.di.AppContainer
 import com.worddrill.app.domain.model.Book
 import com.worddrill.app.ui.MainUiState
+import com.worddrill.app.ui.practice.QuietModeEntry
 import com.worddrill.app.ui.theme.WordDrillThemeTokens
 import com.worddrill.app.util.TextFiles
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +50,7 @@ internal fun MineScreen(
     var credits by remember { mutableStateOf<List<String>?>(null) }
     var backupOpen by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
+    var resetting by remember { mutableStateOf<Book?>(null) }
     var deleting by remember { mutableStateOf<Book?>(null) }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) scope.launch {
@@ -69,7 +71,7 @@ internal fun MineScreen(
         if (uri != null) scope.launch {
             busy = true
             runCatching {
-                val text = withContext(Dispatchers.IO) { TextFiles.read(context, uri) }
+                val text = withContext(Dispatchers.IO) { TextFiles.read(context, uri, limit = 16 * 1024 * 1024) }
                 container.backupRepository.importBackupJson(text)
             }.onSuccess { refresh(); notice(it) }
                 .onFailure { notice("恢复失败：${it.message}") }
@@ -112,6 +114,28 @@ internal fun MineScreen(
             Text("设置", Modifier.weight(1f), color = p.textPrimary, fontWeight = FontWeight.Bold, fontSize = 25.sp)
             TextButton(onClick = onBack, enabled = !busy) { Text("完成") }
         }
+        Surface(color = p.surface, shape = RoundedCornerShape(20.dp)) {
+            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                Text("累计已刷 ${state.summary.totalAnswered} 个单词", color = p.brand,
+                    fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold)
+                Text("全部词库 · 含重复练习", color = p.textSecondary, fontSize = 13.sp)
+                Spacer(Modifier.height(12.dp))
+                HorizontalDivider(color = p.divider)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(top = 8.dp)) {
+                        Text(state.selectedBook?.name.orEmpty(), color = p.textPrimary, fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold, maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        Text("已刷 ${state.memory.completed} 轮 · 本轮 ${state.memory.covered} 词",
+                            color = p.textSecondary, fontSize = 13.sp)
+                    }
+                    TextButton(
+                        enabled = !busy && !state.loading && (state.memory.completed > 0 || state.memory.covered > 0),
+                        onClick = { resetting = state.selectedBook },
+                    ) { Text("重置轮次") }
+                }
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("词库", Modifier.weight(1f), color = p.textSecondary)
             TextButton(onClick = onImport, enabled = !busy) { Text("导入 TXT") }
@@ -141,7 +165,8 @@ internal fun MineScreen(
                 }
             }
         }
-        Spacer(Modifier.height(4.dp))
+        QuietModeEntry()
+        com.worddrill.app.daily.DailyMailPanel()
         Surface(color = p.surface, shape = RoundedCornerShape(20.dp)) {
             Column(Modifier.fillMaxWidth()) {
                 Text("学习数据备份", Modifier.fillMaxWidth().clickable { backupOpen = !backupOpen }.padding(18.dp),
@@ -179,6 +204,26 @@ internal fun MineScreen(
         }
         Text("速刷单词  ${BuildConfig.VERSION_NAME}", color = p.textSecondary, fontSize = 13.sp,
             modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
+    resetting?.let { book ->
+        AlertDialog(
+            onDismissRequest = { resetting = null },
+            title = { Text("确定重置轮次？") },
+            text = { Text("「${book.name}」已刷轮数和本轮进度将归零，无法撤销。复习计划、词量曲线、累计刷词数和其他词库不会改变。") },
+            dismissButton = { TextButton(onClick = { resetting = null }) { Text("取消") } },
+            confirmButton = {
+                TextButton(onClick = {
+                    resetting = null
+                    busy = true
+                    scope.launch {
+                        runCatching { container.reviewRepository.resetRounds(book.id) }
+                            .onSuccess { refresh(); notice("本词库轮次已重置") }
+                            .onFailure { notice("重置失败：${it.message}") }
+                        busy = false
+                    }
+                }) { Text("确认重置", color = p.wrong) }
+            },
+        )
     }
     deleting?.let { book ->
         AlertDialog(

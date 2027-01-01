@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -59,30 +60,40 @@ internal fun FitWord(text: String, modifier: Modifier = Modifier, maxSp: Int = 4
 }
 
 @Composable
-internal fun PracticeSessionScreen(vm: PracticeSessionViewModel, onBack: () -> Unit) {
+internal fun PracticeSessionScreen(vm: PracticeSessionViewModel, onBack: () -> Unit, paused: Boolean) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     val p = WordDrillThemeTokens.palette
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    var active by remember(lifecycle) { mutableStateOf(false) }
+    val item = state.currentItem
+    val focused = LocalWindowInfo.current.isWindowFocused
+    var resumed by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     DisposableEffect(lifecycle, vm) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_RESUME -> active = true
-                Lifecycle.Event.ON_PAUSE -> { active = false; vm.stopSpeech() }
+                Lifecycle.Event.ON_RESUME -> resumed = true
+                Lifecycle.Event.ON_PAUSE -> { resumed = false; vm.pauseQuestion() }
                 else -> Unit
             }
         }
         lifecycle.addObserver(observer)
         onDispose {
             lifecycle.removeObserver(observer)
-            vm.stopSpeech()
+            vm.pauseQuestion()
         }
     }
-    val item = state.currentItem
-    LaunchedEffect(active, state.currentIndex, item?.word?.id) {
-        if (active && item != null && !state.answered) vm.speakCurrent()
+    val active = resumed && !paused && focused
+    if (active && item != null) {
+        QuietPractice(vm::stopSpeech)
+        // Flipping, replaying and recomposing the same card must not refill the timer.
+        DisposableEffect(vm, item) {
+            if (!state.answered) {
+                vm.resumeQuestion(item)
+                if (!vm.uiState.value.answered) vm.speakCurrent()
+            }
+            onDispose { vm.pauseQuestion() }
+        }
     }
-    Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 8.dp),
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         if (state.writeFailed) Text("有学习记录未能保存", color = p.wrong, fontSize = 13.sp)
         when {
@@ -99,17 +110,17 @@ internal fun PracticeSessionScreen(vm: PracticeSessionViewModel, onBack: () -> U
             }
             else -> {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = onBack) { Text("退出") }
+                    TextButton(onClick = onBack, contentPadding = PaddingValues(4.dp)) { Text("退出") }
                     Text(if (item.flashcard) "闪卡快刷" else "英译汉", modifier = Modifier.weight(1f),
-                        color = p.textPrimary, fontWeight = FontWeight.SemiBold)
-                    if (item.flashcard) TextButton(enabled = state.currentIndex > 0, onClick = vm::undoCard) { Text("撤销") }
+                        color = p.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    if (item.flashcard) TextButton(enabled = state.currentIndex > 0 && !state.answered, onClick = vm::undoCard, contentPadding = PaddingValues(4.dp)) { Text("撤销") }
                     Text("${state.currentIndex + 1} / ${state.totalPlanned}", color = p.brand, fontSize = 14.sp)
                 }
                 LinearProgressIndicator(
                     progress = { (state.currentIndex + 1f) / state.totalPlanned.coerceAtLeast(1) },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 )
-                if (item.flashcard) FlashcardDeck(state, vm) else QuickQuestion(state, vm, active)
+                if (item.flashcard) FlashcardDeck(state, vm, active) else QuickQuestion(state, vm, active)
             }
         }
     }

@@ -23,19 +23,23 @@ class SichuanDeckTest {
         val audio = app.assets.open("recordings.tsv").bufferedReader().useLines { VoiceIndex(it) }
         WordDb(app).use { db ->
             val books = WordBookRepository(app, db, AppDispatchers())
-            val first = books.books().first()
+            val available = books.books()
+            val first = available.first()
             assertEquals(WordDb.SICHUAN_NAME, first.name)
-            val words = books.wordsOfBooks(setOf(first.id), limit = Int.MAX_VALUE)
-            assertEquals(3640, words.map { it.text }.toSet().size)
-            val quiz = QuickDeck(words, Confuse.Pool(words))
-            val random = Random(20270101)
-            assertTrue(quiz.usable)
-            for (word in words) {
-                assertTrue(word.text, word.meaning.isNotBlank())
-                assertNotNull(word.text, audio[word.text])
-                val item = quiz.question(word, random)
-                assertEquals(word.text, 4, item.options.distinct().size)
-                assertEquals(word.text, word.meaningWithPos, item.options[item.correctOption])
+            val expected = mapOf(WordDb.SICHUAN_NAME to 3640, WordDb.EXTRA_NAME to 200, WordDb.BASIC_NAME to 80)
+            for ((title, count) in expected) {
+                val words = books.wordsOfBooks(setOf(available.single { it.name == title }.id), limit = Int.MAX_VALUE)
+                assertEquals(count, words.map { it.text }.toSet().size)
+                val quiz = QuickDeck(words, Confuse.Pool(words))
+                val random = Random(20270101)
+                assertTrue(quiz.usable)
+                for (word in words) {
+                    assertTrue(word.text, word.meaning.isNotBlank())
+                    assertNotNull(word.text, audio[word.text])
+                    val item = quiz.question(word, random)
+                    assertEquals(word.text, 4, item.options.distinct().size)
+                    assertEquals(word.text, word.meaningWithPos, item.options[item.correctOption])
+                }
             }
             assertNotEquals(audio["AD"], audio["ad"])
             assertNotEquals(audio["IT"], audio["it"])

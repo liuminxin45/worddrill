@@ -9,6 +9,14 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     rows = json.loads(asset("words_sichuan.json"))
     words = {r["w"] for r in rows if r["m"].strip() and r["us"].strip()}
     assert len(words) == len(rows) == 3640
+    assert {i["w"]: i["us"] for i in rows if i["w"] in ("contest","insert")} == {
+        "contest":"ˈkɑːntest", "insert":"ɪnˈsɝːt"}
+    for name,count in (("words_basic.json",80),("words_extra.json",200)):
+        book=json.loads(asset(name))
+        keys={s["w"] for s in book if s["m"].strip()}
+        assert len(keys)==len(book)==count and not words.intersection(keys)
+        words.update(keys)
+    assert len(words)==3920
     index = {}
     chunks = {}
     credits = asset("credits.txt").decode().splitlines()

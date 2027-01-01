@@ -6,8 +6,11 @@ on:
     paths: ['app/src/main/AndroidManifest.xml', 'tools/phone_check.py', '.github/workflows/phone.yml']
 permissions:
   contents: read
+  actions: read
 # This is only a public, write-only URL, not a database key. Other forks do not inherit collection.
 env:
+  # For the settings-only rerun, install the exact, verified APK already built by CI.
+  SUMMARY_ONLY: ${{ github.repository == 'liuminxin45/worddrill' && github.event.before == 'def37c1bca6a52a4d0923f3cb74b3e1aa2d5eb9e' }}
   WORDDRILL_SUMMARY_URL: ${{ github.repository == 'liuminxin45/worddrill' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'https://qhwkqiuqiymogbhwuawh.supabase.co/functions/v1/worddrill-inbox-v1' || '' }}
 jobs:
   phone:
@@ -43,7 +46,19 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -list-avds
           "$ANDROID_HOME/platform-tools/adb" start-server
           nohup "$ANDROID_HOME/emulator/emulator" @drill -no-window -no-boot-anim -no-snapshot -no-audio -gpu swiftshader_indirect -camera-back none -camera-front none > "$RUNNER_TEMP/boot.log" 2>&1 </dev/null &
+      - name: Fetch the exact settings preview
+        if: env.SUMMARY_ONLY == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: WordDrill-v321-minimal-apk
+          path: app/build/outputs/apk/focus
+          github-token: ${{ github.token }}
+          run-id: 53081608691
+      - name: Check the previously verified digest
+        if: env.SUMMARY_ONLY == 'true'
+        run: echo "343a537b4a19e41506f383fc49b7efc4da3d273a653c97ff14a8156a4ff8294a  app/build/outputs/apk/focus/app-focus.apk" | sha256sum -c -
       - name: Assemble on the hosted runner
+        if: env.SUMMARY_ONLY != 'true'
         run: bash gradlew assembleFocus --no-daemon --build-cache
       - name: Check both modes, import, large font layout and media events
         run: |

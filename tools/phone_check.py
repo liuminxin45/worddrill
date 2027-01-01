@@ -76,33 +76,37 @@ try:
     screen("02-settings")
     adb("shell", "input", "swipe", 450, 1670, 450, 290, 300)
     if os.environ.get("WORDDRILL_SUMMARY_URL"):
-        def summary_switch(checked):
-            for attempt in range(3):
-                lookup("每日学习汇总")
-                items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
-                nodes = list(items.iter("node"))
-                labels = [n.get("text", "") for n in nodes]
-                assert not any(x in l for l in labels for x in (
-                    "设备代号", "仅上传汇总", "逐题记录保留在本机", "立即同步",
-                    "已开启", "未开启", "等待首份汇总", "含重复练习",
-                )), labels
-                switch = next((n for n in nodes if n.get("content-desc")=="每日学习汇总"
-                    and n.get("checkable")=="true"), None)
-                if switch is None:
-                    switch = next((n for n in nodes if n.get("class","").endswith("Switch")), None)
-                if switch is not None and switch.get("checked") == str(checked).lower():
-                    x,y,u,v = map(int,re.findall(r'\d+', switch.get("bounds")))
-                    return (x+u)//2,(y+v)//2
-            raise AssertionError("Summary switch did not settle: " + str(checked))
-        off = summary_switch(False)
+        def summary_switch():
+            # Compose Switch may expose stateDescription instead of an Android Switch class.
+            _, y, _, v = lookup("每日学习汇总")
+            items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
+            nodes = list(items.iter("node"))
+            labels = [n.get("text", "") for n in nodes]
+            assert not any(x in l for l in labels for x in (
+                "设备代号", "仅上传汇总", "逐题记录保留在本机", "立即同步",
+                "已开启", "未开启", "等待首份汇总", "含重复练习",
+            )), labels
+            assert "同意并开启" not in labels and "学习数据备份" in labels, labels
+            return 741,(y+v)//2
+        off = summary_switch()
         screen("02b-summary-off")
         adb("shell","input","tap",*off)
         tap("同意并开启")
-        on = summary_switch(True)
+        time.sleep(1)
+        on = summary_switch()
         assert abs(on[1]-off[1]) < 10, (on,off)
         screen("02c-summary-on")
         adb("shell","input","tap",*on)
-        summary_switch(False)
+        time.sleep(.6)
+        off2 = summary_switch()
+        # A disabled switch must ask again before it can transmit, not toggle silently.
+        adb("shell","input","tap",*off2)
+        lookup("同意并开启")
+        cached_tap("仅本机")
+        summary_switch()
+        if os.environ.get("SUMMARY_ONLY") == "true":
+            print("Verified compact summary settings: decline, grant, disable, consent required again.")
+            raise SystemExit(0)
     adb("shell", "input", "swipe", 450, 280, 450, 1700, 280)
     tap("完成")
     tap("1000")

@@ -14,7 +14,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * SQLite 存储：与 1.x 系列完全同构（库名 worddrill.db、VERSION = 12），
+ * SQLite 存储：兼容 1.x 系列（版本 13 追加四川词库，不重排原词条 ID），
  * 保证 1.x 用户覆盖安装 2.0 时全部词库、错题、星标、复习排期与打卡记录无缝继承。
  */
 class WordDb(context: Context) : SQLiteOpenHelper(
@@ -237,6 +237,7 @@ class WordDb(context: Context) : SQLiteOpenHelper(
             runCatching { db.execSQL("ALTER TABLE words ADD COLUMN note TEXT NOT NULL DEFAULT ''") }
         }
         if (oldVersion < 12) createPhraseProgress(db)
+        if (oldVersion < 13) seedBookIfAbsent(db, SICHUAN_NAME, ASSET_SICHUAN)
     }
 
     private fun createPhraseProgress(db: SQLiteDatabase) {
@@ -260,6 +261,7 @@ class WordDb(context: Context) : SQLiteOpenHelper(
     private fun seedBuiltin(db: SQLiteDatabase) {
         seedBook(db, BUILTIN_NAME, ASSET_3500)
         seedBook(db, CET4_NAME, ASSET_CET4)
+        seedBook(db, SICHUAN_NAME, ASSET_SICHUAN)
     }
 
     private fun seedBook(db: SQLiteDatabase, name: String, asset: String) {
@@ -359,7 +361,9 @@ class WordDb(context: Context) : SQLiteOpenHelper(
 
     companion object {
         const val NAME = "worddrill.db"
-        const val VERSION = 12
+        const val VERSION = 13
+        const val SICHUAN_NAME = "四川专升本 · 大学英语"
+        const val ASSET_SICHUAN = "words_sichuan.json"
         const val BUILTIN_NAME = "高中 3500 词"
         const val CET4_NAME = "大学英语四级"
         private const val ASSET_3500 = "words3500.json"

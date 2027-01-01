@@ -34,9 +34,11 @@ class WordDbCompatTest {
         val backupRepo = BackupRepository(ctx, db, bookRepo, reviewRepo, dispatchers)
 
         val books = bookRepo.books()
-        assertEquals(2, books.size)
-        assertEquals(WordDb.BUILTIN_NAME, books[0].name)
-        assertEquals(WordDb.CET4_NAME, books[1].name)
+        assertEquals(3, books.size)
+        assertEquals(WordDb.SICHUAN_NAME, books[0].name)
+        assertEquals(3640, books[0].wordCount)
+        assertEquals(WordDb.BUILTIN_NAME, books[1].name)
+        assertEquals(WordDb.CET4_NAME, books[2].name)
         assertTrue(books[0].wordCount > 3000)
 
         val words = bookRepo.words(books[0].id, limit = 5)

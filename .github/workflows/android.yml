@@ -76,8 +76,8 @@ jobs:
                     Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml')]
           tests = [case for suite in suites for case in suite.iter('testcase')]
           drills = [case for case in tests if case.get('classname', '').endswith('.QuickDeckTest')]
-          if len(drills) < 3 or any(case.find('skipped') is not None for case in drills):
-              raise SystemExit('Expected all three QuickDeck tests including the 1200-word import')
+          if len(drills) < 4 or any(case.find('skipped') is not None for case in drills):
+              raise SystemExit('Expected all four QuickDeck tests including the 1200-word import')
           skipped = sum(case.find('skipped') is not None for case in tests)
           line = f'{len(tests)} tests, {skipped} skipped; {len(drills)} fast-drill tests passed.'
           print(line)
@@ -88,7 +88,8 @@ jobs:
           APKSIGNER="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" -name apksigner | sort -V | tail -n 1)"
           "$APKSIGNER" verify --print-certs "$APK"
           "$(dirname "$APKSIGNER")/aapt" dump badging "$APK" > apk-info.txt
-          grep "^package: name='io[.]github[.]liuminxin45[.]worddrill'" apk-info.txt
+          grep "^package: name='io[.]github[.]liuminxin45[.]worddrill[.]study'" apk-info.txt
+          python3 tools/check_voice.py "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
           sha256sum "$APK" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload debug APK

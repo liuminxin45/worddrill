@@ -16,36 +16,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.worddrill.app.R
 import com.worddrill.app.ui.theme.WordDrillThemeTokens
 import kotlinx.coroutines.delay
 
 @Composable
-internal fun QuickQuestion(state: PracticeSessionUiState, vm: PracticeSessionViewModel, onBack: () -> Unit) {
+internal fun QuickQuestion(state: PracticeSessionUiState, vm: PracticeSessionViewModel, active: Boolean) {
     val item = state.currentItem ?: return
     val p = WordDrillThemeTokens.palette
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    var active by remember(lifecycle) { mutableStateOf(false) }
-    DisposableEffect(lifecycle, vm) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) active = true
-            if (event == Lifecycle.Event.ON_PAUSE) {
-                active = false
-                vm.stopSpeech()
-            }
-        }
-        lifecycle.addObserver(observer)
-        onDispose {
-            lifecycle.removeObserver(observer)
-            vm.stopSpeech()
-        }
-    }
     val index = state.currentIndex
-    LaunchedEffect(index, active, state.ttsEnabled) {
-        if (active && state.ttsEnabled && !state.answered) vm.readQuickWord(index)
-    }
     LaunchedEffect(index, active, state.answered) {
         if (active && state.answered && state.lastCorrect) {
             delay(150)
@@ -53,21 +34,13 @@ internal fun QuickQuestion(state: PracticeSessionUiState, vm: PracticeSessionVie
         }
     }
     val wrong = state.answered && !state.lastCorrect
-    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         val height = maxHeight
         Column(
             Modifier.fillMaxWidth().verticalScroll(key(index) { rememberScrollState() })
                 .heightIn(min = height).padding(vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) { Text("退出") }
-                Text("${index + 1} / ${state.totalPlanned}", modifier = Modifier.weight(1f),
-                    color = p.textSecondary, textAlign = TextAlign.Center)
-                TextButton(onClick = { vm.setQuickSpeech(!state.ttsEnabled) }) {
-                    Text(if (state.ttsEnabled) "自动读 ✓" else "自动读 关")
-                }
-            }
             Spacer(Modifier.weight(1f))
             Column(
                 Modifier.fillMaxWidth().clickable(onClickLabel = "重听英文", onClick = vm::speakCurrent)
@@ -75,9 +48,7 @@ internal fun QuickQuestion(state: PracticeSessionUiState, vm: PracticeSessionVie
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text(item.word.text, color = p.textPrimary, fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center, fontSize = if (item.word.text.length > 13) 30.sp else 40.sp,
-                    lineHeight = 46.sp)
+                FitWord(item.word.text)
                 Icon(painterResource(R.drawable.ic_volume_up), "重听", tint = p.brand)
             }
             state.voiceHint?.let {
@@ -127,7 +98,7 @@ internal fun QuickQuestion(state: PracticeSessionUiState, vm: PracticeSessionVie
                     Text("正确", color = p.correct, fontSize = 15.sp)
                 } else {
                     TextButton(
-                        onClick = { vm.skipQuick(index) },
+                        onClick = { vm.chooseQuick(index, -1) },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
                     ) { Text("不认识", color = p.textSecondary) }
                 }

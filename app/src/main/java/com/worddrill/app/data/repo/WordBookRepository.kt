@@ -47,9 +47,9 @@ class WordBookRepository(
             SELECT b._id, b.name, b.builtin, COUNT(w._id) AS cnt
             FROM books b LEFT JOIN words w ON w.book_id = b._id AND w.blocked = 0
             GROUP BY b._id
-            ORDER BY b.builtin DESC, b._id ASC
+            ORDER BY b.builtin DESC, CASE WHEN b.name = ? THEN 0 ELSE 1 END, b._id ASC
         """.trimIndent()
-        return dbHelper.readableDatabase.rawQuery(sql, null).use { c ->
+        return dbHelper.readableDatabase.rawQuery(sql, arrayOf(WordDb.SICHUAN_NAME)).use { c ->
             buildList {
                 while (c.moveToNext()) {
                     add(Book(c.getLong(0), c.getString(1) ?: "", c.getInt(2) == 1, c.getInt(3)))

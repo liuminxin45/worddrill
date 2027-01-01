@@ -14,6 +14,7 @@ object WordlistMigration {
     private val BUILTIN_BOOKS = listOf(
         WordDb.BUILTIN_NAME to "words3500.json",
         WordDb.CET4_NAME to "words_cet4.json",
+        WordDb.SICHUAN_NAME to WordDb.ASSET_SICHUAN,
     )
 
     private const val DELETE_BATCH = 200

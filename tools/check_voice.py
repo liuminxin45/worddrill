@@ -1,0 +1,27 @@
+"""Verify installed audio segments and native voice-only configuration in the CI APK."""
+import json
+import sys
+import zipfile
+
+with zipfile.ZipFile(sys.argv[1]) as apk:
+    def asset(name):
+        return apk.read("assets/" + name)
+    rows = json.loads(asset("words_sichuan.json"))
+    words = {r["w"] for r in rows if r["m"].strip() and r["us"].strip()}
+    assert len(words) == len(rows) == 3640
+    index = {}
+    chunks = {}
+    credits = asset("credits.txt").decode().splitlines()
+    credited = {line.split(" · ", 1)[0] for line in credits if "https://commons.wikimedia.org/wiki/File:" in line}
+    for line in asset("recordings.tsv").decode().splitlines():
+        word, name, off, size = line.split("\t")
+        assert word not in index and word in credited, word
+        if name not in chunks:
+            assert apk.getinfo("assets/" + name).compress_type == zipfile.ZIP_STORED
+            chunks[name] = asset(name)
+        start, length = int(off), int(size)
+        clip = chunks[name][start:start + length]
+        assert start >= 0 and length == len(clip) and clip.startswith(b"OggS") and b"OpusHead" in clip[:64], word
+        index[word] = (name, start, length)
+    assert "encouragement" in index
+    print(f"Sichuan offline audio: {len(words & index.keys())}/{len(words)}. Total indexed: {len(index)}")

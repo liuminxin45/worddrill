@@ -9,11 +9,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.liuminxin45.worddrill"
+        applicationId = "io.github.liuminxin45.worddrill.study"
         minSdk = 24
         targetSdk = 36
-        versionCode = 212
-        versionName = "2.0.0-lite.1"
+        versionCode = 213
+        versionName = "2.0.0-lite.2"
 
         // The upstream update feed distributes a different application ID.
         buildConfigField("String", "UPDATE_URL", "\"\"")
@@ -46,6 +46,8 @@ android {
             )
         }
     }
+
+    androidResources { noCompress += "wdr" }
 
     buildFeatures {
         compose = true
@@ -86,6 +88,8 @@ dependencies {
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("androidx.test:core:1.6.1")

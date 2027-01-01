@@ -9,7 +9,7 @@ import com.worddrill.app.data.repo.ReviewRepository
 import com.worddrill.app.data.repo.StatsRepository
 import com.worddrill.app.data.repo.WordBookRepository
 import com.worddrill.app.util.AutoBackup
-import com.worddrill.app.util.TtsManager
+import com.worddrill.app.util.RecordedVoice
 import com.worddrill.app.widget.WordDrillWidgetProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -52,8 +52,8 @@ class AppContainer(context: Context) {
     val autoBackup: AutoBackup by lazy {
         AutoBackup(appContext, settingsStore, backupRepository, dispatchers)
     }
-    val ttsManager: TtsManager by lazy {
-        TtsManager(appContext, settingsStore)
+    val recordedVoice: RecordedVoice by lazy {
+        RecordedVoice(appContext)
     }
 
     fun refreshWidgets() {

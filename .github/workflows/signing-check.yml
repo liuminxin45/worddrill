@@ -17,10 +17,10 @@ jobs:
         shell: pwsh
         run: |
           $env:LOCALAPPDATA=$env:RUNNER_TEMP
-          $script:testPass=[Guid]::NewGuid().ToString('N')
+          $global:testPass=[Guid]::NewGuid().ToString('N')
           function Read-Host {
             param([string]$Prompt, [switch]$AsSecureString)
-            return ConvertTo-SecureString $script:testPass -AsPlainText -Force
+            return ConvertTo-SecureString $global:testPass -AsPlainText -Force
           }
           function gh {
             $global:LASTEXITCODE=0
@@ -41,7 +41,7 @@ jobs:
           KEY=$(cat "$RUNNER_TEMP/mock.json")
           export STORE_PASS="$(jq -er .password <<<"$KEY")"
           jq -er .p12 <<<"$KEY" | base64 --decode > "$RUNNER_TEMP/ci.p12"
-          keytool -list -keystore "$RUNNER_TEMP/ci.p12" -storepass:env STORE_PASS -storetype pkcs12 | grep -q PrivateKeyEntry
+          keytool -list -keystore "$RUNNER_TEMP/ci.p12" -storepass:env STORE_PASS -storetype pkcs12 | grep PrivateKeyEntry
           BIN=$(dirname "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)")
           echo fixture > ci-test.txt
           zip unsigned.apk ci-test.txt

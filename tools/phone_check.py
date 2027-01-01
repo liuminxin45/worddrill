@@ -25,6 +25,13 @@ def lookup(text, retries=4):
         time.sleep(.45)
         adb("shell", "uiautomator", "dump", "/sdcard/check.xml")
         items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
+        labels = [n.get("text", "") for n in items.iter("node")]
+        if any("Launcher isn" in v or "System UI isn" in v for v in labels) and "Wait" in labels:
+            wait = next(n for n in items.iter("node") if n.get("text") == "Wait")
+            x1, y1, x2, y2 = map(int, re.findall(r'\d+', wait.get("bounds")))
+            adb("shell", "input", "tap", (x1+x2)//2, (y1+y2)//2)
+            time.sleep(1)
+            continue
         found = [node for node in items.iter("node") if text in node.get("text", "")]
         if found:
             return [int(n) for n in re.findall(r'\d+', found[0].get("bounds"))]
@@ -60,6 +67,8 @@ try:
     # Force the same long word that originally wrapped on the user's device.
     sample = "encouragement | n. | 鼓励"
     adb("shell", "am start -W -n " + component + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT " + shlex.quote(sample))
+    time.sleep(2)
+    adb("shell", "input", "swipe", 480, 1590, 480, 440, 250)
     tap("保存并使用")
     lookup("自建词库")
     time.sleep(3)

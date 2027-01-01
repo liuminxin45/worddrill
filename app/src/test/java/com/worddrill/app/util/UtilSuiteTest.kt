@@ -25,18 +25,8 @@ class UtilSuiteTest {
     }
 
     @Test
-    fun updaterAndTtsPackManifestParsing() {
+    fun ttsPackManifestParsing() {
         val json = """{"versionCode":201,"versionName":"2.0.1","url":"https://x.com/a.apk","size":123,"md5":"abc"}"""
-        val info = Updater.parseManifest(json)
-        assertNotNull(info)
-        assertEquals(201, info!!.versionCode)
-
-        val picked = Updater.fetch(listOf("u1", "u2"), 200) { url ->
-            if (url == "u1") throw RuntimeException("timeout")
-            info
-        }
-        assertEquals(201, picked?.versionCode)
-
         val pack = TtsPack.parse(json)
         assertNotNull(pack)
         assertEquals(TtsPack.SheetMode.UNSUPPORTED, TtsPack.modeFor(false, 0, pack))

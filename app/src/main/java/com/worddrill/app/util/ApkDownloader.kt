@@ -1,126 +1,77 @@
 package com.worddrill.app.util
 
-import com.worddrill.app.BuildConfig
+import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.IOException
-import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
-import java.util.Locale
+import javax.net.ssl.HttpsURLConnection
 
-class ApkDownloader(
-    private val url: String,
-    private val target: File,
-) {
+internal object ApkDownloader {
+    private val lock = Mutex()
+    internal fun allowedAsset(url: URL) = url.protocol == "https" && url.port == -1 &&
+        url.userInfo == null && url.host in setOf("release-assets.githubusercontent.com", "objects.githubusercontent.com")
 
-    @Volatile
-    private var cancelled = false
-
-    @Volatile
-    private var connection: HttpURLConnection? = null
-
-    fun cancel() {
-        cancelled = true
-        runCatching { connection?.disconnect() }
-    }
-
-    fun download(onProgress: (percent: Int, done: Long, total: Long) -> Unit): Long {
-        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 15000
-            readTimeout = 30000
-            instanceFollowRedirects = true
-            requestMethod = "GET"
-            setRequestProperty("User-Agent", "WordDrill/${BuildConfig.VERSION_NAME}")
-            setRequestProperty("Accept", "application/octet-stream, */*")
-        }
-        connection = conn
-        try {
-            val code = conn.responseCode
-            if (code != HttpURLConnection.HTTP_OK) throw IOException("服务器返回 $code")
-
-            val total = conn.contentLengthLong
-            val dir = target.parentFile
-            if (dir != null && !dir.exists() && !dir.mkdirs()) throw IOException("无法创建下载目录")
-            val tmp = File(dir, "${target.name}.tmp")
-            if (tmp.exists()) tmp.delete()
-
-            var done = 0L
-            var lastPercent = -2
-            var lastEmit = 0L
-            try {
-                conn.inputStream.use { input ->
-                    tmp.outputStream().use { out ->
-                        val buffer = ByteArray(64 * 1024)
-                        while (true) {
-                            if (cancelled) throw IOException("已取消下载")
-                            val read = input.read(buffer)
-                            if (read < 0) break
-                            out.write(buffer, 0, read)
-                            done += read
-                            val percent = if (total > 0) ((done * 100) / total).toInt().coerceIn(0, 100) else -1
-                            val now = System.currentTimeMillis()
-                            if (percent != lastPercent || now - lastEmit > 200) {
-                                lastPercent = percent
-                                lastEmit = now
-                                onProgress(percent, done, total)
+    suspend fun fetch(ctx: Context, release: Updater.Release, progress: (Int) -> Unit): File =
+        withContext(Dispatchers.IO) {
+            lock.withLock {
+                require(ctx.packageName == Updater.APP && release.code > com.worddrill.app.BuildConfig.VERSION_CODE)
+                val dir = File(ctx.cacheDir, "updates").apply { mkdirs() }
+                val out = File(dir, "${release.sha}.apk")
+                if (out.exists() && ApkInstaller.valid(ctx, out, release)) return@withLock out
+                dir.listFiles()?.forEach { if (it.isFile) it.delete() }
+                val tmp = File.createTempFile("apk", ".part", dir)
+                var url = URL(release.url)
+                try {
+                    for (hop in 0..3) {
+                        val c = url.openConnection() as HttpsURLConnection
+                        try {
+                            c.connectTimeout = 12000
+                            c.readTimeout = 20000
+                            c.instanceFollowRedirects = false
+                            c.setRequestProperty("Accept-Encoding", "identity")
+                            c.setRequestProperty("User-Agent", "WordDrill")
+                            val status = c.responseCode
+                            if (status in setOf(301,302,303,307,308)) {
+                                url = URL(c.getHeaderField("Location"))
+                                require(allowedAsset(url))
+                                continue
                             }
-                        }
-                        out.flush()
+                            check(status == 200)
+                            val hash = MessageDigest.getInstance("SHA-256")
+                            var count = 0L
+                            var last = -1
+                            c.inputStream.use { input ->
+                                tmp.outputStream().use { sink ->
+                                    val buffer = ByteArray(65536)
+                                    while (true) {
+                                        ensureActive()
+                                        val n = input.read(buffer)
+                                        if (n < 0) break
+                                        count += n
+                                        require(count <= release.size)
+                                        sink.write(buffer, 0, n)
+                                        hash.update(buffer, 0, n)
+                                        val pct = (100 * count / release.size).toInt()
+                                        if (pct != last) { progress(pct); last = pct }
+                                    }
+                                }
+                            }
+                            check(count == release.size && ApkInstaller.hex(hash.digest()) == release.sha)
+                            check(tmp.renameTo(out))
+                            if (!ApkInstaller.valid(ctx, out, release)) {
+                                out.delete()
+                                error("Invalid package")
+                            }
+                            return@withLock out
+                        } finally { c.disconnect() }
                     }
-                }
-                if (cancelled) throw IOException("已取消下载")
-                if (total > 0 && done != total) throw IOException("下载不完整（$done/$total 字节）")
-                if (done <= 0L) throw IOException("下载内容为空")
-                if (target.exists() && !target.delete()) throw IOException("无法清理旧文件")
-                if (!tmp.renameTo(target)) {
-                    tmp.copyTo(target, overwrite = true)
-                    tmp.delete()
-                }
-                return done
-            } catch (e: Throwable) {
-                runCatching { tmp.delete() }
-                throw e
+                    error("Too many redirects")
+                } finally { tmp.delete() }
             }
-        } finally {
-            runCatching { conn.disconnect() }
-            connection = null
         }
-    }
-
-    companion object {
-
-        fun looksLikeApk(file: File): Boolean {
-            if (!file.isFile || file.length() < 4) return false
-            return runCatching {
-                file.inputStream().use { input ->
-                    val head = ByteArray(4)
-                    if (input.read(head) != 4) return false
-                    head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte()
-                }
-            }.getOrDefault(false)
-        }
-
-        fun md5(file: File): String = runCatching {
-            val digest = MessageDigest.getInstance("MD5")
-            file.inputStream().use { input ->
-                val buffer = ByteArray(64 * 1024)
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read < 0) break
-                    digest.update(buffer, 0, read)
-                }
-            }
-            val bytes = digest.digest()
-            val sb = StringBuilder(bytes.size * 2)
-            for (b in bytes) sb.append(String.format(Locale.US, "%02x", b))
-            sb.toString()
-        }.getOrDefault("")
-
-        fun formatSize(bytes: Long): String = when {
-            bytes >= 1024L * 1024L * 1024L -> String.format(Locale.US, "%.1f GB", bytes / 1024.0 / 1024.0 / 1024.0)
-            bytes >= 1024L * 1024L -> String.format(Locale.US, "%.1f MB", bytes / 1024.0 / 1024.0)
-            bytes >= 1024L -> String.format(Locale.US, "%.0f KB", bytes / 1024.0)
-            else -> "$bytes B"
-        }
-    }
 }

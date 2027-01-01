@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.worddrill.app.BuildConfig
 import com.worddrill.app.di.AppContainer
 import com.worddrill.app.domain.model.Book
 import com.worddrill.app.ui.MainUiState
@@ -201,8 +200,7 @@ internal fun MineScreen(
                 }.padding(18.dp), color = p.textPrimary)
             }
         }
-        Text("v${BuildConfig.VERSION_NAME.substringBefore('-')}", color = p.textSecondary, fontSize = 13.sp,
-            modifier = Modifier.align(Alignment.CenterHorizontally))
+        UpdateRow(!busy, notice)
     }
     resetting?.let { book ->
         AlertDialog(

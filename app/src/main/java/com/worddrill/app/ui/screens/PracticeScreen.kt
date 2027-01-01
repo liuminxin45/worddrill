@@ -42,6 +42,15 @@ internal fun PracticeScreen(
     onSettings: () -> Unit,
     onStart: (PracticeMode) -> Unit,
 ) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var newVersion by remember { mutableStateOf(com.worddrill.app.util.Updater.available(ctx)) }
+    LaunchedEffect(Unit) {
+        if (com.worddrill.app.util.Updater.due(ctx)) {
+            try { newVersion = com.worddrill.app.util.Updater.check(ctx) != null }
+            catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            catch (_: Exception) { /* Offline practice stays uninterrupted. */ }
+        }
+    }
     val p = WordDrillThemeTokens.palette
     val size = state.selectedBook?.wordCount ?: 0
     val ready = !state.loading && size > 0
@@ -61,6 +70,10 @@ internal fun PracticeScreen(
                 Icon(painterResource(R.drawable.ic_nav_mine), null, Modifier.size(20.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("设置")
+                if (newVersion) {
+                    Spacer(Modifier.width(4.dp))
+                    Badge(Modifier.semantics { contentDescription = "有新版本" })
+                }
             }
         }
         Text(

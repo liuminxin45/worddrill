@@ -9,7 +9,7 @@ from pathlib import Path
 
 folder = Path("phone-check")
 folder.mkdir(exist_ok=True)
-package = "io.github.liuminxin45.worddrill.minimal"
+package = "io.github.liuminxin45.worddrill.stable"
 component = package + "/com.worddrill.app.ui.MainActivity"
 
 
@@ -104,9 +104,11 @@ try:
         lookup("同意并开启")
         cached_tap("仅本机")
         summary_switch()
-        if os.environ.get("SUMMARY_ONLY") == "true":
-            print("Verified compact summary settings: decline, grant, disable, consent required again.")
-            raise SystemExit(0)
+    adb("shell", "input", "swipe", 450, 1670, 450, 290, 300)
+    lookup("检查更新")
+    screen("02e-updates")
+
+    adb("shell", "input", "swipe", 450, 280, 450, 1700, 280)
     adb("shell", "input", "swipe", 450, 280, 450, 1700, 280)
     tap("完成")
     tap("1000")
@@ -178,6 +180,16 @@ try:
     screen("07-round")
     tap("设置")
     lookup("累计已刷 2 个单词")
+    old = int(os.environ["NEXT_CODE"]) - 1
+    assert "versionCode=" + str(old) + " " in adb("shell", "dumpsys", "package", package).decode()
+    assert b"Success" in adb("install", "-r", "candidate.apk")
+    assert "versionCode=" + str(old + 1) + " " in adb("shell", "dumpsys", "package", package).decode()
+    adb("shell", "am", "start", "-W", "-n", component)
+    lookup("已刷 1 轮", 9)
+    tap("设置")
+    lookup("累计已刷 2 个单词")
+    screen("07b-after-update")
+    print("Upgrade kept imported deck, round, consent and answer history", old, old + 1)
     tap("重置轮次")
     lookup("确认重置")
     screen("08-reset")

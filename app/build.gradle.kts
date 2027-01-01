@@ -13,31 +13,21 @@ android {
     require(inbox.isEmpty() || Regex("https://[a-z0-9-]+[.]supabase[.]co/functions/v1/[a-zA-Z0-9_-]+").matches(inbox))
     defaultConfig {
         buildConfigField("String", "SUMMARY_URL", "\"" + inbox + "\"")
-        applicationId = "io.github.liuminxin45.worddrill.minimal"
+        applicationId = "io.github.liuminxin45.worddrill.stable"
         minSdk = 24
         targetSdk = 36
-        versionCode = 217
-        versionName = "3.2.1-minimal"
+        versionCode = 218
+        versionName = "3.3.0"
 
-        // The upstream update feed distributes a different application ID.
-        buildConfigField("String", "UPDATE_URL", "\"\"")
-
-        buildConfigField(
-            "String",
-            "TTS_ENGINE_MANIFEST",
-            "\"https://gitee.com/MTeaCase/worddrilltts/raw/main/tts-engine.json,https://worddrill-update.pages.dev/tts-engine.json,https://raw.githubusercontent.com/MTeaCase/worddrilltts/main/tts-engine.json\"",
-        )
-
-        buildConfigField(
-            "String",
-            "SMART_PARSE_URL",
-            "\"https://api.zzlltt.xyz/api/smart-parse,https://worddrill-ai.netlify.app/api/smart-parse\"",
-        )
+        buildConfigField("String", "SMART_PARSE_URL", "\"\"")
+        buildConfigField("String", "TTS_ENGINE_MANIFEST", "\"\"")
     }
 
     // Use the standard per-runner debug key. Release signing is done only in Actions.
     buildTypes {
+        debug { applicationIdSuffix = ".debug" }
         create("focus") {
+            applicationIdSuffix = ".preview"
             // Small, signed preview, including all device ABIs. No release secrets in CI.
             signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
@@ -48,10 +38,6 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            ndk {
-                // 仅保留 arm64-v8a，裁剪 x86/x86_64/armeabi-v7a 等多余原生库
-                abiFilters += listOf("arm64-v8a")
-            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

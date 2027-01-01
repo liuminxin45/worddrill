@@ -23,5 +23,8 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         clip = chunks[name][start:start + length]
         assert start >= 0 and length == len(clip) and clip.startswith(b"OggS") and b"OpusHead" in clip[:64], word
         index[word] = (name, start, length)
+    missing = words.difference(index)
+    assert not missing, sorted(missing)[:12]
     assert "encouragement" in index
+    assert index["IT"] != index["it"] and index["AD"] != index["ad"]
     print(f"Sichuan offline audio: {len(words & index.keys())}/{len(words)}. Total indexed: {len(index)}")

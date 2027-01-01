@@ -56,12 +56,18 @@ try:
     tap("英译汉")
     lookup("不认识")
     lookup("1000")
+    # The entire default book must be available without any speech service.
+    def verify_recording():
+        xml = adb("exec-out", "cat", "/sdcard/check.xml").decode()
+        assert not any(t in xml for t in ("暂无真人录音", "录音不可用", "录音播放失败")), xml[:160]
+    verify_recording()
     screen("03-quiz")
     tap("不认识")
     lookup("下一题")
     screen("04-answer")
     tap("下一题")
     lookup("2 / 1000")  # An incorrect answer must not silently grow the requested round.
+    verify_recording()
     tap("退出")
     lookup("速刷单词")
     # Force the same long word that originally wrapped on the user's device.
@@ -76,6 +82,7 @@ try:
     bounds = lookup("encouragement")
     print("encouragement bounds:", bounds)
     assert bounds[3]-bounds[1] < 162 and 0 < bounds[0] < bounds[2] < 900
+    verify_recording()
     screen("05-encouragement")
     tap("重听")
     time.sleep(.18)

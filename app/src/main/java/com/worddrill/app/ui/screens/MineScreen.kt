@@ -166,7 +166,7 @@ internal fun MineScreen(
             }
         }
         QuietModeEntry()
-        com.worddrill.app.daily.DailyMailPanel()
+        com.worddrill.app.daily.DailySummaryPanel()
         Surface(color = p.surface, shape = RoundedCornerShape(20.dp)) {
             Column(Modifier.fillMaxWidth()) {
                 Text("学习数据备份", Modifier.fillMaxWidth().clickable { backupOpen = !backupOpen }.padding(18.dp),
@@ -229,7 +229,7 @@ internal fun MineScreen(
         AlertDialog(
             onDismissRequest = { deleting = null },
             title = { Text("删除「${book.name}」？") },
-            text = { Text("将删除这本词库和复习进度，无法撤销。累计统计和已答明细仍保留；已开启的日报会包含这些作答。") },
+            text = { Text("将删除这本词库和复习进度，无法撤销。累计统计和已答明细仍保留；同步只包含汇总数字。") },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text("取消") } },
             confirmButton = {
                 TextButton(onClick = {

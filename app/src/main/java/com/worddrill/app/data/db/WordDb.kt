@@ -140,6 +140,7 @@ class WordDb(context: Context) : SQLiteOpenHelper(
         )
         createPhraseProgress(db)
         createMemoryState(db)
+        createSummaryState(db)
         seedBuiltin(db)
         WordlistMigration.markCurrent(appContext)
     }
@@ -260,6 +261,11 @@ class WordDb(context: Context) : SQLiteOpenHelper(
                 )
             }
         }
+        if (oldVersion < 15) createSummaryState(db)
+    }
+
+    private fun createSummaryState(db: SQLiteDatabase) {
+        db.execSQL("ALTER TABLE practice_event ADD COLUMN round_completed INTEGER NOT NULL DEFAULT 0")
     }
 
     private fun createMemoryState(db: SQLiteDatabase) {
@@ -415,7 +421,7 @@ class WordDb(context: Context) : SQLiteOpenHelper(
 
     companion object {
         const val NAME = "worddrill.db"
-        const val VERSION = 14
+        const val VERSION = 15
         const val EXTRA_NAME = "搭配与易漏词 200"
         const val BASIC_NAME = "基础自查 80"
         const val SICHUAN_NAME = "四川专升本 · 大学英语"

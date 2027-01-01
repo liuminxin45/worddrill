@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             WordDrillTheme {
                 WordDrillShell(container, incoming) { incoming = null }
+                com.worddrill.app.daily.SummaryConsent()
             }
         }
     }

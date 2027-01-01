@@ -13,6 +13,6 @@ class WordDrillApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         CrashLogger.install(this)
-        com.worddrill.app.daily.DailyMail.restore(this)
+        com.worddrill.app.daily.DailySummary.restore(this)
     }
 }

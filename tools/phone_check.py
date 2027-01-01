@@ -1,4 +1,5 @@
 """Smoke check on a fresh, empty CI emulator. Synthetic import only."""
+import os
 import re
 import shlex
 import subprocess
@@ -8,7 +9,7 @@ from pathlib import Path
 
 folder = Path("phone-check")
 folder.mkdir(exist_ok=True)
-package = "io.github.liuminxin45.worddrill.focus"
+package = "io.github.liuminxin45.worddrill.summary"
 component = package + "/com.worddrill.app.ui.MainActivity"
 
 
@@ -54,6 +55,11 @@ def tap(text):
 
 try:
     adb("shell", "am", "start", "-W", "-n", component)
+    if os.environ.get("WORDDRILL_SUMMARY_URL"):
+        lookup("每日学习汇总", 8)
+        lookup("同意并开启")
+        screen("00-consent")
+        cached_tap("仅本机")
     lookup("四川专升本", 7)
     screen("01-home")
     tap("30天")
@@ -64,14 +70,26 @@ try:
     lookup("基础自查")
     screen("02-settings")
     adb("shell", "input", "swipe", 450, 1670, 450, 290, 300)
-    lookup("学习日报")
-    lookup("未开启")
-    cached_tap("学习日报")
-    lookup("预览日报")
-    lookup("SMTP 授权码")
-    adb("shell","input","keyevent",4)
-    lookup("未开启")
-    screen("02b-mail-opt-in")
+    if os.environ.get("WORDDRILL_SUMMARY_URL"):
+        lookup("每日学习汇总")
+        lookup("未开启")
+        screen("02b-summary-off")
+        def toggle_summary():
+            items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
+            switches = [n for n in items.iter("node") if n.get("class","").endswith("Switch")]
+            if switches:
+                x,y,u,v = map(int,re.findall(r'\d+',switches[0].get("bounds")))
+                adb("shell","input","tap",(x+u)//2,(y+v)//2)
+            else:
+                _,y,_,v = lookup("每日学习汇总")
+                adb("shell","input","tap",741,(y+v)//2+25)
+        toggle_summary()
+        tap("同意并开启")
+        lookup("已开启 · 03:00")
+        lookup("设备代号")
+        screen("02c-summary-on")
+        toggle_summary()
+        lookup("未开启")
     adb("shell", "input", "swipe", 450, 280, 450, 1700, 280)
     tap("完成")
     tap("1000")

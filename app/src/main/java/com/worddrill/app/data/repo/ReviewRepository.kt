@@ -389,11 +389,11 @@ class ReviewRepository(
             }
             db.execSQL(
                 """INSERT INTO practice_event(word_id,mode,correct,elapsed_ms,at,
-                       book_snapshot,word_snapshot,meaning_snapshot,response,next_due,lapse_count,rounds_after)
-                   SELECT w._id,?,?,?,?,b.name,w.word,w.meaning,?,r.due_at,r.lapses,b.rounds
+                       book_snapshot,word_snapshot,meaning_snapshot,response,next_due,lapse_count,rounds_after,round_completed)
+                   SELECT w._id,?,?,?,?,b.name,w.word,w.meaning,?,r.due_at,r.lapses,b.rounds,CASE WHEN b.rounds>? THEN 1 ELSE 0 END
                    FROM words w JOIN books b ON b._id=w.book_id LEFT JOIN review r ON r.word_id=w._id
                    WHERE w._id=?""".trimIndent(),
-                arrayOf<Any>(mode.name, if (correct) 1 else 0, elapsedMs, now, response, wordId),
+                arrayOf<Any>(mode.name, if (correct) 1 else 0, elapsedMs, now, response, round.completed, wordId),
             )
             val eventId = db.rawQuery("SELECT last_insert_rowid()", null)
                 .use { if (it.moveToFirst()) it.getLong(0) else null }

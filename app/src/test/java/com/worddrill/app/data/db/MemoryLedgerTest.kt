@@ -35,14 +35,22 @@ class MemoryLedgerTest {
             val snap = requireNotNull(repo.recordAnswer(card.id, PracticeMode.EN_ZH, false, 10000L, response = "超时"))
             val date = StudyDay()
             val day = date.date(repo.progressFor(longArrayOf(card.id)).getValue(card.id).lastAt)
-            fun csv() = requireNotNull(StudyReport.build(db.readableDatabase, day, date).csv)
-            val attempt = csv().trimEnd().lines().last()
-            assertTrue(attempt.contains("练习用书"))
-            assertTrue(attempt.contains("encouragement"))
-            assertTrue(attempt.contains("超时,10000"))
-            assertTrue(attempt.endsWith(",1,1"))
+            fun report() = StudyReport.build(db.readableDatabase, day, date)
+            db.readableDatabase.rawQuery("SELECT book_snapshot,word_snapshot,response,elapsed_ms,lapse_count,rounds_after,round_completed FROM practice_event WHERE word_id=?", arrayOf(card.id.toString())).use { c ->
+                assertTrue(c.moveToFirst())
+                assertEquals("练习用书", c.getString(0))
+                assertEquals("encouragement", c.getString(1))
+                assertEquals("超时", c.getString(2))
+                assertEquals(10000L, c.getLong(3))
+                assertEquals(1,c.getInt(4))
+                assertEquals(1,c.getInt(5))
+                assertEquals(1,c.getInt(6))
+            }
+            assertEquals(1,report().getInt("attempts"))
+            assertEquals(1,report().getInt("rounds"))
             repo.restoreSnapshot(snap)
-            assertFalse(csv().contains("encouragement"))
+            assertEquals(0,report().getInt("attempts"))
+            assertEquals(0,report().getInt("rounds"))
         }
     }
 

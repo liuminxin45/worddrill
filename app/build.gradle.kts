@@ -8,12 +8,16 @@ android {
     namespace = "com.worddrill.app"
     compileSdk = 36
 
+    // Disabled by default in source builds and independent forks.
+    val inbox = providers.environmentVariable("WORDDRILL_SUMMARY_URL").orNull.orEmpty()
+    require(inbox.isEmpty() || Regex("https://[a-z0-9-]+[.]supabase[.]co/functions/v1/[a-zA-Z0-9_-]+").matches(inbox))
     defaultConfig {
-        applicationId = "io.github.liuminxin45.worddrill.focus"
+        buildConfigField("String", "SUMMARY_URL", "\"" + inbox + "\"")
+        applicationId = "io.github.liuminxin45.worddrill.summary"
         minSdk = 24
         targetSdk = 36
-        versionCode = 214
-        versionName = "3.0.0-focus"
+        versionCode = 215
+        versionName = "3.1.0-summary"
 
         // The upstream update feed distributes a different application ID.
         buildConfigField("String", "UPDATE_URL", "\"\"")

@@ -6,6 +6,9 @@ on:
     paths: ['tools/phone_check.py', '.github/workflows/phone.yml']
 permissions:
   contents: read
+# This is only a public, write-only URL, not a database key. Other forks do not inherit collection.
+env:
+  WORDDRILL_SUMMARY_URL: ${{ github.repository == 'liuminxin45/worddrill' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'https://qhwkqiuqiymogbhwuawh.supabase.co/functions/v1/worddrill-inbox-v1' || '' }}
 jobs:
   phone:
     runs-on: ubuntu-latest

@@ -229,7 +229,7 @@ internal fun MineScreen(
         AlertDialog(
             onDismissRequest = { deleting = null },
             title = { Text("删除「${book.name}」？") },
-            text = { Text("其中的单词和学习记录将一起删除，无法撤销。") },
+            text = { Text("将删除这本词库和复习进度，无法撤销。累计统计和已答明细仍保留；已开启的日报会包含这些作答。") },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text("取消") } },
             confirmButton = {
                 TextButton(onClick = {

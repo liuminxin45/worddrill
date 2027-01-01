@@ -39,6 +39,14 @@ def lookup(text, retries=4):
     raise AssertionError("Not visible: " + text)
 
 
+def cached_tap(text):
+    items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
+    matches = [n for n in items.iter("node") if text in n.get("text", "")]
+    assert matches, text
+    x1,y1,x2,y2 = map(int, re.findall(r'\d+', matches[0].get("bounds")))
+    adb("shell", "input", "tap", (x1+x2)//2, (y1+y2)//2)
+
+
 def tap(text):
     x1, y1, x2, y2 = lookup(text)
     adb("shell", "input", "tap", (x1+x2)//2, (y1+y2)//2)
@@ -57,6 +65,11 @@ try:
     screen("02-settings")
     adb("shell", "input", "swipe", 450, 1670, 450, 290, 300)
     lookup("学习日报")
+    lookup("未开启")
+    cached_tap("学习日报")
+    lookup("预览日报")
+    lookup("SMTP 授权码")
+    adb("shell","input","keyevent",4)
     lookup("未开启")
     screen("02b-mail-opt-in")
     adb("shell", "input", "swipe", 450, 280, 450, 1700, 280)
@@ -99,17 +112,16 @@ try:
     assert bounds[3]-bounds[1] < 162 and 0 < bounds[0] < bounds[2] < 900
     verify_recording()
     screen("05-encouragement")
-    x,y,x2,y2 = lookup("重听")
-    adb("shell","input","tap",(x+x2)//2,(y+y2)//2)
+    cached_tap("重听")
     time.sleep(.18)
     audio = adb("shell", "dumpsys", "audio").decode(errors="replace")
     uid = re.search(r'uid:(\d+)', adb("shell", "pm", "list", "packages", "-U", package).decode()).group(1)
     lines = [line for line in audio.splitlines() if uid in line or 'state:started' in line]
     (folder / "playback.txt").write_text("\n".join(lines))
-    tap("翻面")
+    cached_tap("翻面")
     lookup("鼓励")
     screen("06-flipped")
-    tap("记得")
+    cached_tap("记得")
     lookup("本次完成")
     tap("回到首页")
     lookup("已刷 1 轮")

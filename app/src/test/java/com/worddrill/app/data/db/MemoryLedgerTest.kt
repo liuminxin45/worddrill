@@ -1,6 +1,8 @@
 package com.worddrill.app.data.db
 
 import android.content.Context
+import com.worddrill.app.daily.StudyDay
+import com.worddrill.app.daily.StudyReport
 import androidx.test.core.app.ApplicationProvider
 import com.worddrill.app.data.repo.BackupRepository
 import com.worddrill.app.data.repo.ReviewRepository
@@ -20,6 +22,30 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class MemoryLedgerTest {
+    @Test fun realAttemptSnapshotsAreExportedAndUndoRemovesThem() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        WordDb(context).use { db ->
+            val dispatchers = AppDispatchers()
+            val books = WordBookRepository(context, db, dispatchers)
+            val repo = ReviewRepository(db, dispatchers)
+            val id = books.importEntries(null, "练习用书", listOf(
+                VocabEntry("encouragement", "n.", "鼓励"),
+            )).bookId
+            val card = books.words(id, limit = 1).first()
+            val snap = requireNotNull(repo.recordAnswer(card.id, PracticeMode.EN_ZH, false, 10000L, response = "超时"))
+            val date = StudyDay()
+            val day = date.date(repo.progressFor(longArrayOf(card.id)).getValue(card.id).lastAt)
+            fun csv() = requireNotNull(StudyReport.build(db.readableDatabase, day, date).csv)
+            val attempt = csv().trimEnd().lines().last()
+            assertTrue(attempt.contains("练习用书"))
+            assertTrue(attempt.contains("encouragement"))
+            assertTrue(attempt.contains("超时,10000"))
+            assertTrue(attempt.endsWith(",1,1"))
+            repo.restoreSnapshot(snap)
+            assertFalse(csv().contains("encouragement"))
+        }
+    }
+
     @Test fun roundsSpanModesUndoResetAndRestoreWithoutCountingDuplicates() = runTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         WordDb(context).use { db ->

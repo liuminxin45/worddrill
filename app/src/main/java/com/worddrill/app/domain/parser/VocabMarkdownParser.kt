@@ -13,7 +13,7 @@ object VocabMarkdownParser {
 
     fun parse(markdown: String): List<VocabEntry> {
         val out = LinkedHashMap<String, VocabEntry>()
-        for (rawLine in markdown.lineSequence()) {
+        for (rawLine in markdown.removePrefix("\uFEFF").lineSequence()) {
             val line = rawLine.trim()
             if (!line.contains('|')) continue
             val cells = line.trim('|').split('|').map { clean(it) }

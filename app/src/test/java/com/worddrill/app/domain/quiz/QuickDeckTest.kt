@@ -15,6 +15,14 @@ class QuickDeckTest {
         Word(4, 7, 4, "walk", "v.", "行走", false),
     )
 
+    @Test fun windowsTextPreservesTheFirstHeadwordAndItsChosenMeaning() {
+        val rows = "\uFEFFaccount for | phr. | 占（比例）\r\n" +
+            "Account for | phr. | 解释\r\nmeasure | n. | 措施\r\n"
+        val entries = VocabMarkdownParser.parse(rows)
+        assertEquals(listOf("account for", "measure"), entries.map { it.word })
+        assertEquals("占（比例）", entries.first().meaning)
+    }
+
     @Test fun smallDeckKeepsItsOwnMeaningsAndAnswerIndices() {
         val pool = Confuse.Pool(words + Word(5, 8, 1, "door", "n.", "大门", false))
         val deck = QuickDeck(words, pool)

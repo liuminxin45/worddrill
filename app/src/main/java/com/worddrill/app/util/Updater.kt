@@ -27,6 +27,7 @@ object Updater {
     )
 
     fun shouldAutoCheck(context: Context): Boolean {
+        if (updateUrls().isEmpty()) return false
         if (Build.FINGERPRINT.contains("robolectric", ignoreCase = true)) return false
         val last = prefs(context).getLong(KEY_LAST_CHECK, 0L)
         return System.currentTimeMillis() - last >= SIX_HOURS

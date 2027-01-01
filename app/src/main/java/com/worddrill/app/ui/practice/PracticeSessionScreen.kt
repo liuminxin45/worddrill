@@ -122,6 +122,8 @@ fun PracticeSessionScreen(
                 onRetryWrongPhrases = { keys -> onRetryWrongPhrases(keys) },
                 onDone = onBack,
             )
+        } else if (state.quick && state.currentItem != null && !state.preparingNext) {
+            QuickQuestion(state, vm, onBack)
         } else {
         Column(
             modifier = Modifier

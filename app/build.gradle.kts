@@ -9,18 +9,14 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.worddrill.app"
+        applicationId = "io.github.liuminxin45.worddrill"
         minSdk = 24
         targetSdk = 36
-        versionCode = 211
-        versionName = "2.0.0-rc7"
+        versionCode = 212
+        versionName = "2.0.0-lite.1"
 
-        // 2.0 独立更新清单（Gitee raw 优先，Cloudflare Pages 兜底），与 1.x 主清单完全隔离，发版前不改 1.x 清单
-        buildConfigField(
-            "String",
-            "UPDATE_URL",
-            "\"https://gitee.com/MTeaCase/worddrill/raw/master/v2/update.json,https://worddrill-update.pages.dev/v2/update.json\"",
-        )
+        // The upstream update feed distributes a different application ID.
+        buildConfigField("String", "UPDATE_URL", "\"\"")
 
         buildConfigField(
             "String",
@@ -35,23 +31,9 @@ android {
         )
     }
 
-    // 与 1.x 系列共用同一把调试签名，保证可覆盖安装且数据无缝继承
-    signingConfigs {
-        getByName("debug") {
-            storeFile = rootProject.file("keystore/worddrill-debug.p12")
-            storePassword = "android"
-            keyAlias = "worddrill"
-            keyPassword = "android"
-        }
-    }
-
+    // Use the standard per-runner debug key. Release signing is done only in Actions.
     buildTypes {
-        debug {
-            signingConfig = signingConfigs.getByName("debug")
-        }
         release {
-            // 与 1.x / 2.0 历史版本共用同一把签名证书，保证混淆裁剪后的 release 包可无缝覆盖安装
-            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             ndk {

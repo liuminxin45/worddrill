@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">单词练习</string>
+    <string name="app_name">速刷单词</string>
 
-    <string name="title_main">单词练习</string>
+    <string name="title_main">速刷单词</string>
     <string name="tab_practice">练习</string>
     <string name="tab_review">复习</string>
     <string name="tab_library">词库</string>

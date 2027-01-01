@@ -1,5 +1,6 @@
 package com.worddrill.app.ui.screens
 
+import androidx.compose.foundation.clickable
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -106,6 +107,12 @@ fun MineScreen(
     onShowUpdate: (Updater.UpdateInfo) -> Unit,
 ) {
     val p = WordDrillThemeTokens.palette
+    var advanced by remember { mutableStateOf(false) }
+    if (!advanced) {
+        QuickSettings(container, settings, onSetAccent, onNotice) { advanced = true }
+        return
+    }
+    androidx.activity.compose.BackHandler { advanced = false }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -216,7 +223,8 @@ fun MineScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "我的",
+                    text = "‹  返回设置",
+                    modifier = Modifier.clickable { advanced = false },
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = p.textPrimary,
@@ -568,31 +576,33 @@ fun MineScreen(
                         },
                     )
                     SettingRowDivider()
-                    SettingRowItem(
-                        iconRes = R.drawable.ic_system_update_alt,
-                        iconTint = p.brand,
-                        iconBg = p.brandContainer,
-                        title = "检查更新",
-                        trailingText = "v${BuildConfig.VERSION_NAME}",
-                        showChevron = true,
-                        onClick = {
-                            onNotice("正在检查更新…")
-                            scope.launch {
-                                val res = Updater.check(context)
-                                val current = Updater.appVersionCode(context)
-                                res.onSuccess { info ->
-                                    if (info != null && info.versionCode > current) {
-                                        onShowUpdate(info)
-                                    } else {
-                                        onNotice("已是最新版本（${BuildConfig.VERSION_NAME}）")
+                    if (BuildConfig.UPDATE_URL.isNotBlank()) {
+                        SettingRowItem(
+                            iconRes = R.drawable.ic_system_update_alt,
+                            iconTint = p.brand,
+                            iconBg = p.brandContainer,
+                            title = "检查更新",
+                            trailingText = "v${BuildConfig.VERSION_NAME}",
+                            showChevron = true,
+                            onClick = {
+                                onNotice("正在检查更新…")
+                                scope.launch {
+                                    val res = Updater.check(context)
+                                    val current = Updater.appVersionCode(context)
+                                    res.onSuccess { info ->
+                                        if (info != null && info.versionCode > current) {
+                                            onShowUpdate(info)
+                                        } else {
+                                            onNotice("已是最新版本（${BuildConfig.VERSION_NAME}）")
+                                        }
+                                    }.onFailure { err ->
+                                        onNotice("检查更新失败：${err.message}")
                                     }
-                                }.onFailure { err ->
-                                    onNotice("检查更新失败：${err.message}")
                                 }
-                            }
-                        },
-                    )
-                    SettingRowDivider()
+                            },
+                        )
+                        SettingRowDivider()
+                    }
                     SettingRowItem(
                         iconRes = R.drawable.ic_help_outline,
                         iconTint = p.cyan,

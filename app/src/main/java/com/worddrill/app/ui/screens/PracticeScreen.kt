@@ -124,6 +124,8 @@ fun PracticeScreen(
     onSelectMode: (PracticeMode) -> Unit,
     onPracticeOrderChange: (PracticeOrder) -> Unit,
     onSaveFeaturedModes: (List<PracticeMode>) -> Unit,
+    onQuickStart: (Int, Boolean) -> Unit,
+    onQuickImport: () -> Unit,
     onStartDailyPack: () -> Unit,
     onStartPractice: (
         count: Int,
@@ -138,6 +140,12 @@ fun PracticeScreen(
     ) -> Unit,
 ) {
     val p = WordDrillThemeTokens.palette
+    var advanced by remember { mutableStateOf(false) }
+    if (!advanced) {
+        QuickHome(state, onSelectBook, onQuickImport, onQuickStart) { advanced = true }
+        return
+    }
+    androidx.activity.compose.BackHandler { advanced = false }
     var ringStarted by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { ringStarted = true }
     val rawProgress = (state.summary.todayAnswered.toFloat() / state.summary.dailyGoal.coerceAtLeast(1))
@@ -256,6 +264,7 @@ fun PracticeScreen(
             ),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        androidx.compose.material3.TextButton(onClick = { advanced = false }) { Text("‹  返回速刷") }
         // 顶部标题行（紧凑布局，减少首屏占位）
         Row(
             modifier = Modifier.fillMaxWidth(),

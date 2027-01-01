@@ -11,7 +11,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.worddrill.app.ui.MainActivity"
-            android:targetPackage="com.worddrill.app">
+            android:targetPackage="io.github.liuminxin45.worddrill">
             <extra
                 android:name="open_review"
                 android:value="true" />
@@ -27,7 +27,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.worddrill.app.ui.DictionaryActivity"
-            android:targetPackage="com.worddrill.app" />
+            android:targetPackage="io.github.liuminxin45.worddrill" />
     </shortcut>
 
     <shortcut
@@ -39,6 +39,6 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetClass="com.worddrill.app.ui.ReportActivity"
-            android:targetPackage="com.worddrill.app" />
+            android:targetPackage="io.github.liuminxin45.worddrill" />
     </shortcut>
 </shortcuts>

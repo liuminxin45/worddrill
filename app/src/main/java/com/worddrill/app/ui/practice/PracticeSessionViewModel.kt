@@ -24,6 +24,7 @@ import com.worddrill.app.domain.model.WordFilter
 import com.worddrill.app.domain.quiz.Confuse
 import com.worddrill.app.domain.quiz.PracticeQueue
 import com.worddrill.app.domain.quiz.QuizEngine
+import com.worddrill.app.domain.quiz.QuickDeck
 import com.worddrill.app.domain.quiz.QuizItem
 import com.worddrill.app.domain.quiz.SpecialPracticeLoader
 import com.worddrill.app.domain.scheduler.ReviewRating
@@ -44,6 +45,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 sealed interface PracticeLaunch {
+    val quick: Boolean get() = false
+
     data class Standard(
         val bookId: Long,
         val mode: PracticeMode,
@@ -57,6 +60,7 @@ sealed interface PracticeLaunch {
         val collocationCategory: CollocationCategory = CollocationCategory.ALL,
         val phraseScope: PhraseScope = PhraseScope.ALL,
         val phraseStatusFilter: PhraseStatusFilter = PhraseStatusFilter.ALL,
+        override val quick: Boolean = false,
     ) : PracticeLaunch
 
     data class SpecificPhrases(
@@ -79,11 +83,14 @@ sealed interface PracticeLaunch {
         val wordIds: LongArray,
         val mode: PracticeMode,
         val preserveOrder: Boolean = false,
+        override val quick: Boolean = false,
     ) : PracticeLaunch
 }
 
 data class PracticeSessionUiState(
     val loading: Boolean = true,
+    val quick: Boolean = false,
+    val voiceHint: String? = null,
     val emptyMessage: String? = null,
     val preparingNext: Boolean = false,
     val currentItem: QuizItem? = null,
@@ -188,6 +195,7 @@ class PracticeSessionViewModel(
     }
 
     fun start(launch: PracticeLaunch) {
+        ttsManager.stop()
         sessionGeneration += 1L
         buildJob?.cancel()
         queue.reset(mutableListOf(), 0)
@@ -200,6 +208,7 @@ class PracticeSessionViewModel(
         val snap = settingsStore.snapshot()
         _uiState.value = PracticeSessionUiState(
             loading = true,
+            quick = launch.quick,
             revealOptionMeanings = snap.revealOptionMeanings,
             selfRatingEnabled = snap.selfRatingEnabled,
             accent = snap.accent,
@@ -317,7 +326,7 @@ class PracticeSessionViewModel(
             val allWords = withContext(dispatchers.io) {
                 val bookIds = pool.map { it.bookId }.toSet()
                 val sameBooks = bookRepo.wordsOfBooks(bookIds)
-                if (sameBooks.size >= 40) sameBooks else bookRepo.allWords()
+                if (launch.quick || sameBooks.size >= 40) sameBooks else bookRepo.allWords()
             }
             val confusePool = withContext(dispatchers.default) { Confuse.Pool(allWords) }
             sessionWordsByNorm = allWords.associateBy { Confuse.normalizeWord(it.text) }
@@ -346,10 +355,19 @@ class PracticeSessionViewModel(
                 return@launch
             }
 
-            val firstBatchSize = minOf(4, selected.size)
-            val firstBatch = withContext(dispatchers.default) {
-                val items = QuizEngine.buildItems(
-                    words = selected.take(firstBatchSize).map { it.first },
+            val deck = if (launch.quick) withContext(dispatchers.default) {
+                QuickDeck(allWords, confusePool)
+            } else null
+            if (deck != null && !deck.usable) {
+                _uiState.update {
+                    it.copy(loading = false, emptyMessage = "速刷需要至少 4 个不同的中文释义，请补充词库或切换词库")
+                }
+                return@launch
+            }
+            fun buildBatch(batch: List<Pair<Word, Boolean>>): List<QuizItem> {
+                val items = if (deck != null) batch.map { deck.question(it.first) }
+                else QuizEngine.buildItems(
+                    words = batch.map { it.first },
                     allWords = allWords,
                     mode = mode,
                     ttsEnabled = snap.ttsEnabled,
@@ -357,7 +375,11 @@ class PracticeSessionViewModel(
                     varyDistractors = snap.varyDistractors,
                     confusePool = confusePool,
                 )
-                items.mapIndexed { idx, item -> item.copy(firstTime = selected[idx].second) }
+                return items.mapIndexed { idx, item -> item.copy(firstTime = batch[idx].second) }
+            }
+            val firstBatchSize = minOf(4, selected.size)
+            val firstBatch = withContext(dispatchers.default) {
+                buildBatch(selected.take(firstBatchSize))
             }
 
             queue.reset(firstBatch.toMutableList(), selected.size)
@@ -366,23 +388,16 @@ class PracticeSessionViewModel(
             }
             showItemAt(0)
 
-            if (firstBatchSize < selected.size) {
-                val remaining = selected.drop(firstBatchSize)
+            // A large deck must not block question five until all distractors are ready.
+            val batchSize = if (launch.quick) 24 else selected.size
+            for (from in firstBatchSize until selected.size step batchSize) {
+                val end = minOf(from + batchSize, selected.size)
+                val remaining = selected.subList(from, end)
                 val restItems = withContext(dispatchers.default) {
-                    val items = QuizEngine.buildItems(
-                        words = remaining.map { it.first },
-                        allWords = allWords,
-                        mode = mode,
-                        ttsEnabled = snap.ttsEnabled,
-                        allowRichModes = allowRichModes,
-                        varyDistractors = snap.varyDistractors,
-                        confusePool = confusePool,
-                    )
-                    items.mapIndexed { idx, item -> item.copy(firstTime = remaining[idx].second) }
+                    buildBatch(remaining)
                 }
                 queue.append(restItems)
-                queue.markBuilt()
-
+                if (end == selected.size) queue.markBuilt()
                 if (_uiState.value.preparingNext) {
                     advanceAfterWaiting()
                 } else {
@@ -477,10 +492,55 @@ class PracticeSessionViewModel(
             PracticeMode.PHRASE_FLASHCARD -> !_uiState.value.phraseReverseMode
             else -> true
         }
-        if (settingsStore.snapshot().ttsEnabled && autoSpeak) {
+        // Quick mode binds playback to the visible question, not background preparation.
+        if (!_uiState.value.quick && settingsStore.snapshot().ttsEnabled && autoSpeak) {
             ttsManager.speak(item.word.text)
         }
     }
+
+    fun chooseQuick(index: Int, choice: Int) {
+        val state = _uiState.value
+        if (!state.quick || state.currentIndex != index || state.preparingNext || state.finished) return
+        submitOption(choice)
+    }
+
+    fun skipQuick(index: Int) {
+        val state = _uiState.value
+        if (state.quick && state.currentIndex == index && !state.preparingNext && !state.finished) {
+            markDontKnow()
+        }
+    }
+
+    fun advanceQuick(index: Int) {
+        val state = _uiState.value
+        if (!state.quick || state.currentIndex != index || !state.answered ||
+            state.preparingNext || state.finished || finishJob?.isActive == true) return
+        stopSpeech()
+        nextQuestion()
+    }
+
+    fun readQuickWord(index: Int) {
+        val state = _uiState.value
+        if (!state.quick || state.currentIndex != index || !state.ttsEnabled ||
+            state.answered || state.preparingNext || state.finished) return
+        val word = state.currentItem?.word ?: return
+        ttsManager.speak(word.text) { showVoiceHint(index) }
+    }
+
+    private fun showVoiceHint(index: Int) {
+        _uiState.update {
+            if (it.currentIndex != index) it
+            else it.copy(voiceHint = "英语发音不可用，可到设置查看语音包")
+        }
+    }
+
+    fun setQuickSpeech(enabled: Boolean) {
+        settingsStore.setTtsEnabled(enabled)
+        if (!enabled) stopSpeech()
+        _uiState.update { it.copy(ttsEnabled = enabled, voiceHint = null) }
+    }
+
+    fun stopSpeech() = ttsManager.stop()
 
     fun speakCurrent() {
         val item = _uiState.value.currentItem ?: return
@@ -494,8 +554,10 @@ class PracticeSessionViewModel(
 
     fun speakText(text: String) {
         if (text.isBlank()) return
+        val state = _uiState.value
         ttsManager.speakIgnoringToggle(text) { err ->
-            _uiState.update { it.copy(snackMessage = err) }
+            if (state.quick) showVoiceHint(state.currentIndex)
+            else _uiState.update { it.copy(snackMessage = err) }
         }
     }
 

@@ -12,6 +12,8 @@ class TtsManager(
 ) {
     private val app = context.applicationContext
 
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private var generation = 0L
     private var engine: TextToSpeech? = null
     private var enginePackage: String? = null
     private var ready = false
@@ -79,7 +81,15 @@ class TtsManager(
     }
 
     @Synchronized
+    fun stop() {
+        pendingText = null
+        pendingError = null
+        runCatching { engine?.stop() }
+    }
+
+    @Synchronized
     fun refreshEngine() {
+        stop()
         resetEngine()
         failed = null
         ready = false
@@ -94,7 +104,7 @@ class TtsManager(
     }
 
     fun accentFallbackWarning(): String? =
-        if (missingAccent) "未安装对应英语语音包，暂用通用发音" else null
+        if (missingAccent) "未安装可用的英语语音包" else null
 
     fun diagnose(): String {
         val snap = settingsStore.snapshot()
@@ -146,17 +156,24 @@ class TtsManager(
     private fun createEngine() {
         val wanted = desiredPackage()
         enginePackage = wanted
-        val listener = TextToSpeech.OnInitListener { status -> onInit(status) }
-        engine = if (wanted == null) {
-            TextToSpeech(app, listener)
-        } else {
-            TextToSpeech(app, listener, wanted)
+        val token = ++generation
+        val listener = TextToSpeech.OnInitListener { status ->
+            // Some engines report failure before the constructor has returned.
+            main.post { onInit(token, status) }
+        }
+        engine = try {
+            if (wanted == null) TextToSpeech(app, listener)
+            else TextToSpeech(app, listener, wanted)
+        } catch (_: Exception) {
+            main.post { onInit(token, TextToSpeech.ERROR) }
+            null
         }
     }
 
     @Synchronized
-    private fun onInit(status: Int) {
-        if (status == TextToSpeech.SUCCESS) {
+    private fun onInit(token: Long, status: Int) {
+        if (token != generation || ready || failed != null) return
+        if (status == TextToSpeech.SUCCESS && engine != null) {
             engine?.let { configure(it) }
             return
         }
@@ -165,9 +182,7 @@ class TtsManager(
             settingsStore.setOfflineTtsEnabled(false)
             lastFallback = "离线语音初始化失败（$status），已切回系统语音"
             resetEngine()
-            val callback = pendingError
-            pendingError = null
-            callback?.invoke(lastFallback.orEmpty())
+            // Keep only the newest pending request across fallback.
             createEngine()
             return
         }
@@ -205,6 +220,10 @@ class TtsManager(
     }
 
     private fun speakNow(current: TextToSpeech, text: String, onError: ((String) -> Unit)?) {
+        if (missingAccent) {
+            onError?.invoke("没有可用的英语语音，请安装英语语音数据或离线语音包")
+            return
+        }
         val code = runCatching {
             current.stop()
             current.speak(text, TextToSpeech.QUEUE_FLUSH, null, UTTERANCE_ID)
@@ -223,6 +242,7 @@ class TtsManager(
     }
 
     private fun resetEngine() {
+        generation++
         runCatching { engine?.stop() }
         runCatching { engine?.shutdown() }
         engine = null

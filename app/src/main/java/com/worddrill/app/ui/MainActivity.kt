@@ -111,10 +111,10 @@ enum class MainTab(
     val label: String,
     val iconRes: Int,
 ) {
-    PRACTICE("practice", "练习", R.drawable.ic_nav_practice),
+    PRACTICE("practice", "速刷", R.drawable.ic_nav_practice),
     REVIEW("review", "复习", R.drawable.ic_nav_review),
     LIBRARY("library", "词库", R.drawable.ic_nav_library),
-    MINE("mine", "我的", R.drawable.ic_nav_mine),
+    MINE("mine", "设置", R.drawable.ic_nav_mine),
 }
 
 private object SubRoute {
@@ -497,6 +497,20 @@ private fun WordDrillShell(
                                     onSelectMode = vm::selectMode,
                                     onPracticeOrderChange = { container.settingsStore.setPracticeOrder(it) },
                                     onSaveFeaturedModes = { container.settingsStore.setFeaturedModes(it) },
+                                    onQuickImport = { navController.navigate(SubRoute.IMPORT) },
+                                    onQuickStart = { count, repeat ->
+                                        launchPractice(
+                                            PracticeLaunch.Standard(
+                                                bookId = bookId,
+                                                mode = PracticeMode.EN_ZH,
+                                                count = count,
+                                                startOrd = 1,
+                                                endOrd = Int.MAX_VALUE,
+                                                allowRepeat = repeat,
+                                                quick = true,
+                                            ),
+                                        )
+                                    },
                                     onStartDailyPack = {
                                         launchPractice(PracticeLaunch.DailyPackLaunch(bookId, wordModeFor(state.selectedMode)))
                                     },
@@ -604,7 +618,9 @@ private fun WordDrillShell(
                                         } else {
                                             lastMode
                                         }
-                                        pendingLaunch = PracticeLaunch.SpecificWords(wrongIds, retryMode)
+                                        pendingLaunch = PracticeLaunch.SpecificWords(
+                                            wrongIds, retryMode, quick = pendingLaunch?.quick == true,
+                                        )
                                         pendingLaunchSeq += 1
                                     },
                                     onRetryWrongPhrases = { phraseKeys ->

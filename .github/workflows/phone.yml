@@ -23,12 +23,22 @@ jobs:
           cache-read-only: true
       - name: Start a disposable Android 14 device
         run: |
-          cd "$ANDROID_HOME"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           sudo chown "$(id -u)" /dev/kvm
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$SDK/sdkmanager" --licenses >/dev/null || true
-          "$SDK/sdkmanager" "platforms;android-36" "emulator" "system-images;android-34;google_apis;x86_64"
+          "$SDK/sdkmanager" "platforms;android-36" "platform-tools" "emulator" "system-images;android-34;google_apis;x86_64"
           echo no | "$SDK/avdmanager" create avd --force -n drill --package "system-images;android-34;google_apis;x86_64" --device pixel_5
+          if [ ! -f "$ANDROID_AVD_HOME/drill.ini" ]; then
+            ANDROID_AVD_HOME="$(dirname "$(find "$HOME" -name drill.ini -print -quit)")"
+            export ANDROID_AVD_HOME
+          fi
+          test -f "$ANDROID_AVD_HOME/drill.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/platform-tools/adb" start-server
           nohup "$ANDROID_HOME/emulator/emulator" @drill -no-window -no-boot-anim -no-snapshot -no-audio -gpu swiftshader_indirect -camera-back none -camera-front none > "$RUNNER_TEMP/boot.log" 2>&1 </dev/null &
       - name: Assemble on the hosted runner
         run: bash gradlew assembleDebug --no-daemon --build-cache

@@ -1,6 +1,8 @@
 package com.worddrill.app.ui.practice
 
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
@@ -28,6 +30,7 @@ internal fun FitWord(text: String, modifier: Modifier = Modifier, maxSp: Int = 4
         color = WordDrillThemeTokens.palette.textPrimary,
         fontWeight = FontWeight.Bold,
         letterSpacing = 0.sp,
+        textAlign = TextAlign.Center,
     )
     BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         val width = constraints.maxWidth
@@ -36,7 +39,7 @@ internal fun FitWord(text: String, modifier: Modifier = Modifier, maxSp: Int = 4
                 text = AnnotatedString(text),
                 style = style.copy(fontSize = n.sp, lineHeight = (n + 10).sp),
                 softWrap = false, maxLines = 1,
-            ).size.width <= width - 2
+            ).let { it.size.width <= width - maxOf(6, width / 30) && !it.didOverflowWidth }
             var low = minOf(14, maxSp)
             var high = maxSp
             while (low < high) {
@@ -46,10 +49,10 @@ internal fun FitWord(text: String, modifier: Modifier = Modifier, maxSp: Int = 4
             low to !fits(low)
         }
         key(text) {
-            Text(
+            BasicText(
                 text = text, maxLines = 1, softWrap = false,
                 style = style.copy(fontSize = size.sp, lineHeight = (size + 10).sp),
-                modifier = if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier,
+                modifier = if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth(),
             )
         }
     }

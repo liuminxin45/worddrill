@@ -1,0 +1,86 @@
+"""Smoke check on a fresh, empty CI emulator. Synthetic import only."""
+import re
+import shlex
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+folder = Path("phone-check")
+folder.mkdir(exist_ok=True)
+package = "io.github.liuminxin45.worddrill.study"
+component = package + "/com.worddrill.app.ui.MainActivity"
+
+
+def adb(*args):
+    return subprocess.check_output(["adb", *map(str, args)], timeout=25)
+
+
+def screen(label):
+    (folder / (label + ".png")).write_bytes(adb("exec-out", "screencap", "-p"))
+
+
+def lookup(text, retries=4):
+    for _ in range(retries):
+        time.sleep(.45)
+        adb("shell", "uiautomator", "dump", "/sdcard/check.xml")
+        items = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
+        found = [node for node in items.iter("node") if text in node.get("text", "")]
+        if found:
+            return [int(n) for n in re.findall(r'\d+', found[0].get("bounds"))]
+    print("Visible text:", [node.get("text") for node in items.iter("node") if node.get("text")])
+    raise AssertionError("Not visible: " + text)
+
+
+def tap(text):
+    x1, y1, x2, y2 = lookup(text)
+    adb("shell", "input", "tap", (x1+x2)//2, (y1+y2)//2)
+
+
+try:
+    adb("shell", "am", "start", "-W", "-n", component)
+    lookup("四川专升本", 7)
+    screen("01-home")
+    tap("设置")
+    lookup("导入 TXT")
+    screen("02-settings")
+    tap("完成")
+    tap("1000")
+    tap("英译汉")
+    lookup("不认识")
+    lookup("1000")
+    screen("03-quiz")
+    tap("不认识")
+    lookup("下一题")
+    screen("04-answer")
+    tap("下一题")
+    lookup("2 / 1000")
+    tap("退出")
+    lookup("速刷单词")
+    # Force the same long word that originally wrapped on the user's device.
+    sample = "encouragement | n. | 鼓励"
+    adb("shell", "am start -W -n " + component + " -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT " + shlex.quote(sample))
+    tap("保存并使用")
+    lookup("自建词库")
+    time.sleep(3)
+    tap("闪卡快刷")
+    bounds = lookup("encouragement")
+    print("encouragement bounds:", bounds)
+    assert bounds[3]-bounds[1] < 162 and 0 < bounds[0] < bounds[2] < 900
+    screen("05-encouragement")
+    tap("重听")
+    time.sleep(.18)
+    audio = adb("shell", "dumpsys", "audio").decode(errors="replace")
+    uid = re.search(r'uid:(\d+)', adb("shell", "pm", "list", "packages", "-U", package).decode()).group(1)
+    lines = [line for line in audio.splitlines() if uid in line or 'state:started' in line]
+    (folder / "playback.txt").write_text("\n".join(lines))
+    tap("翻面")
+    lookup("鼓励")
+    screen("06-flipped")
+    tap("记得")
+    lookup("本轮完成")
+    print("Screen checks passed")
+except Exception:
+    screen("error")
+    print(adb("logcat", "-d", "-t", "90", "AndroidRuntime:E", "MediaPlayer:E", "*:S").decode(errors="replace")[-2500:])
+    raise

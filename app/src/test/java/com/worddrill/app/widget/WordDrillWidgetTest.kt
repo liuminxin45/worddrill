@@ -26,24 +26,15 @@ class WordDrillWidgetTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun widgetReceiverIsRegisteredWithAppWidgetMetaData() {
+    fun liteDoesNotExposeLegacyWidgetOrShortcuts() {
         val pm = context.packageManager
-        val component = ComponentName(context, WordDrillWidgetProvider::class.java)
-        val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            pm.getReceiverInfo(component, PackageManager.ComponentInfoFlags.of(PackageManager.GET_META_DATA.toLong()))
-        } else {
-            @Suppress("DEPRECATION")
-            pm.getReceiverInfo(component, PackageManager.GET_META_DATA)
-        }
-        assertTrue(info.exported)
-        assertNotNull(info.metaData)
-        assertEquals(R.xml.worddrill_widget_info, info.metaData.getInt("android.appwidget.provider"))
-
-        val receivers = pm.queryBroadcastReceivers(
-            Intent("android.appwidget.action.APPWIDGET_UPDATE").setPackage(context.packageName),
-            0,
+        val widgets = pm.queryBroadcastReceivers(
+            Intent("android.appwidget.action.APPWIDGET_UPDATE").setPackage(context.packageName), 0,
         )
-        assertTrue(receivers.any { it.activityInfo.name == WordDrillWidgetProvider::class.java.name })
+        assertTrue(widgets.none { it.activityInfo.name == WordDrillWidgetProvider::class.java.name })
+        val info = pm.getActivityInfo(ComponentName(context, com.worddrill.app.ui.MainActivity::class.java),
+            PackageManager.GET_META_DATA)
+        assertTrue(info.metaData?.containsKey("android.app.shortcuts") != true)
     }
 
     @Test

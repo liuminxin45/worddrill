@@ -64,6 +64,7 @@ android {
     }
 
     testOptions {
+        unitTests.all { it.testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }
         unitTests.isReturnDefaultValues = true
         unitTests.isIncludeAndroidResources = true
     }

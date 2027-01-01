@@ -47,7 +47,7 @@ class LiteUiTest {
         val layout = layouts.single()
         assertEquals(1, layout.lineCount)
         assertEquals(word.length, layout.getLineEnd(0))
-        assertFalse(layout.hasVisualOverflow)
+        assertFalse("layout=${layout.size}, right=${layout.getLineRight(0)}, intrinsic=${layout.multiParagraph.maxIntrinsicWidth}, font=${layout.layoutInput.style.fontSize}, width=${layout.didOverflowWidth} height=${layout.didOverflowHeight}", layout.hasVisualOverflow)
         assertFalse(layout.isLineEllipsized(0))
     }
 

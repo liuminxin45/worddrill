@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/phone_check.py', '.github/workflows/phone.yml']
+    paths: ['app/src/main/AndroidManifest.xml', 'tools/phone_check.py', '.github/workflows/phone.yml']
 permissions:
   contents: read
 # This is only a public, write-only URL, not a database key. Other forks do not inherit collection.

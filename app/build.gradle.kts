@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.liuminxin45.worddrill.stable"
         minSdk = 24
         targetSdk = 36
-        versionCode = 218
-        versionName = "3.3.0"
+        versionCode = 219
+        versionName = "3.4.0"
 
         buildConfigField("String", "SMART_PARSE_URL", "\"\"")
         buildConfigField("String", "TTS_ENGINE_MANIFEST", "\"\"")

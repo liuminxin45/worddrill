@@ -23,6 +23,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.worddrill.app.di.AppContainer
+import com.worddrill.app.daily.StudyReport
+import com.worddrill.app.daily.StudyDay
+import kotlinx.coroutines.delay
 import com.worddrill.app.domain.model.Book
 import com.worddrill.app.ui.MainUiState
 import com.worddrill.app.ui.practice.QuietModeEntry
@@ -44,6 +47,20 @@ internal fun MineScreen(
 ) {
     val p = WordDrillThemeTokens.palette
     val context = LocalContext.current
+    val yesterday by produceState<String?>(null, container, state.summary.totalAnswered) {
+        while (true) {
+            val cal = StudyDay()
+            val now = System.currentTimeMillis()
+            value = withContext(container.dispatchers.io) {
+                try {
+                    StudyReport.localYesterday(container.wordDb.readableDatabase, now, cal)
+                } catch (_: android.database.SQLException) {
+                    "昨日记录读取失败"
+                }
+            }
+            delay((cal.bounds(cal.date(now)).second - now).coerceAtLeast(1_000L))
+        }
+    }
     val scope = rememberCoroutineScope()
     var doc by remember { mutableStateOf<String?>(null) }
     var credits by remember { mutableStateOf<List<String>?>(null) }
@@ -117,6 +134,7 @@ internal fun MineScreen(
             Column(Modifier.fillMaxWidth().padding(16.dp)) {
                 Text("累计已刷 ${state.summary.totalAnswered} 个单词", color = p.brand,
                     fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold)
+                yesterday?.let { Text(it, color = p.textSecondary, fontSize = 13.sp, lineHeight = 19.sp) }
                 Spacer(Modifier.height(12.dp))
                 HorizontalDivider(color = p.divider)
                 Row(verticalAlignment = Alignment.CenterVertically) {

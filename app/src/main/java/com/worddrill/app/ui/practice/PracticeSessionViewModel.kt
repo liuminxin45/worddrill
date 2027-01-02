@@ -12,6 +12,7 @@ import com.worddrill.app.domain.model.Word
 import com.worddrill.app.domain.quiz.Confuse
 import com.worddrill.app.domain.quiz.QuickDeck
 import com.worddrill.app.domain.quiz.QuizItem
+import com.worddrill.app.domain.scheduler.ReviewLoop
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
@@ -27,6 +28,11 @@ internal data class PracticeSessionUiState(
     val currentItem: QuizItem? = null,
     val currentIndex: Int = 0,
     val totalPlanned: Int = 0,
+    val position: Int = 0,
+    val repeating: Boolean = false,
+    val waiting: Boolean = false,
+    val canUndo: Boolean = false,
+    val unresolved: Set<Long> = emptySet(),
     val answered: Boolean = false,
     val timedOut: Boolean = false,
     val lastCorrect: Boolean = false,
@@ -47,10 +53,9 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
 
     private var loader: Job? = null
     private var leaving = false
-    private var book = -1L
-    private var mode = PracticeMode.FLASHCARD
     private var deck: QuickDeck? = null
-    private val queue = mutableListOf<Word>()
+    private var wordsById = emptyMap<Long, Word>()
+    private var loop = ReviewLoop(emptyList())
     private val records = mutableListOf<AnswerRecord>()
     var clock = QuestionClock(SystemClock::elapsedRealtime)
         private set
@@ -60,15 +65,14 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
     private var write: Job? = null
     private val snapshots = mutableListOf<Deferred<ReviewRepository.WordProgressSnapshot?>>()
 
-    fun start(bookId: Long, selectedMode: PracticeMode, count: Int, retry: Set<Long>? = null) {
+    fun start(bookId: Long, selectedMode: PracticeMode, count: Int) {
         require(selectedMode == PracticeMode.FLASHCARD || selectedMode == PracticeMode.EN_ZH)
         pauseQuestion()
         loader?.cancel()
         hasRound = true
         leaving = false
-        book = bookId
-        mode = selectedMode
-        queue.clear()
+        wordsById = emptyMap()
+        loop = ReviewLoop(emptyList())
         records.clear()
         snapshots.clear()
         deck = null
@@ -78,14 +82,12 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
                 write?.join()
                 val repo = container.wordBookRepository
                 val words = repo.wordsOfBooks(setOf(bookId), limit = Int.MAX_VALUE)
-                val plan = if (retry == null) container.reviewRepository.studyOrder(bookId, count) else emptyList()
+                val plan = container.reviewRepository.studyOrder(bookId, count)
+                val initialStreaks = container.reviewRepository.activeStreaks(bookId)
                 val (selected, bank) = withContext(container.dispatchers.default) {
                     val pool = words.filter { it.text.isNotBlank() && it.meaning.isNotBlank() }
-                    val ordered = if (retry != null) pool.filter { it.id in retry }.shuffled() else {
-                        val byId = pool.associateBy { it.id }
-                        plan.mapNotNull { byId[it] }
-                    }
-                    val page = if (count > 0) ordered.take(count) else ordered
+                    val byId = pool.associateBy { it.id }
+                    val page = plan.mapNotNull { byId[it] }
                     page to if (selectedMode == PracticeMode.EN_ZH) QuickDeck(pool, Confuse.Pool(pool)) else null
                 }
                 if (selected.isEmpty()) {
@@ -93,7 +95,8 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
                 } else if (bank != null && !bank.usable) {
                     state.update { it.copy(error = "英译汉需要至少 4 个不同的中文释义。这本词库可以用闪卡快刷。") }
                 } else {
-                    queue.addAll(selected)
+                    wordsById = selected.associateBy { it.id }
+                    loop = ReviewLoop(selected.map { it.id }, initialStreaks)
                     deck = bank
                     show(0)
                 }
@@ -106,11 +109,17 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
     }
 
     // Construct only the visible question. No per-word dictionary lookup or full-deck sorting.
-    private fun show(index: Int) {
+    private fun show(index: Int, afterBreak: Boolean = false) {
         pauseQuestion()
-        val word = queue.getOrNull(index)
+        val word = loop.current?.let { wordsById.getValue(it) }
         if (word == null) {
-            state.update { PracticeSessionUiState(writeFailed = it.writeFailed, finished = true, records = records.toList()) }
+            state.update { PracticeSessionUiState(writeFailed = it.writeFailed, finished = true, records = records.toList(), unresolved = loop.unresolved) }
+            return
+        }
+        if (!afterBreak && loop.needsBreak) {
+            // Remove the previous answer (and its effects) before the same word
+            // returns. Only foreground time counts and no question clock runs here.
+            state.update { PracticeSessionUiState(currentIndex = index, waiting = true, writeFailed = it.writeFailed) }
             return
         }
         val item = deck?.question(word) ?: QuizItem(
@@ -120,15 +129,23 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         clock = QuestionClock(SystemClock::elapsedRealtime)
         state.update {
             PracticeSessionUiState(
-                currentItem = item, currentIndex = index, totalPlanned = queue.size, writeFailed = it.writeFailed,
+                currentItem = item, currentIndex = index, totalPlanned = loop.total,
+                position = loop.position, repeating = loop.repeating, canUndo = loop.canUndo, writeFailed = it.writeFailed,
             )
         }
     }
 
     fun retryWrong() {
         if (!state.value.finished || leaving) return
-        val ids = records.filterNot { it.correct }.map { it.wordId }.toSet()
-        if (ids.isNotEmpty()) start(book, mode, ids.size, ids)
+        if (state.value.unresolved.isEmpty()) return
+        loop.continueUnresolved()
+        snapshots.clear()
+        show(records.size)
+    }
+
+    fun finishBreak(index: Int) {
+        val s = state.value
+        if (!leaving && s.waiting && s.currentIndex == index) show(index, afterBreak = true)
     }
 
     fun leave(onDone: () -> Unit) {
@@ -139,7 +156,8 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         viewModelScope.launch {
             write?.join()
             hasRound = false
-            queue.clear()
+            wordsById = emptyMap()
+            loop = ReviewLoop(emptyList())
             snapshots.clear()
             records.clear()
             deck = null
@@ -206,9 +224,8 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         val elapsed = takeTime(item) ?: return
         val correct = choice == item.correctOption
         record(item, correct, item.options.getOrNull(choice) ?: "不认识", elapsed)
-        // Keep the selected round length fixed; retry missed words from the result page.
         state.update {
-            it.copy(answered = true, selectedOption = choice, lastCorrect = correct, totalPlanned = queue.size)
+            it.copy(answered = true, selectedOption = choice, lastCorrect = correct)
         }
     }
 
@@ -227,11 +244,15 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         if (leaving || s.currentIndex != index || !item.flashcard || s.answered) return
         val elapsed = takeTime(item) ?: return
         record(item, remembered, if (remembered) "记得" else "忘了", elapsed)
-        show(index + 1)
+        if (!remembered && !s.cardFlipped) {
+            state.update { it.copy(answered = true, cardFlipped = true) }
+        } else show(index + 1)
     }
 
     // Persist gestures in order, including fast swipes immediately followed by undo/exit.
     private fun record(item: QuizItem, correct: Boolean, answer: String, elapsed: Long) {
+        val repeat = loop.repeating
+        loop.answer(correct)
         records.add(AnswerRecord(
             wordId = item.word.id, word = item.word.text, meaning = item.word.meaningWithPos,
             answer = item.answer, userAnswer = answer, correct = correct, elapsedMs = elapsed,
@@ -240,7 +261,7 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         val task = container.appScope.async {
             previous?.join()
             try {
-                container.reviewRepository.recordAnswer(item.word.id, item.mode, correct, elapsed, response = answer)
+                container.reviewRepository.recordAnswer(item.word.id, item.mode, correct, elapsed, response = answer, automaticRepeat = repeat)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -257,6 +278,7 @@ internal class PracticeSessionViewModel(private val container: AppContainer) : V
         if (leaving || s.answered || s.currentItem?.flashcard != true || s.currentIndex < 1 || snapshots.isEmpty()) return
         val snapshot = snapshots.removeAt(snapshots.lastIndex)
         records.removeAt(records.lastIndex)
+        loop.undo()
         val previous = write
         write = container.appScope.launch {
             previous?.join()

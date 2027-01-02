@@ -24,7 +24,7 @@ internal object MemoryLedger {
         return RecallPlan.select(cards, count, now)
     }
 
-    fun mark(db: SQLiteDatabase, id: Long, now: Long): ReviewRepository.RoundSnapshot {
+    fun mark(db: SQLiteDatabase, id: Long, now: Long, automaticRepeat: Boolean = false): ReviewRepository.RoundSnapshot {
         val prior = db.rawQuery("""
             SELECT b._id, b.rounds, b.round_at, w.seen_round
             FROM words w JOIN books b ON b._id=w.book_id WHERE w._id=?
@@ -33,7 +33,9 @@ internal object MemoryLedger {
             ReviewRepository.RoundSnapshot(c.getLong(0), c.getInt(1), c.getLong(2), c.getInt(3))
         }
         // A generation stamp avoids clearing the entire deck, and makes boundary undo O(1).
-        if (prior.stamp <= prior.completed) {
+        // A scheduled repeat can land after the base pass completes a round.
+        // Count its attempt, but never start or advance the next round with it.
+        if (!automaticRepeat && prior.stamp <= prior.completed) {
             val current = prior.completed + 1
             db.execSQL("UPDATE words SET seen_round=? WHERE _id=?", arrayOf(current, id))
             db.execSQL("""

@@ -54,6 +54,33 @@ class MemoryLedgerTest {
         }
     }
 
+    @Test fun automaticRepeatsSurviveUndoButNeverAdvanceTheNextRound() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        WordDb(context).use { db ->
+            val dispatchers = AppDispatchers()
+            val books = WordBookRepository(context, db, dispatchers)
+            val repo = ReviewRepository(db, dispatchers)
+            val book = books.importEntries(null, "跨轮回练", listOf(
+                VocabEntry("hello", "n.", "招呼"), VocabEntry("world", "n.", "世界"),
+            )).bookId
+            val (a, b) = books.words(book, limit = 2)
+            repo.recordAnswer(a.id, PracticeMode.FLASHCARD, false)
+            repo.recordAnswer(b.id, PracticeMode.EN_ZH, true)
+            assertEquals(mapOf(a.id to 0), repo.activeStreaks(book))
+            repo.recordAnswer(a.id, PracticeMode.FLASHCARD, true, automaticRepeat = true)
+            assertEquals(mapOf(a.id to 1), repo.activeStreaks(book))
+            val undo = requireNotNull(repo.recordAnswer(a.id, PracticeMode.EN_ZH, true, automaticRepeat = true))
+            assertTrue(repo.activeStreaks(book).isEmpty())
+            assertEquals(0, repo.memorySummary(book).covered)
+            assertEquals(1, repo.memorySummary(book).completed)
+            assertEquals(4, StatsRepository(db, dispatchers).studySummary(1, 100).totalAnswered)
+            assertEquals(1, repo.progressFor(longArrayOf(a.id)).getValue(a.id).level)
+            repo.restoreSnapshot(undo)
+            assertEquals(mapOf(a.id to 1), repo.activeStreaks(book))
+            assertEquals(3, StatsRepository(db, dispatchers).studySummary(1, 100).totalAnswered)
+        }
+    }
+
     @Test fun roundsSpanModesUndoResetAndRestoreWithoutCountingDuplicates() = runTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         WordDb(context).use { db ->

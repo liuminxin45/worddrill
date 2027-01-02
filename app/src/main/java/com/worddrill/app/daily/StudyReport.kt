@@ -15,12 +15,21 @@ internal class StudyDay(val zone: TimeZone = TimeZone.getDefault()) {
     private fun start(date: String): Calendar = Calendar.getInstance(zone, Locale.US).apply {
         time = requireNotNull(format("yyyy-MM-dd").parse(date))
     }
+    fun yesterday(now: Long): String = date(start(date(now)).apply { add(Calendar.DAY_OF_MONTH, -1) }.timeInMillis)
     fun next(day: String): String = date(start(day).apply { add(Calendar.DAY_OF_MONTH, 1) }.timeInMillis)
     fun sendAt(day: String): Long = start(next(day)).apply { set(Calendar.HOUR_OF_DAY, 3) }.timeInMillis
     fun bounds(day: String) = start(day).timeInMillis to start(next(day)).timeInMillis
 }
 
 internal object StudyReport {
+    /** All practice on this installation, independent of optional sharing. */
+    fun localYesterday(db: SQLiteDatabase, now: Long, cal: StudyDay = StudyDay()): String {
+        val report = build(db, cal.yesterday(now), cal)
+        val attempts = report.getInt("attempts")
+        if (attempts == 0) return "昨日本机暂无记录"
+        return "昨日本机 · $attempts 次 · 去重 ${report.getInt("unique_words")} 词"
+    }
+
     fun build(db: SQLiteDatabase, day: String, cal: StudyDay, since: Long = 0L): org.json.JSONObject {
         val (start, end) = cal.bounds(day)
         return db.rawQuery(

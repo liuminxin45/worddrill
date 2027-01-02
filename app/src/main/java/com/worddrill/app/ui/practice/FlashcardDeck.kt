@@ -22,11 +22,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.worddrill.app.ui.theme.WordDrillThemeTokens
 import kotlin.math.abs
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun FlashcardDeck(state: PracticeSessionUiState, vm: PracticeSessionViewModel, active: Boolean) {
     val item = state.currentItem ?: return
     val index = state.currentIndex
+    // Let a front-side "forgot" show the answer without an extra tap.
+    // Backgrounding or opening the exit dialog suspends automatic advancement.
+    LaunchedEffect(index, active, state.answered) {
+        if (active && state.answered && !state.timedOut) {
+            delay(1_500)
+            vm.advanceAnswered(index)
+        }
+    }
     val word = item.word
     val p = WordDrillThemeTokens.palette
     val threshold = with(LocalDensity.current) { 72.dp.toPx() }
@@ -97,7 +106,7 @@ internal fun FlashcardDeck(state: PracticeSessionUiState, vm: PracticeSessionVie
                 }
             }
         }
-        if (state.timedOut) {
+        if (state.answered) {
             Button(onClick = { vm.advanceAnswered(index) }, enabled = active,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("下一题") }
         } else {

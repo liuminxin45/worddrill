@@ -82,10 +82,17 @@ internal fun PracticeSessionScreen(vm: PracticeSessionViewModel, onBack: () -> U
         }
     }
     val active = resumed && !paused && focused
+    if (active && state.waiting) {
+        val index = state.currentIndex
+        LaunchedEffect(vm, index) {
+            kotlinx.coroutines.delay(2_000)
+            vm.finishBreak(index)
+        }
+    }
     if (active && item != null) {
         QuietPractice(vm::stopSpeech)
         // Flipping, replaying and recomposing the same card must not refill the timer.
-        DisposableEffect(vm, item) {
+        DisposableEffect(vm, state.currentIndex, item) {
             if (!state.answered) {
                 vm.resumeQuestion(item)
                 if (!vm.uiState.value.answered) vm.speakCurrent()
@@ -97,11 +104,16 @@ internal fun PracticeSessionScreen(vm: PracticeSessionViewModel, onBack: () -> U
         horizontalAlignment = Alignment.CenterHorizontally) {
         if (state.writeFailed) Text("有学习记录未能保存", color = p.wrong, fontSize = 13.sp)
         when {
-            state.finished -> ResultScreen(state.records, vm::retryWrong, onBack)
+            state.finished -> ResultScreen(state.records, state.unresolved, vm::retryWrong, onBack)
             state.error != null -> {
                 Spacer(Modifier.weight(1f))
                 Text(state.error.orEmpty(), color = p.textPrimary)
                 Button(onClick = onBack, modifier = Modifier.padding(20.dp)) { Text("返回") }
+                Spacer(Modifier.weight(1f))
+            }
+            state.waiting -> {
+                Spacer(Modifier.weight(1f))
+                Text("再想一想", color = p.textSecondary)
                 Spacer(Modifier.weight(1f))
             }
             item == null -> {
@@ -111,13 +123,13 @@ internal fun PracticeSessionScreen(vm: PracticeSessionViewModel, onBack: () -> U
             else -> {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = onBack, contentPadding = PaddingValues(4.dp)) { Text("退出") }
-                    Text(if (item.flashcard) "闪卡快刷" else "英译汉", modifier = Modifier.weight(1f),
+                    Text(if (state.repeating) "错题回练" else if (item.flashcard) "闪卡快刷" else "英译汉", modifier = Modifier.weight(1f),
                         color = p.textPrimary, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                    if (item.flashcard) TextButton(enabled = state.currentIndex > 0 && !state.answered, onClick = vm::undoCard, contentPadding = PaddingValues(4.dp)) { Text("撤销") }
-                    Text("${state.currentIndex + 1} / ${state.totalPlanned}", color = p.brand, fontSize = 14.sp)
+                    if (item.flashcard) TextButton(enabled = state.canUndo && !state.answered, onClick = vm::undoCard, contentPadding = PaddingValues(4.dp)) { Text("撤销") }
+                    Text("${state.position} / ${state.totalPlanned}", color = p.brand, fontSize = 14.sp)
                 }
                 LinearProgressIndicator(
-                    progress = { (state.currentIndex + 1f) / state.totalPlanned.coerceAtLeast(1) },
+                    progress = { state.position.toFloat() / state.totalPlanned.coerceAtLeast(1) },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 )
                 if (item.flashcard) FlashcardDeck(state, vm, active) else QuickQuestion(state, vm, active)

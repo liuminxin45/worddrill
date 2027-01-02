@@ -16,13 +16,13 @@ import com.worddrill.app.domain.model.AnswerRecord
 import com.worddrill.app.ui.theme.WordDrillThemeTokens
 
 @Composable
-internal fun ResultScreen(records: List<AnswerRecord>, retry: () -> Unit, done: () -> Unit) {
+internal fun ResultScreen(records: List<AnswerRecord>, unresolved: Set<Long>, retry: () -> Unit, done: () -> Unit) {
     val p = WordDrillThemeTokens.palette
     val words = remember(records) { records.distinctBy { it.wordId } }
-    val wrong = remember(words) { words.filterNot { it.correct } }
+    val wrong = remember(words, unresolved) { words.filter { it.wordId in unresolved } }
     Column(Modifier.fillMaxSize().padding(top = 12.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("本次完成", color = p.textPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text("共 ${words.size} 词 · 答对 ${words.size - wrong.size} 词", color = p.textSecondary)
+        Text(if (wrong.isEmpty()) "本次完成" else "本组巩固", color = p.textPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text("共 ${words.size} 词 · 通过 ${words.size - wrong.size} 词 · 作答 ${records.size} 次", color = p.textSecondary)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (wrong.isNotEmpty()) item { Text("需要巩固 · ${wrong.size} 词", color = p.brand) }
             items(wrong, key = { it.wordId }) { record ->
@@ -37,9 +37,9 @@ internal fun ResultScreen(records: List<AnswerRecord>, retry: () -> Unit, done: 
         }
         if (wrong.isNotEmpty()) {
             Button(onClick = retry, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
-                Text("再练这 ${wrong.size} 词")
+                Text("继续巩固剩余 ${wrong.size} 词")
             }
         }
-        OutlinedButton(onClick = done, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) { Text("回到首页") }
+        OutlinedButton(onClick = done, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) { Text(if (wrong.isEmpty()) "回到首页" else "结束本组（保留错题）") }
     }
 }

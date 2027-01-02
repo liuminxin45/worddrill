@@ -31,6 +31,14 @@ class ReviewRepository(
     suspend fun studyOrder(bookId: Long, count: Int, now: Long = System.currentTimeMillis()): List<Long> =
         withContext(dispatchers.io) { MemoryLedger.order(dbHelper.readableDatabase, bookId, count, now) }
 
+    internal suspend fun activeStreaks(bookId: Long): Map<Long, Int> = withContext(dispatchers.io) {
+        dbHelper.readableDatabase.rawQuery(
+            """SELECT m.word_id,m.streak FROM mistakes m JOIN words w ON m.word_id=w._id
+               WHERE w.book_id=? AND w.blocked=0 AND m.wrong>0 AND m.streak<$MISTAKE_STREAK_TO_CLEAR""",
+            arrayOf(bookId.toString()),
+        ).use { c -> buildMap { while (c.moveToNext()) put(c.getLong(0), c.getInt(1)) } }
+    }
+
     suspend fun memorySummary(bookId: Long, now: Long = System.currentTimeMillis()): MemorySummary =
         withContext(dispatchers.io) { MemoryLedger.summary(dbHelper.readableDatabase, bookId, now) }
 
@@ -295,6 +303,7 @@ class ReviewRepository(
         markDirectMastered: Boolean = false,
         keepMistakes: Boolean = false,
         response: String = "",
+        automaticRepeat: Boolean = false,
     ): WordProgressSnapshot? = withContext(dispatchers.dbWrite) {
         val db = dbHelper.writableDatabase
         val now = System.currentTimeMillis()
@@ -372,7 +381,7 @@ class ReviewRepository(
                 """.trimIndent(),
                 arrayOf<Any>(day, day, day, if (correct) 1 else 0),
             )
-            val round = MemoryLedger.mark(db, wordId, now)
+            val round = MemoryLedger.mark(db, wordId, now, automaticRepeat)
             val previous = baseSnapshot.review
             val earlyRepeat = correct && previous != null && previous.level > 0 && now < previous.dueAt
             val segmentId = if (directMaster || !earlyRepeat) MemoryLedger.close(db, wordId, previous, now) else null

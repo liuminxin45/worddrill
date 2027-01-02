@@ -67,6 +67,7 @@ try:
     tap("30天")
     tap("24时")
     tap("设置")
+    lookup("昨日本机暂无记录")
     lookup("导入 TXT")
     lookup("专升本进阶")
     lookup("3920 词")
@@ -199,6 +200,27 @@ try:
     tap("确认重置")
     lookup("已刷 0 轮")
     lookup("累计已刷 2 个单词")
+    # Even when the only word is missed, both retries must happen before
+    # completion. An answer on the front briefly reveals the Chinese meaning.
+    tap("完成")
+    tap("闪卡快刷")
+    tap("直接开始")
+    lookup("encouragement")
+    cached_tap("忘了")
+    time.sleep(.55)
+    screen("08b-feedback")
+    lookup("错题回练", 6)
+    cached_tap("记得")
+    time.sleep(2.4)
+    lookup("错题回练")
+    cached_tap("记得")
+    lookup("本次完成")
+    lookup("作答 3 次")
+    screen("08c-only-word")
+    tap("回到首页")
+    lookup("已刷 1 轮")
+    tap("设置")
+    lookup("累计已刷 5 个单词")
     tap("专升本进阶")
     tap("完成")
     lookup("专升本进阶")
@@ -211,7 +233,38 @@ try:
     lookup("超时")
     lookup("下一题")
     screen("10-timeout")
-    print("Screen checks passed")
+    # Timeout on base #1. Verify the actual same word returns after 10 and 20
+    # intervening answers and that the base counter does not count those retries.
+    def labels():
+        tree = ET.fromstring(adb("exec-out", "cat", "/sdcard/check.xml"))
+        return [n.get("text","") for n in tree.iter("node") if n.get("text")]
+    word = next(s for s in labels() if re.match(r"^[A-Za-z]",s) and not re.search(r"[一-鿿]", s))
+    cached_tap("下一题")
+    def remember_range(first, stop):
+        for i in range(first, stop):
+            # Wait for the exact base position; do not advance a stale card.
+            lookup("记得")
+            shown = labels()
+            assert any(x.startswith(f"{i} / ") for x in shown), shown
+            assert "错题回练" not in shown, shown
+            cached_tap("记得")
+    remember_range(2, 12)
+    lookup("错题回练")
+    assert word in labels(), labels()
+    screen("11-first-repeat")
+    cached_tap("记得")
+    remember_range(12, 32)
+    lookup("错题回练")
+    assert word in labels(), labels()
+    screen("12-second-repeat")
+    cached_tap("记得")
+    lookup("32 / ")
+    cached_tap("退出")
+    tap("确认退出")
+    lookup("速刷单词")
+    lookup("答错 0 词")
+    screen("13-passed")
+    print("Screen checks passed: timeout, 10/20 recall and two successes")
 except Exception:
     screen("error")
     print(adb("logcat", "-d", "-t", "90", "AndroidRuntime:E", "MediaPlayer:E", "*:S").decode(errors="replace")[-2500:])

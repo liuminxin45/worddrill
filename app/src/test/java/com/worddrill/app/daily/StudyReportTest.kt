@@ -21,6 +21,7 @@ class StudyReportTest {
         val la = StudyDay(TimeZone.getTimeZone("America/Los_Angeles"))
         val (start, end) = la.bounds("2026-03-08")
         assertEquals(23L, TimeUnit.MILLISECONDS.toHours(end - start))
+        assertEquals("2026-03-08", la.yesterday(end))
         assertEquals("2026-03-08 03:00:00", la.stamp(la.sendAt("2026-03-07")))
     }
 
@@ -43,6 +44,8 @@ class StudyReportTest {
             assertEquals(14600L,summary.getLong("duration_ms"))
             assertEquals(1,summary.getInt("rounds"))
             assertFalse(summary.toString().contains("private"))
+            assertEquals("昨日本机 · 3 次 · 去重 2 词", StudyReport.localYesterday(db, until, cal))
+            assertEquals("昨日本机暂无记录", StudyReport.localYesterday(db, cal.bounds("2026-12-29").first, cal))
             val after = StudyReport.build(db,"2026-12-31",cal,from+1)
             assertEquals(2,after.getInt("attempts"))
             assertEquals(0,after.getInt("correct"))

@@ -69,7 +69,10 @@ class MemoryLedgerTest {
             assertEquals(mapOf(a.id to 0), repo.activeStreaks(book))
             repo.recordAnswer(a.id, PracticeMode.FLASHCARD, true, automaticRepeat = true)
             assertEquals(mapOf(a.id to 1), repo.activeStreaks(book))
+            // Even a group left paused past the next due date cannot skip a stage.
+            db.writableDatabase.execSQL("UPDATE review SET due_at=1 WHERE word_id=?", arrayOf(a.id))
             val undo = requireNotNull(repo.recordAnswer(a.id, PracticeMode.EN_ZH, true, automaticRepeat = true))
+            assertEquals(1L, repo.progressFor(longArrayOf(a.id)).getValue(a.id).dueAt)
             assertTrue(repo.activeStreaks(book).isEmpty())
             assertEquals(0, repo.memorySummary(book).covered)
             assertEquals(1, repo.memorySummary(book).completed)

@@ -383,7 +383,10 @@ class ReviewRepository(
             )
             val round = MemoryLedger.mark(db, wordId, now, automaticRepeat)
             val previous = baseSnapshot.review
-            val earlyRepeat = correct && previous != null && previous.level > 0 && now < previous.dueAt
+            // A delayed in-session retry (e.g. the phone was put away overnight)
+            // can clear a mistake, but is still not an independent spaced review.
+            val earlyRepeat = correct && previous != null && previous.level > 0 &&
+                (automaticRepeat || now < previous.dueAt)
             val segmentId = if (directMaster || !earlyRepeat) MemoryLedger.close(db, wordId, previous, now) else null
             if (!directMaster && !earlyRepeat) {
                 val rating = if (correct) ReviewRating.KNOW else ReviewRating.FORGOT
